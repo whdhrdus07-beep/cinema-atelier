@@ -146,6 +146,9 @@ def parse_keyword(lines, start, labels, first_prefix):
     for k, (p, lb) in enumerate(idxs):
         end = idxs[k + 1][0] if k + 1 < len(idxs) else len(body)
         seg = body[p + len(lb):end].strip(' /·→-')
+        seg = re.sub(r'\s•\s', '\n• ', seg)
+        if seg.startswith('• '):
+            pass
         sections.append({'n': f'{k + 1:02d}', 'heading': lb, 'text': seg.strip()})
     return sections
 
