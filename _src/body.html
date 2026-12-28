@@ -1,0 +1,364 @@
+<body>
+<div class="wrap">
+  <div class="famwrap">
+    <nav class="famrow" aria-label="패밀리 사이트">
+      <span class="ft">FAMILY</span>
+      <a href="https://whdhrdus07-beep.github.io/free-hub/"><span class="e">🎁</span>무료 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/buildit-hub/"><span class="e">🗺️</span>빌드잇 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/cut-atelier/"><span class="e">🎬</span>컷 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/ai-atelier/"><span class="e">🧠</span>AI 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/beauty-atelier/"><span class="e">💄</span>뷰티 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/font-atelier/"><span class="e">🔤</span>폰트 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/cafe-atelier/"><span class="e">☕</span>카페 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/gifticon-atelier/"><span class="e">🎟️</span>기프티콘 아틀리에</a>
+      <a class="on" href="./" aria-current="page"><span class="e">🎬</span>시네마 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/youtube-atelier/" data-owner-only hidden><span class="e">📺</span>유튜브 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/archive-atelier/" data-owner-only hidden><span class="e">🗄️</span>아카이브 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/illustration-atelier/" data-owner-only hidden><span class="e">🎨</span>일러스트 아틀리에</a>
+      <a href="https://hwani-portfolio.vercel.app" data-owner-only hidden><span class="e">💼</span>포트폴리오</a>
+      <a href="https://blog.naver.com/whdhrdus07" target="_blank" rel="noopener noreferrer"><span class="e">📝</span>블로그</a>
+    </nav>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎬</div>
+      <div>
+        <div class="t1">시네마 아틀리에</div>
+        <div class="t2">CINEMATIC FILM DIRECTION MASTER LIBRARY · 17파트 · 1,371레슨 · 시뮬레이터 · AI 프롬프트 빌더</div>
+      </div>
+    </div>
+    <div class="top-note">
+      <span class="owner-only">읽은 레슨 <b id="topRead">0</b> / 1,371 · 메모 <b id="topNotes">0</b></span>
+      <span class="visitor-note">원리를 이해하고 · 시뮬레이터로 만져 보고 · AI 프롬프트로 꺼내 쓰기</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="시네마 아틀리에 탭">
+    <button class="tab on" type="button" role="tab" id="tab-library" data-tab="library" aria-selected="true" aria-controls="panel-library">📚 파트 도서관</button>
+    <button class="tab" type="button" role="tab" id="tab-sim" data-tab="sim" aria-selected="false" aria-controls="panel-sim">🎛️ 시뮬레이터</button>
+    <button class="tab" type="button" role="tab" id="tab-builder" data-tab="builder" aria-selected="false" aria-controls="panel-builder">🤖 AI 프롬프트 빌더</button>
+    <button class="tab" type="button" role="tab" id="tab-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="panel-roadmap">🗺️ 로드맵 · 치트시트</button>
+    <button class="tab" type="button" role="tab" id="tab-my" data-tab="my" aria-selected="false" aria-controls="panel-my">📝 내 진도 · 메모</button>
+  </nav>
+
+  <main>
+  <!-- ═══════════════ 탭 1 · 파트 도서관 ═══════════════ -->
+  <section class="panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library">
+    <div id="libHome">
+      <div class="lib-toolbar card sec">
+        <div class="searchrow">
+          <input id="libSearch" type="search" placeholder="레슨·파트 제목 검색 (예: 180도, 렌즈, 조명, 롱테이크, 감정)" autocomplete="off" aria-label="레슨·파트 검색">
+          <button id="libSearchClear" class="btn ghost sm" type="button" hidden>지우기</button>
+        </div>
+        <div class="chips" id="libFilters" role="group" aria-label="파트 필터">
+          <button class="chip on" data-filter="all" type="button">전체 17</button>
+          <button class="chip" data-filter="core" type="button">핵심 16파트</button>
+          <button class="chip" data-filter="special" type="button">💔 감정 연출 편</button>
+          <button class="chip" data-filter="read" type="button">읽은 레슨</button>
+        </div>
+        <div class="hint" id="libCount">—</div>
+      </div>
+      <div class="part-grid" id="partGrid"></div>
+      <div id="searchResults" hidden></div>
+    </div>
+    <div id="partView" hidden>
+      <div class="pv-top">
+        <button class="btn ghost sm" id="pvBack" type="button">← 파트 도서관</button>
+        <div class="pv-prog"><span id="pvProgText">—</span><div class="bar"><i id="pvProgBar"></i></div></div>
+      </div>
+      <div class="pv-head card sec" id="pvHead"></div>
+      <div class="chapter-list" id="pvChapters"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 2 · 시뮬레이터 ═══════════════ -->
+  <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    <div class="subtabs" id="simTabs" role="tablist" aria-label="시뮬레이터 종류">
+      <button class="subtab on" type="button" data-sim="lens">🔭 렌즈 화각 · 심도</button>
+      <button class="subtab" type="button" data-sim="light">💡 3점 조명</button>
+      <button class="subtab" type="button" data-sim="axis">🎥 180도 축</button>
+      <button class="subtab" type="button" data-sim="frame">🖼️ 구도 그리드</button>
+    </div>
+
+    <!-- 시뮬 1 · 렌즈 -->
+    <div class="sim" id="sim-lens" data-simpanel="lens">
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">🔭 렌즈 화각 · 심도 <span class="hint">PART 04 · 렌즈와 원근 — 같은 자리에서 초점거리만 바꿔 비교</span></div>
+          <div class="svg-cap">프레임 미리보기 (인물 1.7m · 배경 문 2.1m, 카메라 높이 1.4m)</div>
+          <svg id="lensFrame" viewBox="0 0 480 270" role="img" aria-label="렌즈 프레임 미리보기"></svg>
+          <div class="svg-cap">위에서 본 배치 (화각 · 심도 범위)</div>
+          <svg id="lensTop" viewBox="0 0 480 150" role="img" aria-label="렌즈 화각과 심도를 위에서 본 도해"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">초점거리</span><span class="ctrl-val" id="lensFocalVal">50mm</span></div>
+            <input id="lensFocal" type="range" min="14" max="200" step="1" value="50" aria-label="초점거리">
+            <div class="presets" id="lensPresets">
+              <button type="button" data-mm="14">14</button>
+              <button type="button" data-mm="24">24</button>
+              <button type="button" data-mm="35">35</button>
+              <button type="button" data-mm="50">50</button>
+              <button type="button" data-mm="85">85</button>
+              <button type="button" data-mm="135">135</button>
+              <button type="button" data-mm="200">200</button>
+            </div>
+          </div>
+          <div class="frm-grid">
+            <label class="fld"><span>센서 크기</span>
+              <select id="lensSensor">
+                <option value="FF" selected>풀프레임 36×24mm</option>
+                <option value="APSC">APS-C 23.5×15.6mm</option>
+                <option value="MFT">마이크로 포서드 17.3×13mm</option>
+                <option value="ONE">1인치 13.2×8.8mm</option>
+              </select>
+            </label>
+            <label class="fld"><span>프레임 모드</span>
+              <select id="lensMode">
+                <option value="3:2">3:2 (센서 전체)</option>
+                <option value="16:9" selected>16:9 크롭</option>
+                <option value="9:16">9:16 세로 크롭</option>
+              </select>
+            </label>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">피사체 거리</span><span class="ctrl-val" id="lensDistVal">3.0 m</span></div>
+            <input id="lensDist" type="range" min="0.5" max="20" step="0.1" value="3" aria-label="피사체 거리">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">조리개 (F값)</span><span class="ctrl-val" id="lensApertureVal">f/2.8</span></div>
+            <input id="lensAperture" type="range" min="1.4" max="22" step="0.1" value="2.8" aria-label="조리개">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">배경까지 거리 (피사체 뒤)</span><span class="ctrl-val" id="lensBgVal">4.0 m</span></div>
+            <input id="lensBg" type="range" min="0.5" max="20" step="0.5" value="4" aria-label="배경까지 거리">
+          </div>
+          <div id="lensOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="lensExplain"></div>
+    </div>
+
+    <!-- 시뮬 2 · 조명 -->
+    <div class="sim" id="sim-light" data-simpanel="light" hidden>
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">💡 3점 조명 <span class="hint">PART 07 · 키·필·분리광과 인물 조명 구조</span></div>
+          <div class="svg-cap">얼굴에 떨어지는 빛 (키 라이트 방향·높이)</div>
+          <svg id="lightFace" viewBox="0 0 480 320" role="img" aria-label="조명에 따른 얼굴 음영 미리보기"></svg>
+          <div class="svg-cap">위에서 본 배치 (키 · 필 · 림)</div>
+          <svg id="lightTop" viewBox="0 0 480 170" role="img" aria-label="키·필·림 라이트 배치 도해"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">키 라이트 좌우 각도</span><span class="ctrl-val" id="lightAngleVal">+35°</span></div>
+            <input id="lightAngle" type="range" min="-90" max="90" step="1" value="35" aria-label="키 라이트 좌우 각도">
+            <div class="hint">0° = 정면 · ±90° = 옆에서(측광) · 음수는 왼쪽</div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">키 라이트 높이</span><span class="ctrl-val" id="lightElevVal">35°</span></div>
+            <input id="lightElev" type="range" min="0" max="70" step="1" value="35" aria-label="키 라이트 높이">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">필 라이트 세기 (키 대비)</span><span class="ctrl-val" id="lightFillVal">30%</span></div>
+            <input id="lightFill" type="range" min="0" max="100" step="1" value="30" aria-label="필 라이트 세기">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">림(분리) 라이트</span><span class="ctrl-val" id="lightRimVal">0%</span></div>
+            <input id="lightRim" type="range" min="0" max="100" step="1" value="0" aria-label="림 라이트">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">배경 밝기</span><span class="ctrl-val" id="lightBgVal">20%</span></div>
+            <input id="lightBg" type="range" min="0" max="100" step="1" value="20" aria-label="배경 밝기">
+          </div>
+          <div class="presets" id="lightPresets">
+            <button type="button" data-set="35,35,30,0,20">루프</button>
+            <button type="button" data-set="60,40,20,0,15">렘브란트</button>
+            <button type="button" data-set="0,45,35,0,20">버터플라이</button>
+            <button type="button" data-set="90,25,10,0,10">스플릿</button>
+            <button type="button" data-set="55,30,5,40,5">로우키</button>
+            <button type="button" data-set="25,30,90,25,70">하이키</button>
+          </div>
+          <div id="lightOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="lightExplain"></div>
+    </div>
+
+    <!-- 시뮬 3 · 180도 축 -->
+    <div class="sim" id="sim-axis" data-simpanel="axis" hidden>
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">🎥 180도 규칙 · 액션 축 <span class="hint">PART 10 · 축·반평면·의도적 축 전환</span></div>
+          <div class="svg-cap">위에서 본 배치 — 두 인물 A·B를 잇는 액션 축(가로선)</div>
+          <svg id="axisTop" viewBox="0 0 480 300" role="img" aria-label="180도 축 위에서 본 카메라 위치 도해"></svg>
+          <div class="svg-cap">카메라가 보는 화면</div>
+          <svg id="axisScreen" viewBox="0 0 480 230" role="img" aria-label="카메라 화면 미리보기"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">카메라 위치 각도 (동쪽 0° → 북쪽 90° → 서쪽 180° → 남쪽 270°)</span><span class="ctrl-val" id="axisAngleVal">270°</span></div>
+            <input id="axisAngle" type="range" min="0" max="359" step="1" value="270" aria-label="카메라 위치 각도">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">카메라 거리</span><span class="ctrl-val" id="axisRadiusVal">3.5 m</span></div>
+            <input id="axisRadius" type="range" min="1.6" max="6" step="0.1" value="3.5" aria-label="카메라 거리">
+          </div>
+          <div class="row">
+            <button class="btn ghost sm" id="axisSavePrev" type="button">📌 현재 각도를 기준 컷으로 저장</button>
+            <span class="hint" id="axisPrevText">기준 컷: 250°</span>
+          </div>
+          <div id="axisOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="axisExplain"></div>
+    </div>
+
+    <!-- 시뮬 4 · 구도 그리드 -->
+    <div class="sim" id="sim-frame" data-simpanel="frame" hidden>
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">🖼️ 구도 그리드 <span class="hint">PART 02 · 화면 경계와 시각적 위계</span></div>
+          <div class="svg-cap">프레임 위에서 주제(원)를 끌어 옮겨 보세요 · 수평선은 슬라이더로</div>
+          <svg id="frameSvg" viewBox="0 0 480 270" role="img" aria-label="구도 그리드 미리보기" style="touch-action:none;cursor:grab"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="frm-grid">
+            <label class="fld"><span>화면비</span>
+              <select id="frameMode">
+                <option value="16:9" selected>16:9 가로</option>
+                <option value="9:16">9:16 세로</option>
+              </select>
+            </label>
+            <label class="fld"><span>구도 그리드</span>
+              <select id="frameGrid">
+                <option value="thirds" selected>삼분할</option>
+                <option value="center">중앙 십자</option>
+                <option value="phi">황금비 (φ)</option>
+                <option value="diag">대각선</option>
+                <option value="none">그리드 없음</option>
+              </select>
+            </label>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">수평선 위치</span><span class="ctrl-val" id="frameHorizonVal">55%</span></div>
+            <input id="frameHorizon" type="range" min="0" max="100" step="1" value="55" aria-label="수평선 위치">
+          </div>
+          <div class="frm-grid">
+            <label class="fld"><span>인물 시선 방향</span>
+              <select id="frameGaze">
+                <option value="left">← 왼쪽</option>
+                <option value="right">→ 오른쪽</option>
+                <option value="front" selected>정면</option>
+              </select>
+            </label>
+            <div class="fld"><span>주제 위치</span>
+              <div class="row"><button class="btn ghost sm" id="frameReset" type="button">가운데로</button><span class="hint">드래그로 이동</span></div>
+            </div>
+          </div>
+          <div id="frameOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="frameExplain"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 3 · AI 프롬프트 빌더 ═══════════════ -->
+  <section class="panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
+    <div class="builder-grid">
+      <div class="card sec">
+        <div class="sim-title">🤖 AI 영상 프롬프트 빌더 <span class="hint">원하는 샷을 고르면 LOCK·CAMERA·NEGATIVE가 붙은 프롬프트가 나와요</span></div>
+        <div class="frm-grid">
+          <label class="fld"><span>화면비</span><select id="bAspect"></select></label>
+          <label class="fld"><span>길이</span><select id="bDur"></select></label>
+          <label class="fld"><span>샷 크기</span><select id="bShot"></select></label>
+          <label class="fld"><span>카메라 높이 · 앵글</span><select id="bAngle"></select></label>
+          <label class="fld"><span>카메라 무브먼트</span><select id="bMove"></select></label>
+          <label class="fld"><span>렌즈 느낌</span><select id="bLens"></select></label>
+          <label class="fld"><span>조명</span><select id="bLight"></select></label>
+          <label class="fld"><span>색 · 분위기</span><select id="bMood"></select></label>
+          <label class="fld wide"><span>장면 (무엇이 어디서 벌어지는가)</span><textarea id="bScene" rows="2" placeholder="예: 퇴근 직전 빈 사무실, 책상 위 봉투를 발견하는 직원"></textarea></label>
+          <label class="fld wide"><span>행동 · 연출 지시 (누가 무엇을 어떻게)</span><textarea id="bAction" rows="2" placeholder="예: 직원이 봉투를 집어 들고 잠시 멈춘 뒤 창 쪽을 본다"></textarea></label>
+          <div class="fld wide"><span>잠금 (LOCK)</span><div class="chk-group" id="bLocks"></div></div>
+          <div class="fld wide"><span>네거티브 (금지)</span><div class="chk-group" id="bNegs"></div></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost sm" id="bReset" type="button">↺ 비우기</button>
+          <button class="btn soft sm" id="bSave" type="button">💾 내 프롬프트에 저장</button>
+          <span class="hint" id="bSaveMsg"></span>
+        </div>
+        <hr class="hr">
+        <div class="sim-title small">📥 교재 레슨의 AI 프롬프트 불러오기</div>
+        <div class="row">
+          <select id="bPart" aria-label="파트 선택"></select>
+          <select id="bLesson" aria-label="레슨 선택"></select>
+          <button class="btn ghost sm" id="bLoadLesson" type="button">불러오기</button>
+        </div>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="bAttach"> 빌더 결과에 교재 레슨 프롬프트 첨부</label>
+        <div id="bLessonMeta" class="hint" style="margin-top:6px"></div>
+        <div id="bLessonPrompt" class="promptbox" hidden></div>
+        <div id="bLessonCopyRow" class="row" hidden style="margin-top:6px">
+          <button class="btn ghost sm" id="bLessonCopy" type="button">📋 교재 프롬프트만 복사</button>
+        </div>
+      </div>
+      <div class="card sec">
+        <div class="out-head"><b>출력 미리보기</b><button id="bCopyTop" class="btn primary sm" type="button">📋 복사</button></div>
+        <pre id="bOutput" class="out"></pre>
+        <div class="b-kor" id="bKor"></div>
+        <hr class="hr">
+        <div class="sim-title small">💾 내가 저장한 프롬프트 <span class="hint" id="bSavedCount"></span></div>
+        <div class="saved-list" id="bSaved"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 4 · 로드맵 · 치트시트 ═══════════════ -->
+  <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
+    <div class="card sec">
+      <div class="sim-title">🗺️ 추천 학습 경로 <span class="hint">PART 01 → 16, 그리고 감정 연출 전문편</span></div>
+      <div class="path-grid" id="pathGrid"></div>
+    </div>
+    <div class="cheat-grid" id="cheatGrid"></div>
+  </section>
+
+  <!-- ═══════════════ 탭 5 · 내 진도 · 메모 ═══════════════ -->
+  <section class="panel" id="panel-my" role="tabpanel" aria-labelledby="tab-my" hidden>
+    <div class="stat-grid" id="myStats"></div>
+    <div class="card sec">
+      <div class="sim-title small">📊 파트별 진도 <span class="hint">읽음 표시 기준</span></div>
+      <div id="myParts"></div>
+    </div>
+    <div class="card sec" style="margin-top:12px">
+      <div class="sim-title small">📝 내 메모 <span class="hint" id="myNotesCount"></span></div>
+      <div id="myNotes"></div>
+    </div>
+  </section>
+  </main>
+
+  <div class="foot">
+    🎬 시네마 아틀리에 · CINEMATIC FILM DIRECTION MASTER LIBRARY 17파트 (PART 01~16 + 감정 연출 전문편) · 읽음·메모·프롬프트는 이 브라우저에 저장되고 🔄 동기화로 옮길 수 있어요.
+  </div>
+</div>
+
+<!-- ═══════════════ 레슨 상세 모달 ═══════════════ -->
+<div id="lessonModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lmTitle" hidden>
+  <div class="modal-card">
+    <div class="lm-head">
+      <div class="lm-meta" id="lmMeta">—</div>
+      <button class="lm-close" id="lmClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <h2 id="lmTitle">—</h2>
+    <div class="lm-actions">
+      <button id="lmRead" class="btn ghost sm" type="button">✓ 읽음으로 표시</button>
+      <button id="lmPrev" class="btn ghost sm" type="button">← 이전 레슨</button>
+      <button id="lmNext" class="btn ghost sm" type="button">다음 레슨 →</button>
+    </div>
+    <div id="lmBody" class="lm-body"></div>
+    <div class="lm-notes">
+      <label class="lbl" for="lmNote">✏️ 이 레슨 메모 <span class="hint">(이 브라우저에 자동 저장 · 🔄 동기화 대상)</span></label>
+      <textarea id="lmNote" rows="3" placeholder="내가 이해한 것, 실험 결과, 촬영 아이디어..."></textarea>
+      <span class="hint" id="lmNoteSaved"></span>
+    </div>
+  </div>
+</div>

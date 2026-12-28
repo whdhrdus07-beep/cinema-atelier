@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎬 시네마 아틀리에 · 영화 연출 마스터 라이브러리</title>
+<meta name="description" content="김경환 님의 시네마 아틀리에. CINEMATIC FILM DIRECTION MASTER LIBRARY 17파트(1,371레슨)를 파트별로 읽고, 렌즈·조명·180도 축·구도 시뮬레이터로 만져 보고, AI 영상 프롬프트 빌더로 꺼내 써요.">
+<meta name="theme-color" content="#0d1016">
+<meta property="og:title" content="🎬 시네마 아틀리에">
+<meta property="og:description" content="영화 연출 마스터 라이브러리 17파트 · 인터랙티브 시뮬레이터 · AI 영상 프롬프트 빌더">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1016'/%3E%3Crect x='8' y='18' width='48' height='32' rx='5' fill='none' stroke='%23f2b84b' stroke-width='3'/%3E%3Cpath d='M8 26h48M8 42h48' stroke='%23f2b84b' stroke-width='2.4'/%3E%3Cpath d='M14 18l-4 8M26 18l-4 8M38 18l-4 8M50 18l-4 8M14 50l-4-8M26 50l-4-8M38 50l-4-8M50 50l-4-8' stroke='%23f2b84b' stroke-width='2.2'/%3E%3Cpath d='M28 29l10 5-10 5z' fill='%23e4572e'/%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   🎬 시네마 아틀리에 — 극장의 어둠 & 프로젝터 앰버
+   ========================================================= */
+:root{
+  --bg:#0c0f15;
+  --bg-2:#10141d;
+  --card:#151b27;
+  --card-2:#1a2231;
+  --card-3:#212b3d;
+  --text:#f3eee2;
+  --text-2:#c5ccd9;
+  --muted:#8793a8;
+  --line:#263144;
+  --line-soft:#1d2636;
+  --gold:#f2b84b;
+  --gold-2:#ffd680;
+  --gold-soft:rgba(242,184,75,.13);
+  --red:#e4572e;
+  --red-soft:rgba(228,87,46,.14);
+  --teal:#57c2b6;
+  --teal-soft:rgba(87,194,182,.13);
+  --green:#5fd08a;
+  --green-soft:rgba(95,208,138,.13);
+  --blue:#6aa2f2;
+  --blue-soft:rgba(106,162,242,.13);
+  --shadow:0 1px 0 rgba(255,255,255,.03), 0 18px 40px -28px rgba(0,0,0,.9);
+  --radius:18px;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(920px 540px at 92% -10%, rgba(242,184,75,.13), transparent 62%),
+    radial-gradient(760px 520px at -10% 8%, rgba(228,87,46,.09), transparent 58%),
+    radial-gradient(1000px 700px at 50% 120%, rgba(87,194,182,.06), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.62;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:rgba(242,184,75,.32)}
+[hidden]{display:none !important}
+html.hwani-owner .visitor-note{display:none !important}
+h1,h2,h3,h4,p{margin:0}
+
+/* ---------- 패밀리 바 ---------- */
+.famwrap{position:relative;z-index:2;padding:14px 0 2px}
+.famrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.famrow .ft{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-right:2px}
+.famrow a{
+  display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);
+  color:var(--text-2);font-size:11.5px;font-weight:650;text-decoration:none;white-space:nowrap;
+  transition:color .16s,border-color .16s,background .16s,transform .16s;
+}
+.famrow a:hover{color:var(--text);border-color:var(--gold);background:var(--gold-soft);transform:translateY(-1px)}
+.famrow a.on{color:#1a1204;border-color:transparent;background:linear-gradient(150deg,var(--gold-2),var(--gold));box-shadow:0 10px 22px -12px rgba(242,184,75,.85)}
+.famrow a .e{font-size:12px;line-height:1}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 110px}
+
+/* ---------- 헤더 ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 10px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,#2a3346,#151b27);border:1px solid rgba(242,184,75,.45);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 10px 26px -12px rgba(242,184,75,.45);flex:none}
+.t1{font-size:21px;font-weight:850;letter-spacing:-.03em;line-height:1.2}
+.t2{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.top-note{text-align:right;font-size:11.5px;color:var(--muted);line-height:1.55;flex:none}
+.top-note b{color:var(--gold-2);font-weight:800}
+
+/* ---------- 탭 ---------- */
+.tabs{display:flex;gap:6px;margin:6px 0 16px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none;-webkit-appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:var(--card);color:var(--text-2);border-radius:14px;
+  padding:11px 16px;font:inherit;font-size:13.5px;font-weight:750;cursor:pointer;white-space:nowrap;
+  transition:border-color .15s,color .15s,background .15s,box-shadow .15s,transform .15s;
+}
+.tab:hover{border-color:var(--gold);color:var(--text);transform:translateY(-1px)}
+.tab.on{background:linear-gradient(150deg,var(--gold-2),var(--gold));color:#1a1204;border-color:transparent;box-shadow:0 10px 22px -12px rgba(242,184,75,.8)}
+
+/* ---------- 카드·섹션 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sec{padding:16px 16px 15px}
+.sim-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.sim-title .hint{font-weight:600}
+.sim-title.small{font-size:13.5px;margin-bottom:10px}
+.hint{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.lbl{font-size:11.5px;font-weight:700;color:var(--text-2)}
+.hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid transparent;font:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .12s,box-shadow .12s,border-color .12s,background .12s,color .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(150deg,var(--gold-2),var(--gold));color:#1a1204;box-shadow:0 10px 22px -12px rgba(242,184,75,.8)}
+.btn.soft{background:var(--gold-soft);color:var(--gold-2);border-color:rgba(242,184,75,.3)}
+.btn.ghost{background:var(--card-2);color:var(--text-2);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--text)}
+.btn.sm{padding:7px 10px;font-size:12px;border-radius:9px}
+.btn.big{padding:13px 16px;font-size:14px}
+.btn.ok{background:var(--green-soft);color:var(--green);border-color:rgba(95,208,138,.32)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ---------- 칩·서브탭 ---------- */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card-2);color:var(--text-2);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--gold);color:var(--text)}
+.chip.on{background:var(--gold-soft);border-color:rgba(242,184,75,.55);color:var(--gold-2)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.subtab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text-2);border-radius:12px;padding:9px 14px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.subtab:hover{border-color:var(--gold);color:var(--text)}
+.subtab.on{background:var(--gold-soft);border-color:rgba(242,184,75,.6);color:var(--gold-2)}
+
+/* ---------- 도서관 ---------- */
+.lib-toolbar{display:grid;gap:10px;margin-bottom:14px}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0;background:var(--bg-2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 13px;font:inherit;font-size:13.5px;outline:none}
+.searchrow input:focus{border-color:var(--gold)}
+.searchrow input::placeholder{color:#5f6b80}
+.part-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:12px}
+.part-card{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;appearance:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;color:var(--text);font:inherit;transition:border-color .16s,transform .16s,background .16s,box-shadow .16s}
+.part-card:hover{border-color:rgba(242,184,75,.55);transform:translateY(-2px);box-shadow:0 18px 34px -22px rgba(242,184,75,.4)}
+.part-card .pc-top{display:flex;align-items:center;gap:9px}
+.pc-icon{width:38px;height:38px;border-radius:11px;background:var(--card-3);border:1px solid rgba(242,184,75,.25);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.pc-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+.pc-title{font-size:15px;font-weight:820;letter-spacing:-.02em;line-height:1.3}
+.pc-en{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-short{font-size:12.5px;color:var(--text-2);line-height:1.55;min-height:38px}
+.pc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);font-weight:650}
+.pc-badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;border:1px solid rgba(242,184,75,.3);background:var(--gold-soft);color:var(--gold-2)}
+.pc-badge.special{border-color:rgba(228,87,46,.35);background:var(--red-soft);color:#ff9a78}
+.bar{height:5px;border-radius:99px;background:var(--card-3);overflow:hidden;flex:1;min-width:60px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-2));width:0}
+.sr-list{display:grid;gap:8px}
+.sr-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px;color:var(--text);font:inherit}
+.sr-item:hover{border-color:rgba(242,184,75,.55);background:var(--card-2)}
+.sr-badge{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--gold);border:1px solid rgba(242,184,75,.3);border-radius:8px;padding:3px 7px;background:var(--gold-soft)}
+.sr-title{font-size:13px;font-weight:750;line-height:1.4}
+.sr-sub{font-size:11px;color:var(--muted)}
+.sr-read{margin-left:auto;flex:none;font-size:11px;color:var(--green);font-weight:800}
+
+/* ---------- 파트 뷰 ---------- */
+.pv-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pv-prog{display:flex;align-items:center;gap:8px;flex:1;font-size:11.5px;color:var(--muted);font-weight:700}
+.pv-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.pv-head .pc-icon{width:52px;height:52px;font-size:26px;border-radius:14px}
+.pv-head h2{font-size:22px;font-weight:850;letter-spacing:-.03em;line-height:1.25}
+.pv-head .pv-en{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:3px}
+.pv-head .pv-short{font-size:13.5px;color:var(--text-2);margin-top:8px}
+.pv-head .pv-meta{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+.chapter-list{display:grid;gap:10px}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.chap > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:11px;padding:13px 15px;font:inherit}
+.chap > summary::-webkit-details-marker{display:none}
+.chap > summary:hover{background:var(--card-2)}
+.chap-no{flex:none;width:30px;height:30px;border-radius:9px;background:var(--gold-soft);border:1px solid rgba(242,184,75,.3);color:var(--gold-2);font-family:var(--mono);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.chap-t{min-width:0;flex:1}
+.chap-t b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.chap-t span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;color:var(--muted);margin-top:1px}
+.chap-prog{flex:none;font-size:11px;color:var(--muted);font-weight:700}
+.chap-caret{flex:none;color:var(--muted);font-size:12px;transition:transform .15s}
+.chap[open] .chap-caret{transform:rotate(90deg)}
+.lesson-list{display:grid;gap:1px;padding:2px 8px 10px;border-top:1px solid var(--line-soft)}
+.lesson-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:650;padding:9px 8px;border-radius:10px;cursor:pointer;line-height:1.4}
+.lesson-btn:hover{background:var(--card-2);color:var(--gold-2)}
+.lesson-btn .lno{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--muted);width:30px;font-weight:700}
+.lesson-btn .lcheck{flex:none;margin-left:auto;font-size:11px;color:var(--green);font-weight:800}
+.lesson-btn.read .ltitle{color:var(--text-2)}
+.lesson-btn.read .lno{color:var(--gold)}
+
+/* ---------- 레슨 모달 ---------- */
+.modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;background:rgba(4,6,10,.78);padding:18px 12px;overflow:auto;backdrop-filter:blur(3px)}
+.modal-card{width:100%;max-width:820px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px -30px #000;padding:18px 18px 20px;margin:auto 0}
+.lm-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lm-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);font-weight:800}
+.lm-close{appearance:none;background:var(--card-2);border:1px solid var(--line);color:var(--text-2);width:32px;height:32px;border-radius:10px;font-size:14px;cursor:pointer;flex:none}
+.lm-close:hover{border-color:var(--gold);color:var(--text)}
+#lmTitle{font-size:20px;font-weight:850;letter-spacing:-.025em;line-height:1.3;margin:6px 0 10px}
+.lm-actions{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.lm-actions .btn{margin-right:2px}
+.lm-body{display:grid;gap:10px}
+.sec-block{background:var(--card-2);border:1px solid var(--line-soft);border-radius:13px;padding:12px 13px}
+.sec-block.is-prompt{border-color:rgba(87,194,182,.35);background:rgba(87,194,182,.06)}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--gold-2);letter-spacing:.01em;margin-bottom:5px}
+.sec-block.is-prompt .sec-h{color:var(--teal)}
+.sec-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border-radius:7px;background:var(--gold-soft);color:var(--gold-2);font-family:var(--mono);font-size:11px;font-weight:800;flex:none}
+.sec-block.is-prompt .sec-badge{background:var(--teal-soft);color:var(--teal)}
+.sec-text{font-size:13.5px;line-height:1.75;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.sec-text .bullet{display:block;padding-left:12px;text-indent:-12px}
+.sec-send{margin-left:auto;appearance:none;border:1px solid rgba(87,194,182,.4);background:var(--teal-soft);color:var(--teal);border-radius:8px;padding:3px 8px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;flex:none}
+.sec-send:hover{background:rgba(87,194,182,.22)}
+.lm-intro{font-size:13.5px;line-height:1.7;color:var(--text-2);background:var(--bg-2);border-left:3px solid var(--gold);border-radius:0 11px 11px 0;padding:10px 12px}
+.lm-notes{margin-top:16px;display:grid;gap:6px}
+.lm-notes textarea,#lmNote{width:100%;background:var(--bg-2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;line-height:1.6;resize:vertical;outline:none}
+.lm-notes textarea:focus{border-color:var(--gold)}
+.lm-loading{font-size:13px;color:var(--muted);padding:20px 4px}
+
+/* ---------- 시뮬레이터 ---------- */
+.sim{display:grid;gap:12px}
+.sim-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.9fr);gap:12px;align-items:start}
+.sim-visual{min-width:0}
+.sim-visual svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--bg-2);border:1px solid var(--line-soft)}
+.sim-visual svg + svg{margin-top:10px}
+.sim-visual .svg-cap{font-size:11px;color:var(--muted);font-weight:700;margin:6px 2px 4px}
+.sim-controls{display:grid;gap:11px}
+.ctrl{display:grid;gap:4px}
+.ctrl .ctrl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ctrl .ctrl-val{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--gold-2)}
+.ctrl input[type=range]{width:100%;accent-color:var(--gold);height:22px}
+.ctrl select,.ctrl input[type=text],.ctrl input[type=number]{background:var(--bg-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;font-size:12.5px;outline:none;width:100%}
+.ctrl select:focus{border-color:var(--gold)}
+.presets{display:flex;gap:5px;flex-wrap:wrap}
+.presets button{appearance:none;border:1px solid var(--line);background:var(--card-2);color:var(--text-2);border-radius:8px;padding:4px 8px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}
+.presets button:hover{border-color:var(--gold);color:var(--gold-2)}
+.outgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:4px}
+.outcard{background:var(--card-2);border:1px solid var(--line-soft);border-radius:11px;padding:8px 10px;min-width:0}
+.outcard span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+.outcard b{display:block;font-size:14px;font-weight:820;color:var(--text);letter-spacing:-.01em;line-height:1.35;word-break:break-word}
+.outcard.wide{grid-column:1 / -1}
+.outcard.warn{border-color:rgba(228,87,46,.45);background:var(--red-soft)}
+.outcard.warn b{color:#ff9a78}
+.outcard.good{border-color:rgba(95,208,138,.4);background:var(--green-soft)}
+.outcard.good b{color:var(--green)}
+.sim-explain{font-size:13px;line-height:1.7;color:var(--text-2)}
+.sim-explain h4{font-size:12.5px;font-weight:800;color:var(--gold-2);margin:0 0 4px}
+.sim-explain .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.sim-explain .ex-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px}
+.sim-explain .link-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sim-explain .link-chip{appearance:none;border:1px solid rgba(242,184,75,.3);background:var(--gold-soft);color:var(--gold-2);border-radius:999px;padding:5px 10px;font:inherit;font-size:11.5px;font-weight:750;cursor:pointer}
+.sim-explain .link-chip:hover{border-color:var(--gold)}
+.sim-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+
+/* ---------- 프롬프트 빌더 ---------- */
+.builder-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:12px;align-items:start}
+.frm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.fld{display:grid;gap:4px;min-width:0}
+.fld > span{font-size:11px;font-weight:750;color:var(--text-2)}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--bg-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 10px;font:inherit;font-size:12.5px;outline:none}
+.fld textarea{resize:vertical;line-height:1.55}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold)}
+.fld.wide{grid-column:1 / -1}
+.chk-group{display:flex;flex-wrap:wrap;gap:5px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;color:var(--text-2);background:var(--card-2);border:1px solid var(--line-soft);border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap;flex:none}
+.chk input{accent-color:var(--gold)}
+.chk.on{border-color:rgba(242,184,75,.5);color:var(--gold-2)}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.row select{flex:1;min-width:120px;background:var(--bg-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;font-size:12.5px;outline:none}
+.promptbox{margin-top:8px;background:var(--bg-2);border:1px solid rgba(87,194,182,.35);border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;color:var(--text)}
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.out-head b{font-size:13.5px;font-weight:800}
+pre.out{margin:0;background:#0a0d13;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:#e8e2d2;max-height:420px;overflow:auto}
+.b-kor{font-size:12px;color:var(--text-2);line-height:1.6;margin-top:8px}
+.saved-list{display:grid;gap:6px;margin-top:8px}
+.saved-item{display:flex;align-items:center;gap:8px;background:var(--card-2);border:1px solid var(--line-soft);border-radius:10px;padding:7px 9px}
+.saved-item .sv-t{flex:1;min-width:0;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-item button{appearance:none;background:var(--card-3);border:1px solid var(--line);color:var(--text-2);border-radius:8px;padding:3px 7px;font:inherit;font-size:11px;font-weight:750;cursor:pointer}
+.saved-item button:hover{border-color:var(--gold);color:var(--gold-2)}
+
+/* ---------- 로드맵 · 치트시트 ---------- */
+.path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.path-card{background:var(--card-2);border:1px solid var(--line-soft);border-radius:13px;padding:12px 13px}
+.path-card b{display:block;font-size:13px;font-weight:820;margin-bottom:6px}
+.path-card .pc-links{display:flex;gap:5px;flex-wrap:wrap}
+.pc-link{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text-2);border-radius:9px;padding:4px 8px;font:inherit;font-size:11.5px;font-weight:750;cursor:pointer}
+.pc-link:hover{border-color:var(--gold);color:var(--gold-2)}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px}
+.cheat h3{font-size:14px;font-weight:820;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.cheat .cs-src{font-size:10.5px;color:var(--muted);font-weight:700;font-family:var(--mono);letter-spacing:.03em;margin-bottom:8px}
+.cheat .cs-desc{font-size:12.5px;color:var(--text-2);line-height:1.6;margin-bottom:7px}
+.cheat .cs-row{display:grid;grid-template-columns:minmax(78px,.6fr) minmax(0,1.4fr);gap:8px;padding:6px 0;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.55}
+.cheat .cs-row:first-of-type{border-top:0}
+.cheat .cs-row b{color:var(--gold-2);font-weight:800}
+.cheat .cs-row span{color:var(--text-2)}
+.cheat .cs-row small{display:block;color:var(--muted);font-size:11px}
+
+/* ---------- 내 진도 ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
+.stat span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:24px;font-weight:850;letter-spacing:-.02em;color:var(--gold-2);line-height:1.25}
+.stat small{display:block;font-size:11px;color:var(--muted)}
+.my-part-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:12.5px}
+.my-part-row:first-child{border-top:0}
+.my-part-row .mp-i{flex:none;width:26px;text-align:center;font-size:15px}
+.my-part-row .mp-t{flex:0 0 150px;min-width:0;font-weight:750;cursor:pointer;background:none;border:0;color:var(--text);font:inherit;text-align:left;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-part-row .mp-t:hover{color:var(--gold-2)}
+.my-part-row .mp-n{flex:none;font-family:var(--mono);font-size:11px;color:var(--muted);width:62px;text-align:right}
+.note-item{display:block;width:100%;text-align:left;appearance:none;background:var(--card-2);border:1px solid var(--line-soft);border-radius:11px;padding:9px 11px;color:var(--text);font:inherit;cursor:pointer;margin-top:6px}
+.note-item:hover{border-color:rgba(242,184,75,.5)}
+.note-item b{display:block;font-size:12px;font-weight:800;color:var(--gold-2)}
+.note-item span{display:block;font-size:12.5px;color:var(--text-2);line-height:1.55;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.note-item small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
+
+/* ---------- 푸터 ---------- */
+.foot{margin-top:26px;text-align:center;font-size:11px;color:var(--muted);line-height:1.7}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:900px){
+  .sim-grid,.builder-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:14.5px}
+  .wrap{padding:0 12px 110px}
+  .top{flex-direction:column;align-items:flex-start;gap:6px}
+  .top-note{text-align:left}
+  .tabs{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .tab{padding:9px 12px;font-size:12.5px}
+  .part-grid{grid-template-columns:1fr}
+  .frm-grid{grid-template-columns:1fr}
+  .outgrid{grid-template-columns:1fr 1fr}
+  .pv-head{flex-direction:column}
+  .modal{padding:8px 6px}
+  .modal-card{padding:14px 13px 16px;border-radius:16px}
+  #lmTitle{font-size:18px}
+  .my-part-row .mp-t{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<!-- HWANI_OWNER_GUARD_CSS -->
+<style>
+/* ===== 화니 본인 전용 · 운영자 모드 =====
+   - [data-owner-only] 요소(운영자 전용 탭: 유튜브·아카이브·일러스트 아틀리에·포트폴리오·설정 등)는 운영자 모드에서만 표시
+   - 패밀리 바 자체는 누구에게나 그대로 보이고, 운영자 모드가 꺼지면 운영자 전용 탭(data-owner-only)만 숨김
+   - #hwaniOwnerBadge 는 이 브라우저에서 한 번이라도 운영자 인증을 거친 경우(html.hwani-owner-capable)에만 표시
+   - 배지 터치: 불 켜짐(금빛 🔓) ↔ 불 꺼짐(회색 🔒) 토글 */
+[data-owner-only]{display:none !important}
+html.hwani-owner [data-owner-only]{display:inline-flex !important}
+html.hwani-owner details[data-owner-only]{display:block !important}
+html:not(.hwani-owner) .owner-only{display:none !important}
+html:not(.hwani-owner-capable) #hwaniOwnerBadge{display:none !important}
+html.hwani-owner-capable #hwaniOwnerBadge{display:inline-flex !important}
+#hwaniOwnerToast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:2147483000;max-width:calc(100vw - 32px);
+  padding:9px 15px;border-radius:999px;background:rgba(18,20,28,.95);color:#fff;border:1px solid rgba(255,255,255,.16);
+  font:600 12.5px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  letter-spacing:.2px;text-align:center;box-shadow:0 14px 34px -14px rgba(0,0,0,.75);
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+}
+#hwaniOwnerToast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#hwaniOwnerToast{transition:none}}
+#hwaniOwnerBadge{
+  position:fixed;right:16px;bottom:108px;z-index:9990;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:5px;margin:0;
+  padding:5px 11px;border-radius:999px;-webkit-appearance:none;appearance:none;
+  border:1px solid rgba(231,215,95,.55);background:rgba(19,24,33,.92);color:#f4ecb8;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:.2px;white-space:nowrap;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px);text-decoration:none;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;
+}
+/* 불 켜짐 — 금빛 테두리 + 은은한 빛무리 */
+html.hwani-owner #hwaniOwnerBadge{box-shadow:0 0 0 3px rgba(231,215,95,.14),0 8px 24px rgba(0,0,0,.32)}
+#hwaniOwnerBadge:hover,#hwaniOwnerBadge:focus-visible{transform:translateY(-1px);border-color:#e7d75f;background:rgba(31,38,52,.96);outline:none}
+/* 불 꺼짐 — 회색·어두운 톤으로 남아 있고, 다시 터치하면 불이 켜져요 */
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge{
+  border-color:rgba(255,255,255,.16);background:rgba(19,24,33,.72);color:#8f9bac;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:hover,
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
+  border-color:rgba(231,215,95,.72);color:#f4ecb8;background:rgba(31,38,52,.96);
+}
+#hwaniOwnerBadge::after{
+  content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);
+  width:max-content;max-width:min(250px,calc(100vw - 32px));
+  padding:7px 10px;border-radius:9px;background:rgba(12,15,22,.97);color:#eef2f7;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px -12px rgba(0,0,0,.8);
+  font-size:11.5px;font-weight:600;line-height:1.45;letter-spacing:.1px;text-align:left;white-space:normal;
+  opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;
+}
+#hwaniOwnerBadge:hover::after,#hwaniOwnerBadge:focus-visible::after{opacity:1;transform:translateY(0)}
+@media (max-width:420px){
+  #hwaniOwnerBadge{right:12px;bottom:100px;padding:4px 10px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){#hwaniOwnerBadge,#hwaniOwnerBadge::after{transition:none}}
+</style>
+<!-- /HWANI_OWNER_GUARD_CSS -->
+</head>
+
+<body>
+<div class="wrap">
+  <div class="famwrap">
+    <nav class="famrow" aria-label="패밀리 사이트">
+      <span class="ft">FAMILY</span>
+      <a href="https://whdhrdus07-beep.github.io/free-hub/"><span class="e">🎁</span>무료 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/buildit-hub/"><span class="e">🗺️</span>빌드잇 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/cut-atelier/"><span class="e">🎬</span>컷 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/ai-atelier/"><span class="e">🧠</span>AI 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/beauty-atelier/"><span class="e">💄</span>뷰티 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/font-atelier/"><span class="e">🔤</span>폰트 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/cafe-atelier/"><span class="e">☕</span>카페 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/gifticon-atelier/"><span class="e">🎟️</span>기프티콘 아틀리에</a>
+      <a class="on" href="./" aria-current="page"><span class="e">🎬</span>시네마 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/youtube-atelier/" data-owner-only hidden><span class="e">📺</span>유튜브 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/archive-atelier/" data-owner-only hidden><span class="e">🗄️</span>아카이브 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/illustration-atelier/" data-owner-only hidden><span class="e">🎨</span>일러스트 아틀리에</a>
+      <a href="https://hwani-portfolio.vercel.app" data-owner-only hidden><span class="e">💼</span>포트폴리오</a>
+      <a href="https://blog.naver.com/whdhrdus07" target="_blank" rel="noopener noreferrer"><span class="e">📝</span>블로그</a>
+    </nav>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎬</div>
+      <div>
+        <div class="t1">시네마 아틀리에</div>
+        <div class="t2">CINEMATIC FILM DIRECTION MASTER LIBRARY · 17파트 · 1,371레슨 · 시뮬레이터 · AI 프롬프트 빌더</div>
+      </div>
+    </div>
+    <div class="top-note">
+      <span class="owner-only">읽은 레슨 <b id="topRead">0</b> / 1,371 · 메모 <b id="topNotes">0</b></span>
+      <span class="visitor-note">원리를 이해하고 · 시뮬레이터로 만져 보고 · AI 프롬프트로 꺼내 쓰기</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="시네마 아틀리에 탭">
+    <button class="tab on" type="button" role="tab" id="tab-library" data-tab="library" aria-selected="true" aria-controls="panel-library">📚 파트 도서관</button>
+    <button class="tab" type="button" role="tab" id="tab-sim" data-tab="sim" aria-selected="false" aria-controls="panel-sim">🎛️ 시뮬레이터</button>
+    <button class="tab" type="button" role="tab" id="tab-builder" data-tab="builder" aria-selected="false" aria-controls="panel-builder">🤖 AI 프롬프트 빌더</button>
+    <button class="tab" type="button" role="tab" id="tab-roadmap" data-tab="roadmap" aria-selected="false" aria-controls="panel-roadmap">🗺️ 로드맵 · 치트시트</button>
+    <button class="tab" type="button" role="tab" id="tab-my" data-tab="my" aria-selected="false" aria-controls="panel-my">📝 내 진도 · 메모</button>
+  </nav>
+
+  <main>
+  <!-- ═══════════════ 탭 1 · 파트 도서관 ═══════════════ -->
+  <section class="panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library">
+    <div id="libHome">
+      <div class="lib-toolbar card sec">
+        <div class="searchrow">
+          <input id="libSearch" type="search" placeholder="레슨·파트 제목 검색 (예: 180도, 렌즈, 조명, 롱테이크, 감정)" autocomplete="off" aria-label="레슨·파트 검색">
+          <button id="libSearchClear" class="btn ghost sm" type="button" hidden>지우기</button>
+        </div>
+        <div class="chips" id="libFilters" role="group" aria-label="파트 필터">
+          <button class="chip on" data-filter="all" type="button">전체 17</button>
+          <button class="chip" data-filter="core" type="button">핵심 16파트</button>
+          <button class="chip" data-filter="special" type="button">💔 감정 연출 편</button>
+          <button class="chip" data-filter="read" type="button">읽은 레슨</button>
+        </div>
+        <div class="hint" id="libCount">—</div>
+      </div>
+      <div class="part-grid" id="partGrid"></div>
+      <div id="searchResults" hidden></div>
+    </div>
+    <div id="partView" hidden>
+      <div class="pv-top">
+        <button class="btn ghost sm" id="pvBack" type="button">← 파트 도서관</button>
+        <div class="pv-prog"><span id="pvProgText">—</span><div class="bar"><i id="pvProgBar"></i></div></div>
+      </div>
+      <div class="pv-head card sec" id="pvHead"></div>
+      <div class="chapter-list" id="pvChapters"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 2 · 시뮬레이터 ═══════════════ -->
+  <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    <div class="subtabs" id="simTabs" role="tablist" aria-label="시뮬레이터 종류">
+      <button class="subtab on" type="button" data-sim="lens">🔭 렌즈 화각 · 심도</button>
+      <button class="subtab" type="button" data-sim="light">💡 3점 조명</button>
+      <button class="subtab" type="button" data-sim="axis">🎥 180도 축</button>
+      <button class="subtab" type="button" data-sim="frame">🖼️ 구도 그리드</button>
+    </div>
+
+    <!-- 시뮬 1 · 렌즈 -->
+    <div class="sim" id="sim-lens" data-simpanel="lens">
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">🔭 렌즈 화각 · 심도 <span class="hint">PART 04 · 렌즈와 원근 — 같은 자리에서 초점거리만 바꿔 비교</span></div>
+          <div class="svg-cap">프레임 미리보기 (인물 1.7m · 배경 문 2.1m, 카메라 높이 1.4m)</div>
+          <svg id="lensFrame" viewBox="0 0 480 270" role="img" aria-label="렌즈 프레임 미리보기"></svg>
+          <div class="svg-cap">위에서 본 배치 (화각 · 심도 범위)</div>
+          <svg id="lensTop" viewBox="0 0 480 150" role="img" aria-label="렌즈 화각과 심도를 위에서 본 도해"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">초점거리</span><span class="ctrl-val" id="lensFocalVal">50mm</span></div>
+            <input id="lensFocal" type="range" min="14" max="200" step="1" value="50" aria-label="초점거리">
+            <div class="presets" id="lensPresets">
+              <button type="button" data-mm="14">14</button>
+              <button type="button" data-mm="24">24</button>
+              <button type="button" data-mm="35">35</button>
+              <button type="button" data-mm="50">50</button>
+              <button type="button" data-mm="85">85</button>
+              <button type="button" data-mm="135">135</button>
+              <button type="button" data-mm="200">200</button>
+            </div>
+          </div>
+          <div class="frm-grid">
+            <label class="fld"><span>센서 크기</span>
+              <select id="lensSensor">
+                <option value="FF" selected>풀프레임 36×24mm</option>
+                <option value="APSC">APS-C 23.5×15.6mm</option>
+                <option value="MFT">마이크로 포서드 17.3×13mm</option>
+                <option value="ONE">1인치 13.2×8.8mm</option>
+              </select>
+            </label>
+            <label class="fld"><span>프레임 모드</span>
+              <select id="lensMode">
+                <option value="3:2">3:2 (센서 전체)</option>
+                <option value="16:9" selected>16:9 크롭</option>
+                <option value="9:16">9:16 세로 크롭</option>
+              </select>
+            </label>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">피사체 거리</span><span class="ctrl-val" id="lensDistVal">3.0 m</span></div>
+            <input id="lensDist" type="range" min="0.5" max="20" step="0.1" value="3" aria-label="피사체 거리">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">조리개 (F값)</span><span class="ctrl-val" id="lensApertureVal">f/2.8</span></div>
+            <input id="lensAperture" type="range" min="1.4" max="22" step="0.1" value="2.8" aria-label="조리개">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">배경까지 거리 (피사체 뒤)</span><span class="ctrl-val" id="lensBgVal">4.0 m</span></div>
+            <input id="lensBg" type="range" min="0.5" max="20" step="0.5" value="4" aria-label="배경까지 거리">
+          </div>
+          <div id="lensOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="lensExplain"></div>
+    </div>
+
+    <!-- 시뮬 2 · 조명 -->
+    <div class="sim" id="sim-light" data-simpanel="light" hidden>
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">💡 3점 조명 <span class="hint">PART 07 · 키·필·분리광과 인물 조명 구조</span></div>
+          <div class="svg-cap">얼굴에 떨어지는 빛 (키 라이트 방향·높이)</div>
+          <svg id="lightFace" viewBox="0 0 480 320" role="img" aria-label="조명에 따른 얼굴 음영 미리보기"></svg>
+          <div class="svg-cap">위에서 본 배치 (키 · 필 · 림)</div>
+          <svg id="lightTop" viewBox="0 0 480 170" role="img" aria-label="키·필·림 라이트 배치 도해"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">키 라이트 좌우 각도</span><span class="ctrl-val" id="lightAngleVal">+35°</span></div>
+            <input id="lightAngle" type="range" min="-90" max="90" step="1" value="35" aria-label="키 라이트 좌우 각도">
+            <div class="hint">0° = 정면 · ±90° = 옆에서(측광) · 음수는 왼쪽</div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">키 라이트 높이</span><span class="ctrl-val" id="lightElevVal">35°</span></div>
+            <input id="lightElev" type="range" min="0" max="70" step="1" value="35" aria-label="키 라이트 높이">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">필 라이트 세기 (키 대비)</span><span class="ctrl-val" id="lightFillVal">30%</span></div>
+            <input id="lightFill" type="range" min="0" max="100" step="1" value="30" aria-label="필 라이트 세기">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">림(분리) 라이트</span><span class="ctrl-val" id="lightRimVal">0%</span></div>
+            <input id="lightRim" type="range" min="0" max="100" step="1" value="0" aria-label="림 라이트">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">배경 밝기</span><span class="ctrl-val" id="lightBgVal">20%</span></div>
+            <input id="lightBg" type="range" min="0" max="100" step="1" value="20" aria-label="배경 밝기">
+          </div>
+          <div class="presets" id="lightPresets">
+            <button type="button" data-set="35,35,30,0,20">루프</button>
+            <button type="button" data-set="60,40,20,0,15">렘브란트</button>
+            <button type="button" data-set="0,45,35,0,20">버터플라이</button>
+            <button type="button" data-set="90,25,10,0,10">스플릿</button>
+            <button type="button" data-set="55,30,5,40,5">로우키</button>
+            <button type="button" data-set="25,30,90,25,70">하이키</button>
+          </div>
+          <div id="lightOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="lightExplain"></div>
+    </div>
+
+    <!-- 시뮬 3 · 180도 축 -->
+    <div class="sim" id="sim-axis" data-simpanel="axis" hidden>
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">🎥 180도 규칙 · 액션 축 <span class="hint">PART 10 · 축·반평면·의도적 축 전환</span></div>
+          <div class="svg-cap">위에서 본 배치 — 두 인물 A·B를 잇는 액션 축(가로선)</div>
+          <svg id="axisTop" viewBox="0 0 480 300" role="img" aria-label="180도 축 위에서 본 카메라 위치 도해"></svg>
+          <div class="svg-cap">카메라가 보는 화면</div>
+          <svg id="axisScreen" viewBox="0 0 480 230" role="img" aria-label="카메라 화면 미리보기"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">카메라 위치 각도 (동쪽 0° → 북쪽 90° → 서쪽 180° → 남쪽 270°)</span><span class="ctrl-val" id="axisAngleVal">270°</span></div>
+            <input id="axisAngle" type="range" min="0" max="359" step="1" value="270" aria-label="카메라 위치 각도">
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">카메라 거리</span><span class="ctrl-val" id="axisRadiusVal">3.5 m</span></div>
+            <input id="axisRadius" type="range" min="1.6" max="6" step="0.1" value="3.5" aria-label="카메라 거리">
+          </div>
+          <div class="row">
+            <button class="btn ghost sm" id="axisSavePrev" type="button">📌 현재 각도를 기준 컷으로 저장</button>
+            <span class="hint" id="axisPrevText">기준 컷: 250°</span>
+          </div>
+          <div id="axisOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="axisExplain"></div>
+    </div>
+
+    <!-- 시뮬 4 · 구도 그리드 -->
+    <div class="sim" id="sim-frame" data-simpanel="frame" hidden>
+      <div class="sim-grid">
+        <div class="card sec sim-visual">
+          <div class="sim-title">🖼️ 구도 그리드 <span class="hint">PART 02 · 화면 경계와 시각적 위계</span></div>
+          <div class="svg-cap">프레임 위에서 주제(원)를 끌어 옮겨 보세요 · 수평선은 슬라이더로</div>
+          <svg id="frameSvg" viewBox="0 0 480 270" role="img" aria-label="구도 그리드 미리보기" style="touch-action:none;cursor:grab"></svg>
+        </div>
+        <div class="card sec sim-controls">
+          <div class="frm-grid">
+            <label class="fld"><span>화면비</span>
+              <select id="frameMode">
+                <option value="16:9" selected>16:9 가로</option>
+                <option value="9:16">9:16 세로</option>
+              </select>
+            </label>
+            <label class="fld"><span>구도 그리드</span>
+              <select id="frameGrid">
+                <option value="thirds" selected>삼분할</option>
+                <option value="center">중앙 십자</option>
+                <option value="phi">황금비 (φ)</option>
+                <option value="diag">대각선</option>
+                <option value="none">그리드 없음</option>
+              </select>
+            </label>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-top"><span class="lbl">수평선 위치</span><span class="ctrl-val" id="frameHorizonVal">55%</span></div>
+            <input id="frameHorizon" type="range" min="0" max="100" step="1" value="55" aria-label="수평선 위치">
+          </div>
+          <div class="frm-grid">
+            <label class="fld"><span>인물 시선 방향</span>
+              <select id="frameGaze">
+                <option value="left">← 왼쪽</option>
+                <option value="right">→ 오른쪽</option>
+                <option value="front" selected>정면</option>
+              </select>
+            </label>
+            <div class="fld"><span>주제 위치</span>
+              <div class="row"><button class="btn ghost sm" id="frameReset" type="button">가운데로</button><span class="hint">드래그로 이동</span></div>
+            </div>
+          </div>
+          <div id="frameOut" class="outgrid"></div>
+        </div>
+      </div>
+      <div class="card sec sim-explain" id="frameExplain"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 3 · AI 프롬프트 빌더 ═══════════════ -->
+  <section class="panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
+    <div class="builder-grid">
+      <div class="card sec">
+        <div class="sim-title">🤖 AI 영상 프롬프트 빌더 <span class="hint">원하는 샷을 고르면 LOCK·CAMERA·NEGATIVE가 붙은 프롬프트가 나와요</span></div>
+        <div class="frm-grid">
+          <label class="fld"><span>화면비</span><select id="bAspect"></select></label>
+          <label class="fld"><span>길이</span><select id="bDur"></select></label>
+          <label class="fld"><span>샷 크기</span><select id="bShot"></select></label>
+          <label class="fld"><span>카메라 높이 · 앵글</span><select id="bAngle"></select></label>
+          <label class="fld"><span>카메라 무브먼트</span><select id="bMove"></select></label>
+          <label class="fld"><span>렌즈 느낌</span><select id="bLens"></select></label>
+          <label class="fld"><span>조명</span><select id="bLight"></select></label>
+          <label class="fld"><span>색 · 분위기</span><select id="bMood"></select></label>
+          <label class="fld wide"><span>장면 (무엇이 어디서 벌어지는가)</span><textarea id="bScene" rows="2" placeholder="예: 퇴근 직전 빈 사무실, 책상 위 봉투를 발견하는 직원"></textarea></label>
+          <label class="fld wide"><span>행동 · 연출 지시 (누가 무엇을 어떻게)</span><textarea id="bAction" rows="2" placeholder="예: 직원이 봉투를 집어 들고 잠시 멈춘 뒤 창 쪽을 본다"></textarea></label>
+          <div class="fld wide"><span>잠금 (LOCK)</span><div class="chk-group" id="bLocks"></div></div>
+          <div class="fld wide"><span>네거티브 (금지)</span><div class="chk-group" id="bNegs"></div></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost sm" id="bReset" type="button">↺ 비우기</button>
+          <button class="btn soft sm" id="bSave" type="button">💾 내 프롬프트에 저장</button>
+          <span class="hint" id="bSaveMsg"></span>
+        </div>
+        <hr class="hr">
+        <div class="sim-title small">📥 교재 레슨의 AI 프롬프트 불러오기</div>
+        <div class="row">
+          <select id="bPart" aria-label="파트 선택"></select>
+          <select id="bLesson" aria-label="레슨 선택"></select>
+          <button class="btn ghost sm" id="bLoadLesson" type="button">불러오기</button>
+        </div>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="bAttach"> 빌더 결과에 교재 레슨 프롬프트 첨부</label>
+        <div id="bLessonMeta" class="hint" style="margin-top:6px"></div>
+        <div id="bLessonPrompt" class="promptbox" hidden></div>
+        <div id="bLessonCopyRow" class="row" hidden style="margin-top:6px">
+          <button class="btn ghost sm" id="bLessonCopy" type="button">📋 교재 프롬프트만 복사</button>
+        </div>
+      </div>
+      <div class="card sec">
+        <div class="out-head"><b>출력 미리보기</b><button id="bCopyTop" class="btn primary sm" type="button">📋 복사</button></div>
+        <pre id="bOutput" class="out"></pre>
+        <div class="b-kor" id="bKor"></div>
+        <hr class="hr">
+        <div class="sim-title small">💾 내가 저장한 프롬프트 <span class="hint" id="bSavedCount"></span></div>
+        <div class="saved-list" id="bSaved"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 탭 4 · 로드맵 · 치트시트 ═══════════════ -->
+  <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
+    <div class="card sec">
+      <div class="sim-title">🗺️ 추천 학습 경로 <span class="hint">PART 01 → 16, 그리고 감정 연출 전문편</span></div>
+      <div class="path-grid" id="pathGrid"></div>
+    </div>
+    <div class="cheat-grid" id="cheatGrid"></div>
+  </section>
+
+  <!-- ═══════════════ 탭 5 · 내 진도 · 메모 ═══════════════ -->
+  <section class="panel" id="panel-my" role="tabpanel" aria-labelledby="tab-my" hidden>
+    <div class="stat-grid" id="myStats"></div>
+    <div class="card sec">
+      <div class="sim-title small">📊 파트별 진도 <span class="hint">읽음 표시 기준</span></div>
+      <div id="myParts"></div>
+    </div>
+    <div class="card sec" style="margin-top:12px">
+      <div class="sim-title small">📝 내 메모 <span class="hint" id="myNotesCount"></span></div>
+      <div id="myNotes"></div>
+    </div>
+  </section>
+  </main>
+
+  <div class="foot">
+    🎬 시네마 아틀리에 · CINEMATIC FILM DIRECTION MASTER LIBRARY 17파트 (PART 01~16 + 감정 연출 전문편) · 읽음·메모·프롬프트는 이 브라우저에 저장되고 🔄 동기화로 옮길 수 있어요.
+  </div>
+</div>
+
+<!-- ═══════════════ 레슨 상세 모달 ═══════════════ -->
+<div id="lessonModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lmTitle" hidden>
+  <div class="modal-card">
+    <div class="lm-head">
+      <div class="lm-meta" id="lmMeta">—</div>
+      <button class="lm-close" id="lmClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <h2 id="lmTitle">—</h2>
+    <div class="lm-actions">
+      <button id="lmRead" class="btn ghost sm" type="button">✓ 읽음으로 표시</button>
+      <button id="lmPrev" class="btn ghost sm" type="button">← 이전 레슨</button>
+      <button id="lmNext" class="btn ghost sm" type="button">다음 레슨 →</button>
+    </div>
+    <div id="lmBody" class="lm-body"></div>
+    <div class="lm-notes">
+      <label class="lbl" for="lmNote">✏️ 이 레슨 메모 <span class="hint">(이 브라우저에 자동 저장 · 🔄 동기화 대상)</span></label>
+      <textarea id="lmNote" rows="3" placeholder="내가 이해한 것, 실험 결과, 촬영 아이디어..."></textarea>
+      <span class="hint" id="lmNoteSaved"></span>
+    </div>
+  </div>
+</div>
+
+<script src="data/cinema-index.js"></script>
+<script src="data/curation.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ════════════════════════════════════════════════════════════
+   🎬 시네마 아틀리에 — 앱 스크립트
+   - 데이터: data/cinema-index.js (구조), data/deep/{pid}.js (레슨 본문, 지연 로드), data/curation.js
+   - 저장: localStorage  cin.read.v1 · cin.notes.v1 · cin.prompts.v1 · cin.sim.v1 · cin.builder.v1
+   ════════════════════════════════════════════════════════════ */
+var INDEX = window.CINEMA_INDEX || { order: [], parts: {} };
+var CUR = window.CINEMA_CURATION || {};
+var PART_ORDER = INDEX.order || [];
+var K_READ = 'cin.read.v1', K_NOTES = 'cin.notes.v1', K_PROMPTS = 'cin.prompts.v1', K_SIM = 'cin.sim.v1', K_BUILDER = 'cin.builder.v1';
+var TOTAL = 0;
+PART_ORDER.forEach(function(pid){ TOTAL += (INDEX.parts[pid].lessons || []).length; });
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad2(n){ n = String(n); return n.length < 2 ? '0' + n : n; }
+function ls(k, def){ try{ var v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); }catch(e){ return def; } }
+function lset(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function partOf(pid){ return INDEX.parts[pid]; }
+function lkeyOf(l){ return String(l.key != null ? l.key : l.no); }
+function lcodeOf(l){ return l.code ? l.code : ('L' + pad2(l.no)); }
+function keyOf(pid, l){ return pid + ':' + lkeyOf(l); }
+
+var readMap = ls(K_READ, {}) || {};
+var notes = ls(K_NOTES, {}) || {};
+var savedPrompts = ls(K_PROMPTS, []) || [];
+var simStore = ls(K_SIM, {}) || {};
+
+function countRead(pid){
+  var p = partOf(pid), n = 0;
+  (p.lessons || []).forEach(function(l){ if(readMap[keyOf(pid, l)]) n++; });
+  return n;
+}
+function readTotal(){
+  var n = 0; PART_ORDER.forEach(function(pid){ n += countRead(pid); });
+  return n;
+}
+function noteCount(){ var n = 0; Object.keys(notes).forEach(function(k){ if(notes[k] && notes[k].t) n++; }); return n; }
+function findLesson(pid, key){
+  var p = partOf(pid); if(!p) return null;
+  for(var i = 0; i < p.lessons.length; i++){ if(lkeyOf(p.lessons[i]) === String(key)) return { l: p.lessons[i], idx: i }; }
+  return null;
+}
+
+/* ---------- 레슨 본문 지연 로드 ---------- */
+var deepWaiters = {};
+function loadDeep(pid, ok, fail){
+  if(window.CINEMA_DEEP && window.CINEMA_DEEP[pid]){ ok(); return; }
+  if(deepWaiters[pid]){ deepWaiters[pid].push({ok: ok, fail: fail}); return; }
+  deepWaiters[pid] = [{ok: ok, fail: fail}];
+  var s = document.createElement('script');
+  s.src = 'data/deep/' + pid + '.js';
+  s.async = true;
+  s.onload = function(){
+    var list = deepWaiters[pid] || []; delete deepWaiters[pid];
+    list.forEach(function(w){ try{ w.ok(); }catch(e){ console.error(e); } });
+  };
+  s.onerror = function(){
+    var list = deepWaiters[pid] || []; delete deepWaiters[pid];
+    list.forEach(function(w){ if(w.fail) w.fail(); });
+  };
+  document.head.appendChild(s);
+}
+
+/* ════════════════ 탭 ════════════════ */
+var TAB_NAMES = ['library', 'sim', 'builder', 'roadmap', 'my'];
+function showTab(name){
+  TAB_NAMES.forEach(function(t){
+    var b = $('tab-' + t), p = $('panel-' + t);
+    if(b){ b.classList.toggle('on', t === name); b.setAttribute('aria-selected', t === name ? 'true' : 'false'); }
+    if(p){ p.hidden = (t !== name); }
+  });
+  if(name === 'my') renderMy();
+  if(name === 'roadmap') renderRoadmap();
+  if(name === 'builder'){ initBuilderOnce(); buildPrompt(); renderSavedPrompts(); }
+  if(name === 'sim') simsInitOnce();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
+/* ════════════════ 상단 통계 ════════════════ */
+function updateTop(){
+  var r = $('topRead'), n = $('topNotes');
+  if(r) r.textContent = String(readTotal());
+  if(n) n.textContent = String(noteCount());
+}
+
+/* ════════════════ 파트 도서관 ════════════════ */
+var libState = { filter: 'all', q: '', part: null };
+
+function renderPartGrid(){
+  var grid = $('partGrid');
+  if(!grid) return;
+  var html = '';
+  PART_ORDER.forEach(function(pid){
+    var p = partOf(pid);
+    if(libState.filter === 'core' && p.group !== 'core') return;
+    if(libState.filter === 'special' && p.group !== 'special') return;
+    var n = p.lessons.length, r = countRead(pid), pct = n ? Math.round(r / n * 100) : 0;
+    html += '<button class="part-card" type="button" data-part="' + pid + '">'
+      + '<div class="pc-top"><div class="pc-icon" aria-hidden="true">' + p.icon + '</div>'
+      + '<div style="min-width:0"><div class="pc-no">PART ' + esc(p.no) + ' · ' + esc(String(p.slug || '').replace(/_/g, ' ')) + '</div>'
+      + '<div class="pc-title">' + esc(p.title) + '</div><div class="pc-en">' + esc(p.titleEn) + '</div></div></div>'
+      + '<div class="pc-short">' + esc(p.short) + '</div>'
+      + '<div class="pc-meta"><span class="pc-badge' + (p.group === 'special' ? ' special' : '') + '">' + p.chapters.length + '장 · ' + n + '레슨</span>'
+      + '<span class="bar"><i style="width:' + pct + '%"></i></span><span>' + r + '/' + n + '</span></div>'
+      + '</button>';
+  });
+  grid.innerHTML = html;
+  var cards = grid.querySelectorAll('.part-card');
+  for(var i = 0; i < cards.length; i++){
+    (function(c){ c.addEventListener('click', function(){ openPart(c.getAttribute('data-part')); }); })(cards[i]);
+  }
+  $('libCount').textContent = '파트 ' + cards.length + '개 · 전체 ' + TOTAL + '레슨 · 읽음 ' + readTotal() + '레슨 · 메모 ' + noteCount() + '개';
+}
+
+function renderList(items, emptyMsg){
+  var box = $('searchResults');
+  if(!items.length){
+    box.innerHTML = '<div class="card sec"><div class="hint">' + esc(emptyMsg) + '</div></div>';
+    return;
+  }
+  var html = '<div class="sr-list">';
+  items.forEach(function(it){
+    html += '<button class="sr-item" type="button" data-pid="' + it.pid + '" data-key="' + esc(it.key) + '">'
+      + '<span class="sr-badge">' + esc(it.badge) + '</span>'
+      + '<span style="min-width:0"><span class="sr-title">' + esc(it.title) + '</span><span class="sr-sub">' + esc(it.sub) + '</span></span>'
+      + (it.read ? '<span class="sr-read">✓ 읽음</span>' : '')
+      + '</button>';
+  });
+  html += '</div>';
+  box.innerHTML = html;
+  var els = box.querySelectorAll('.sr-item');
+  for(var i = 0; i < els.length; i++){
+    (function(el){ el.addEventListener('click', function(){ openLesson(el.getAttribute('data-pid'), el.getAttribute('data-key')); }); })(els[i]);
+  }
+}
+
+function renderReadList(){
+  var items = [];
+  PART_ORDER.forEach(function(pid){
+    var p = partOf(pid);
+    p.lessons.forEach(function(l){ if(readMap[keyOf(pid, l)]) items.push({ pid: pid, key: lkeyOf(l), badge: 'P' + p.no + ' ' + lcodeOf(l), title: l.title, sub: p.title + ' · CH ' + pad2(l.ch), read: true }); });
+  });
+  $('partGrid').hidden = true;
+  $('searchResults').hidden = false;
+  renderList(items, '아직 읽음으로 표시한 레슨이 없어요. 레슨을 열어 [✓ 읽음으로 표시]를 눌러 보세요.');
+  $('libCount').textContent = '읽은 레슨 ' + items.length + '개';
+}
+
+function runLibrarySearch(){
+  var q = $('libSearch').value.trim();
+  libState.q = q;
+  $('libSearchClear').hidden = !q;
+  if(!q){
+    if(libState.filter === 'read'){ renderReadList(); return; }
+    $('searchResults').hidden = true; $('partGrid').hidden = false;
+    renderPartGrid();
+    return;
+  }
+  var ql = q.toLowerCase();
+  var items = [];
+  PART_ORDER.forEach(function(pid){
+    var p = partOf(pid);
+    p.lessons.forEach(function(l){
+      var hay = (l.title + ' ' + (l.code || '')).toLowerCase();
+      if(hay.indexOf(ql) >= 0) items.push({ pid: pid, key: lkeyOf(l), badge: 'P' + p.no + ' ' + lcodeOf(l), title: l.title, sub: p.title + ' · CH ' + pad2(l.ch), read: !!readMap[keyOf(pid, l)] });
+    });
+  });
+  var partHits = [];
+  PART_ORDER.forEach(function(pid){
+    var p = partOf(pid);
+    if((p.title + ' ' + p.titleEn + ' ' + p.short).toLowerCase().indexOf(ql) >= 0) partHits.push({ pid: pid, key: '', badge: 'PART ' + p.no, title: p.icon + ' ' + p.title, sub: p.short, read: false, part: true });
+  });
+  var all = partHits.concat(items);
+  $('partGrid').hidden = true;
+  $('searchResults').hidden = false;
+  if(!all.length){
+    $('searchResults').innerHTML = '<div class="card sec"><div class="hint">"' + esc(q) + '"에 맞는 레슨 제목이 없어요. 본문 검색은 파트를 열어 레슨을 하나씩 확인해 주세요.</div></div>';
+    $('libCount').textContent = '검색 결과 0개';
+    return;
+  }
+  var shown = all.slice(0, 80);
+  renderList(shown, '');
+  // 파트 히트는 openPart로 연결
+  var els = $('searchResults').querySelectorAll('.sr-item');
+  partHits.slice(0, shown.length).forEach(function(ph, i){
+    if(els[i]) els[i].addEventListener('click', function(ev){ ev.stopImmediatePropagation(); openPart(ph.pid); }, true);
+  });
+  $('libCount').textContent = '"' + q + '" 검색 결과 ' + all.length + '개' + (all.length > 80 ? ' (상위 80개 표시)' : '');
+}
+
+function openPart(pid){
+  var p = partOf(pid);
+  if(!p) return;
+  libState.part = pid;
+  $('libHome').hidden = true;
+  $('partView').hidden = false;
+  $('pvHead').innerHTML = '<div class="pc-icon" aria-hidden="true">' + p.icon + '</div>'
+    + '<div style="min-width:0"><h2>PART ' + esc(p.no) + ' · ' + esc(p.title) + '</h2>'
+    + '<div class="pv-en">' + esc(p.titleEn) + '</div>'
+    + '<div class="pv-short">' + esc(p.short) + '</div>'
+    + '<div class="pv-meta"><span>' + p.chapters.length + '개 장</span><span>' + p.lessons.length + '개 레슨</span><span>' + esc(p.titleKo) + '</span></div></div>';
+  renderChapters(pid);
+  updatePartProgress(pid);
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+
+function renderChapters(pid){
+  var p = partOf(pid);
+  var byCh = {};
+  p.lessons.forEach(function(l){ (byCh[l.ch] = byCh[l.ch] || []).push(l); });
+  var html = '';
+  (p.chapters || []).forEach(function(c, ci){
+    var ls_ = byCh[c.no] || [];
+    var readN = 0; ls_.forEach(function(l){ if(readMap[keyOf(pid, l)]) readN++; });
+    html += '<details class="chap" data-ch="' + c.no + '"' + (ci === 0 ? ' open' : '') + '>'
+      + '<summary><span class="chap-no">' + pad2(c.no) + '</span>'
+      + '<div class="chap-t"><b>' + esc(c.title || ('Chapter ' + c.no)) + '</b><span>' + esc(c.titleEn || '') + '</span></div>'
+      + '<span class="chap-prog" data-chprog="' + c.no + '">' + readN + '/' + ls_.length + '</span><span class="chap-caret" aria-hidden="true">▶</span></summary>'
+      + '<div class="lesson-list">';
+    ls_.forEach(function(l){
+      var isRead = !!readMap[keyOf(pid, l)];
+      html += '<button class="lesson-btn' + (isRead ? ' read' : '') + '" type="button" data-pid="' + pid + '" data-key="' + esc(lkeyOf(l)) + '">'
+        + '<span class="lno">' + esc(lcodeOf(l)) + '</span><span class="ltitle">' + esc(l.title) + '</span><span class="lcheck">' + (isRead ? '✓' : '') + '</span></button>';
+    });
+    html += '</div></details>';
+  });
+  $('pvChapters').innerHTML = html;
+}
+
+function updatePartProgress(pid){
+  var p = partOf(pid), n = p.lessons.length, r = countRead(pid), pct = n ? Math.round(r / n * 100) : 0;
+  $('pvProgText').textContent = '읽음 ' + r + ' / ' + n + ' (' + pct + '%)';
+  $('pvProgBar').style.width = pct + '%';
+  var byCh = {}; p.lessons.forEach(function(l){ (byCh[l.ch] = byCh[l.ch] || []).push(l); });
+  Object.keys(byCh).forEach(function(ch){
+    var el = $('pvChapters').querySelector('[data-chprog="' + ch + '"]');
+    if(el){ var rd = 0; byCh[ch].forEach(function(l){ if(readMap[keyOf(pid, l)]) rd++; }); el.textContent = rd + '/' + byCh[ch].length; }
+  });
+  // 목록의 버튼 상태 갱신
+  var btns = $('pvChapters').querySelectorAll('.lesson-btn');
+  for(var i = 0; i < btns.length; i++){
+    var b = btns[i], isRead = !!readMap[b.getAttribute('data-pid') + ':' + b.getAttribute('data-key')];
+    b.classList.toggle('read', isRead);
+    var ck = b.querySelector('.lcheck'); if(ck) ck.textContent = isRead ? '✓' : '';
+  }
+}
+
+/* ════════════════ 레슨 상세 모달 ════════════════ */
+var curLesson = null;   // {pid, idx}
+var noteTimer = null;
+
+function openLesson(pid, key){
+  var f = findLesson(pid, key);
+  if(!f) return;
+  curLesson = { pid: pid, idx: f.idx };
+  $('lessonModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  renderLessonModal();
+}
+function closeLesson(){
+  $('lessonModal').hidden = true;
+  document.body.style.overflow = '';
+  curLesson = null;
+  refreshAfterChange();
+}
+function refreshAfterChange(){
+  updateTop();
+  if(libState.part && !$('partView').hidden) updatePartProgress(libState.part);
+  if($('libHome') && !$('libHome').hidden) renderPartGrid();
+  if(!$('panel-my').hidden) renderMy();
+}
+
+var PROMPT_RE = /프롬프트|PROMPT|복붙|재사용|AI 영상 구현|AI 영상 생성/i;
+
+function fmtSecText(t){
+  var lines = String(t || '').split('\n');
+  return lines.map(function(ln){
+    var e = esc(ln);
+    if(/^\s*•/.test(ln)) return '<span class="bullet">' + e + '</span>';
+    return e;
+  }).join('\n');
+}
+
+function renderLessonModal(){
+  if(!curLesson) return;
+  var pid = curLesson.pid, p = partOf(pid), l = p.lessons[curLesson.idx];
+  var key = lkeyOf(l), fullKey = keyOf(pid, l);
+  var isRead = !!readMap[fullKey];
+  $('lmMeta').textContent = 'PART ' + p.no + ' · ' + p.slug + ' · CH ' + pad2(l.ch) + ' · ' + (l.code ? l.code : 'LESSON ' + pad2(l.no));
+  $('lmTitle').textContent = l.title;
+  $('lmRead').textContent = isRead ? '✓ 읽음' : '읽음으로 표시';
+  $('lmRead').classList.toggle('ok', isRead);
+  $('lmPrev').disabled = curLesson.idx === 0;
+  $('lmNext').disabled = curLesson.idx === p.lessons.length - 1;
+  var nv = notes[fullKey];
+  $('lmNote').value = (nv && nv.t) ? nv.t : '';
+  $('lmNoteSaved').textContent = (nv && nv.at) ? ('저장됨 · ' + nv.at.slice(0, 16).replace('T', ' ')) : '';
+  $('lmBody').innerHTML = '<div class="lm-loading">레슨 본문을 불러오는 중...</div>';
+
+  loadDeep(pid, function(){
+    if(!curLesson || curLesson.pid !== pid || lkeyOf(p.lessons[curLesson.idx]) !== key) return;
+    var deep = window.CINEMA_DEEP[pid][key];
+    var html = '';
+    if(!deep || !deep.s || !deep.s.length){
+      html = '<div class="lm-loading">이 레슨의 본문 데이터가 없어요. (구조 정보만 정리된 레슨입니다)</div>';
+      $('lmBody').innerHTML = html;
+      return;
+    }
+    if(deep.i) html += '<div class="lm-intro">' + esc(deep.i) + '</div>';
+    deep.s.forEach(function(s, si){
+      var isPrompt = PROMPT_RE.test(s.h || '') || PROMPT_RE.test((s.t || '').slice(0, 80));
+      html += '<div class="sec-block' + (isPrompt ? ' is-prompt' : '') + '">'
+        + '<div class="sec-h"><span class="sec-badge">' + esc(s.n) + '</span><span>' + esc(s.h || '') + '</span>'
+        + (isPrompt ? '<button class="sec-send" type="button" data-send="' + si + '">🤖 빌더로</button>' : '')
+        + '</div>'
+        + '<div class="sec-text">' + fmtSecText(s.t) + '</div></div>';
+    });
+    $('lmBody').innerHTML = html;
+    var sends = $('lmBody').querySelectorAll('.sec-send');
+    for(var i = 0; i < sends.length; i++){
+      (function(b){ b.addEventListener('click', function(){
+        var si = +b.getAttribute('data-send');
+        var s = window.CINEMA_DEEP[pid][key].s[si];
+        attachPrompt({ pid: pid, key: key, title: l.title, heading: s.h, text: s.t });
+        closeLesson();
+        showTab('builder');
+      }); })(sends[i]);
+    }
+  }, function(){
+    $('lmBody').innerHTML = '<div class="lm-loading">본문 데이터를 불러오지 못했어요. 인터넷·파일 경로를 확인한 뒤 다시 열어 주세요.</div>';
+  });
+}
+
+function toggleReadCurrent(){
+  if(!curLesson) return;
+  var pid = curLesson.pid, p = partOf(pid), l = p.lessons[curLesson.idx], k = keyOf(pid, l);
+  if(readMap[k]) delete readMap[k]; else readMap[k] = 1;
+  lset(K_READ, readMap);
+  renderLessonModal();
+  updateTop();
+}
+
+/* ════════════════ 시뮬레이터 ════════════════ */
+var simsReady = false;
+function simsInitOnce(){
+  if(simsReady) return; simsReady = true;
+  initSimTabs();
+  initLens(); initLight(); initAxis(); initFrame();
+}
+function initSimTabs(){
+  var tabs = document.querySelectorAll('#simTabs .subtab');
+  for(var i = 0; i < tabs.length; i++){
+    (function(t){ t.addEventListener('click', function(){
+      var name = t.getAttribute('data-sim');
+      for(var j = 0; j < tabs.length; j++) tabs[j].classList.toggle('on', tabs[j] === t);
+      var panels = document.querySelectorAll('[data-simpanel]');
+      for(var k = 0; k < panels.length; k++) panels[k].hidden = (panels[k].getAttribute('data-simpanel') !== name);
+    }); })(tabs[i]);
+  }
+}
+function saveSim(){
+  lset(K_SIM, simStore);
+}
+function linkChipsHTML(links){
+  var hide = {};
+  return (links || []).map(function(lk){
+    var p = partOf(lk.pid); if(!p) return '';
+    var f = findLesson(lk.pid, lk.no);
+    var t = f ? f.l.title : ('레슨 ' + lk.no);
+    return '<button class="link-chip" type="button" data-lpid="' + lk.pid + '" data-lno="' + lk.no + '">' + p.icon + ' ' + esc(t) + '</button>';
+  }).join('');
+}
+function bindLinkChips(root, pid){
+  var chips = root.querySelectorAll('.link-chip');
+  for(var i = 0; i < chips.length; i++){
+    (function(c){ c.addEventListener('click', function(){ openLesson(c.getAttribute('data-lpid'), c.getAttribute('data-lno')); }); })(chips[i]);
+  }
+}
+function explainHTML(cfg, title){
+  var cards = (cfg.cards || []).map(function(c){ return '<div class="ex-card"><h4>' + esc(c.h) + '</h4><div>' + esc(c.p) + '</div></div>'; }).join('');
+  return '<div class="sim-title small">' + esc(title) + '</div><div class="ex-grid">' + cards + '</div>'
+    + '<div class="link-row"><span class="hint" style="align-self:center">관련 레슨 →</span>' + linkChipsHTML(cfg.links) + '</div>';
+}
+
+/* ---------- 시뮬 1 · 렌즈 ---------- */
+var SENSORS = {
+  FF: { w: 36, h: 24, label: '풀프레임 36×24mm', diag: Math.sqrt(36 * 36 + 24 * 24) },
+  APSC: { w: 23.5, h: 15.6, label: 'APS-C 23.5×15.6mm', diag: Math.sqrt(23.5 * 23.5 + 15.6 * 15.6) },
+  MFT: { w: 17.3, h: 13, label: '마이크로 포서드 17.3×13mm', diag: Math.sqrt(17.3 * 17.3 + 13 * 13) },
+  ONE: { w: 13.2, h: 8.8, label: '1인치 13.2×8.8mm', diag: Math.sqrt(13.2 * 13.2 + 8.8 * 8.8) }
+};
+function lensDims(sensorKey, mode){
+  var s = SENSORS[sensorKey] || SENSORS.FF, w = s.w, h = s.h;
+  if(mode === '16:9'){ h = w * 9 / 16; }
+  else if(mode === '9:16'){ w = h * 9 / 16; }
+  return { w: w, h: h };
+}
+function lensCompute(v){
+  var S = SENSORS[v.sensor] || SENSORS.FF, dims = lensDims(v.sensor, v.mode);
+  var f = v.focal, dist = v.dist, N = v.aperture, bg = v.bg;
+  var fovH = 2 * Math.atan(dims.w / (2 * f)) * 180 / Math.PI;
+  var fovV = 2 * Math.atan(dims.h / (2 * f)) * 180 / Math.PI;
+  var frameW = dims.w * dist / f, frameH = dims.h * dist / f;
+  var coc = S.diag / 1500;
+  var Hd = (f * f / (N * coc) + f) / 1000;
+  var fm = f / 1000;
+  var near = dist * (Hd - fm) / (Hd + dist - 2 * fm);
+  var far = (dist < Hd) ? dist * (Hd - fm) / (Hd - dist) : Infinity;
+  var bgDist = dist + bg;
+  var blurMm = (f * f / N) * Math.abs(bgDist - dist) / ((bgDist * 1000) * (dist * 1000 - f));
+  var blurPct = blurMm / dims.h * 100;
+  var eq = f * (43.27 / S.diag);
+  var ratio = (2.1 / 1.7) * (dist / bgDist);
+  return { S: S, dims: dims, f: f, dist: dist, N: N, bg: bg, bgDist: bgDist, fovH: fovH, fovV: fovV, frameW: frameW, frameH: frameH, coc: coc, Hd: Hd, near: near, far: far, blurMm: blurMm, blurPct: blurPct, eq: eq, ratio: ratio };
+}
+function renderLensFrame(c){
+  var svg = $('lensFrame'); if(!svg) return;
+  var W = 480, H = 270, pad = 12;
+  var aspect = c.dims.w / c.dims.h;
+  var maxW = W - pad * 2, maxH = H - pad * 2;
+  var fw = maxW, fh = fw / aspect;
+  if(fh > maxH){ fh = maxH; fw = fh * aspect; }
+  var fx = (W - fw) / 2, fy = (H - fh) / 2, cx = W / 2, cy = H / 2;
+  function pxPerM(d){ return fh * c.f / (c.dims.h * d); }
+  var pS = pxPerM(c.dist), pB = pxPerM(c.bgDist);
+  var blurPx = Math.max(0, Math.min(12, c.blurPct / 100 * fh * 0.55));
+  var doorW = 0.9 * pB, doorH = 2.1 * pB, doorX = cx + 0.95 * pB - doorW / 2, doorFloor = cy + 1.4 * pB, doorY = doorFloor - doorH;
+  var bgFloor = cy + 1.4 * pB;
+  var perH = 1.7 * pS, perFloor = cy + 1.4 * pS, perTop = perFloor - perH;
+  var headR = Math.max(4, 0.13 * pS), bodyW = 0.46 * pS, bodyTop = perTop + headR * 2.1;
+  var s = '';
+  s += '<defs>'
+    + '<clipPath id="lclip"><rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" rx="6"/></clipPath>'
+    + '<linearGradient id="lwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2536"/><stop offset="1" stop-color="#232f44"/></linearGradient>'
+    + '<linearGradient id="lfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#3a3b3f"/></linearGradient>'
+    + '<filter id="lblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="' + blurPx.toFixed(2) + '"/></filter>'
+    + '</defs>';
+  s += '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="#0a0d13" rx="6"/>';
+  s += '<g clip-path="url(#lclip)">';
+  s += '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="url(#lwall)"/>';
+  // 배경 그룹 (문 + 바닥)
+  s += '<g' + (blurPx > 0.15 ? ' filter="url(#lblur)"' : '') + '>';
+  s += '<rect x="' + fx + '" y="' + bgFloor + '" width="' + fw + '" height="' + Math.max(0, fy + fh - bgFloor) + '" fill="url(#lfloor)"/>';
+  s += '<rect x="' + doorX.toFixed(1) + '" y="' + doorY.toFixed(1) + '" width="' + doorW.toFixed(1) + '" height="' + doorH.toFixed(1) + '" rx="' + Math.max(2, doorW * 0.04).toFixed(1) + '" fill="#8a5a33" stroke="#c99560" stroke-width="1.5"/>';
+  s += '<circle cx="' + (doorX + doorW * 0.82).toFixed(1) + '" cy="' + (doorY + doorH * 0.52).toFixed(1) + '" r="' + Math.max(1.5, doorW * 0.05).toFixed(1) + '" fill="#f2c66b"/>';
+  s += '</g>';
+  // 인물 (초점면)
+  if(perTop < fy + fh){
+    s += '<circle cx="' + cx + '" cy="' + perTop.toFixed(1) + '" r="' + headR.toFixed(1) + '" fill="#57c2b6"/>';
+    s += '<rect x="' + (cx - bodyW / 2).toFixed(1) + '" y="' + bodyTop.toFixed(1) + '" width="' + bodyW.toFixed(1) + '" height="' + Math.max(0, perFloor - bodyTop).toFixed(1) + '" rx="' + (bodyW * 0.3).toFixed(1) + '" fill="#57c2b6" opacity=".92"/>';
+  }
+  s += '</g>';
+  s += '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="none" stroke="rgba(242,184,75,.75)" stroke-width="1.5" rx="6"/>';
+  // 캡션
+  s += '<text x="' + (fx + 6) + '" y="' + (fy + fh + 11) + '" font-size="10.5" fill="#8793a8" font-family="ui-monospace,Menlo,monospace">화면 ' + c.dims.w.toFixed(1) + '×' + c.dims.h.toFixed(1) + 'mm 센서 · ' + c.f + 'mm · 피사체 거리에서 화면 ' + c.frameW.toFixed(2) + '×' + c.frameH.toFixed(2) + 'm</text>';
+  svg.innerHTML = s;
+}
+function renderLensTop(c){
+  var svg = $('lensTop'); if(!svg) return;
+  var W = 480, H = 150, camX = 34, cy = 78;
+  var span = c.dist + c.bg;
+  var x0 = camX, x1 = W - 24;
+  function xAt(m){ return x0 + (x1 - x0) * Math.min(1, m / span); }
+  var xs = xAt(c.dist), xb = x1;
+  var half = Math.min(87, c.fovH / 2) * Math.PI / 180;
+  var dy = (x1 - x0) * Math.tan(half);
+  var s = '';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="#0f1420"/>';
+  // 화각 삼각형
+  s += '<polygon points="' + camX + ',' + cy + ' ' + x1 + ',' + (cy - Math.min(cy - 4, dy)).toFixed(1) + ' ' + x1 + ',' + (cy + Math.min(H - 4 - cy, dy)).toFixed(1) + '" fill="rgba(87,194,182,.13)" stroke="rgba(87,194,182,.6)" stroke-width="1.2"/>';
+  // 심도 밴드
+  var xn = xAt(Math.max(0, c.near));
+  var xf = isFinite(c.far) ? xAt(c.far) : x1;
+  s += '<rect x="' + xn.toFixed(1) + '" y="' + (cy - 13) + '" width="' + Math.max(2, xf - xn).toFixed(1) + '" height="26" rx="5" fill="rgba(242,184,75,.28)" stroke="rgba(242,184,75,.8)" stroke-width="1"/>';
+  // 피사체·배경 마커
+  s += '<line x1="' + xs.toFixed(1) + '" y1="12" x2="' + xs.toFixed(1) + '" y2="' + (H - 12) + '" stroke="#57c2b6" stroke-width="1.6" stroke-dasharray="4 3"/>';
+  s += '<line x1="' + xb.toFixed(1) + '" y1="12" x2="' + xb.toFixed(1) + '" y2="' + (H - 12) + '" stroke="#8793a8" stroke-width="1.4" stroke-dasharray="2 3"/>';
+  // 카메라
+  s += '<rect x="' + (camX - 18) + '" y="' + (cy - 9) + '" width="22" height="18" rx="4" fill="#f2b84b"/><polygon points="' + (camX + 4) + ',' + (cy - 6) + ' ' + (camX + 13) + ',' + (cy - 3) + ' ' + (camX + 13) + ',' + (cy + 3) + ' ' + (camX + 4) + ',' + (cy + 6) + '" fill="#f2b84b"/>';
+  var fs = 'font-size="10.5" font-family="ui-monospace,Menlo,monospace"';
+  s += '<text x="' + camX.toFixed(1) + '" y="' + (cy - 16) + '" fill="#f2d48a" ' + fs + ' text-anchor="middle">카메라</text>';
+  s += '<text x="' + Math.min(xs + 4, W - 70).toFixed(1) + '" y="14" fill="#8fd8cf" ' + fs + '>피사체 ' + c.dist.toFixed(1) + 'm</text>';
+  s += '<text x="' + (xb - 4).toFixed(1) + '" y="14" fill="#a9b3c4" ' + fs + ' text-anchor="end">배경 +' + c.bg.toFixed(1) + 'm</text>';
+  s += '<text x="' + ((xn + xf) / 2).toFixed(1) + '" y="' + (cy + 26) + '" fill="#f2d48a" ' + fs + ' text-anchor="middle">심도 ' + c.near.toFixed(2) + 'm ~ ' + (isFinite(c.far) ? c.far.toFixed(2) + 'm' : '∞') + '</text>';
+  s += '<text x="' + (x0 + 8) + '" y="' + (H - 8) + '" fill="#6e7b90" ' + fs + '>화각 ' + c.fovH.toFixed(1) + '°</text>';
+  svg.innerHTML = s;
+}
+function lensUpdate(){
+  if(!$('lensFocal')) return;
+  var v = {
+    focal: +$('lensFocal').value, sensor: $('lensSensor').value, mode: $('lensMode').value,
+    dist: +$('lensDist').value, aperture: +$('lensAperture').value, bg: +$('lensBg').value
+  };
+  $('lensFocalVal').textContent = v.focal + 'mm';
+  $('lensDistVal').textContent = v.dist.toFixed(1) + ' m';
+  $('lensApertureVal').textContent = 'f/' + (v.aperture < 10 ? v.aperture.toFixed(1) : v.aperture.toFixed(0));
+  $('lensBgVal').textContent = v.bg.toFixed(1) + ' m';
+  var c = lensCompute(v);
+  var farT = isFinite(c.far) ? c.far.toFixed(2) + ' m' : '∞';
+  var dofT = isFinite(c.far) ? (c.far - c.near).toFixed(2) + ' m' : '∞';
+  var blurWord = c.blurPct < 0.4 ? '거의 선명' : (c.blurPct < 1.5 ? '살짝 흐림' : (c.blurPct < 5 ? '흐림' : '많이 흐림'));
+  var html = ''
+    + '<div class="outcard"><span>수평 화각</span><b>' + c.fovH.toFixed(1) + '°</b></div>'
+    + '<div class="outcard"><span>수직 화각</span><b>' + c.fovV.toFixed(1) + '°</b></div>'
+    + '<div class="outcard"><span>피사체 거리에서 화면 크기</span><b>' + c.frameW.toFixed(2) + ' × ' + c.frameH.toFixed(2) + ' m</b></div>'
+    + '<div class="outcard"><span>35mm 환산 초점거리</span><b>' + Math.round(c.eq) + 'mm</b></div>'
+    + '<div class="outcard wide"><span>심도 (초점 맞는 거리)</span><b>' + c.near.toFixed(2) + ' m ~ ' + farT + '</b><span>총 심도 ' + dofT + ' · 과초점 거리 ' + c.Hd.toFixed(1) + ' m' + (c.dist >= c.Hd ? ' · 지금은 과초점 너머라 사실상 무한대까지 선명' : '') + '</span></div>'
+    + '<div class="outcard' + (c.blurPct >= 1.5 ? ' good' : '') + '"><span>배경 흐림 (착란원)</span><b>' + c.blurPct.toFixed(2) + '% · ' + blurWord + '</b></div>'
+    + '<div class="outcard"><span>인물 대비 배경 문 크기</span><b>×' + c.ratio.toFixed(2) + '</b><span>초점거리만 바꾸면 이 값은 그대로!</span></div>';
+  $('lensOut').innerHTML = html;
+  renderLensFrame(c);
+  renderLensTop(c);
+  simStore.lens = v; saveSimLater();
+}
+function initLens(){
+  var keys = ['lensFocal', 'lensSensor', 'lensMode', 'lensDist', 'lensAperture', 'lensBg'];
+  var sv = simStore.lens || {};
+  if(sv.focal) $('lensFocal').value = sv.focal;
+  if(sv.sensor) $('lensSensor').value = sv.sensor;
+  if(sv.mode) $('lensMode').value = sv.mode;
+  if(sv.dist) $('lensDist').value = sv.dist;
+  if(sv.aperture) $('lensAperture').value = sv.aperture;
+  if(sv.bg) $('lensBg').value = sv.bg;
+  keys.forEach(function(k){ $(k).addEventListener('input', lensUpdate); $(k).addEventListener('change', lensUpdate); });
+  var ps = $('lensPresets').querySelectorAll('button');
+  for(var i = 0; i < ps.length; i++){
+    (function(b){ b.addEventListener('click', function(){ $('lensFocal').value = b.getAttribute('data-mm'); lensUpdate(); }); })(ps[i]);
+  }
+  $('lensExplain').innerHTML = explainHTML(CUR.simLens || {}, '원리 한눈에 · PART 04 렌즈와 원근')
+    + '<div class="sim-note">※ 화각·심도는 핀홀/원형 조리개 근사 계산이에요. 실제 렌즈는 초점 브리딩·수차·왜곡으로 달라질 수 있어요. AI 영상 모델은 mm를 광학 엔진처럼 계산한다고 보장하지 않으니 프레이밍 목표로 쓰세요.</div>';
+  bindLinkChips($('lensExplain'));
+  lensUpdate();
+}
+
+/* ---------- 시뮬 2 · 3점 조명 ---------- */
+function mixc(base, k){
+  k = Math.max(0, Math.min(1.25, k));
+  return 'rgb(' + Math.round(Math.min(255, base[0] * k)) + ',' + Math.round(Math.min(255, base[1] * k)) + ',' + Math.round(Math.min(255, base[2] * k)) + ')';
+}
+function classifyLight(a, e){
+  var aa = Math.abs(a), side = a > 2 ? '오른쪽' : (a < -2 ? '왼쪽' : '정면');
+  var name, tip;
+  if(aa >= 75){ name = '스플릿 라이팅 (Split)'; tip = '얼굴이 반으로 갈려 강한 대비·이중성·드라마를 만들어요. 필을 낮추면 더 하드해져요.'; }
+  else if(aa >= 48){ name = '렘브란트 라이팅 (Rembrandt)'; tip = (e < 12 ? '높이가 낮아 그림자가 눈동자까지 닿지 않아요. 높이를 30~50°로 올려 보세요.' : '그림자 쪽 뺨에 삼각형 하이라이트가 남는 고전 인물 조명이에요.'); }
+  else if(aa >= 18){ name = '루프 라이팅 (Loop)'; tip = '코 옆에 작은 고리 그림자가 생기는 가장 흔한 자연스러운 인물 조명이에요.'; }
+  else if(e >= 30){ name = '버터플라이 라이팅 (Butterfly)'; tip = '정면 위에서 내려와 코 밑에 나비 날개 모양 그림자가 생겨요. 매거진·글래머 조명.'; }
+  else { name = '플랫 / 프론탈 라이팅 (Flat)'; tip = '그림자가 거의 없어 정보가 또렷하고 피부가 균일해 보여요. 대신 입체감은 약해요.'; }
+  return { name: name, side: side, tip: tip };
+}
+function renderLightFace(v, pat){
+  var svg = $('lightFace'); if(!svg) return;
+  var W = 480, H = 320, cx = 240, cy = 168;
+  var ar = v.angle * Math.PI / 180, er = v.elev * Math.PI / 180;
+  var front = Math.max(0.26, Math.cos(ar) * Math.cos(er));
+  var skin = [214, 158, 120];
+  var litF = 0.74 + 0.4 * front;
+  var shadowF = 0.08 + 0.5 * (v.fill / 100) + 0.1 * front;
+  var bgK = 0.05 + 0.5 * (v.bg / 100);
+  // 빛 방향(화면 벡터): 각도 > 0 = 화면 오른쪽에서, 높이 > 0 = 위에서
+  var ux = Math.sin(ar), uy = -Math.sin(er);
+  var len = Math.hypot(ux, uy);
+  if(len < 0.06){ ux = 0; uy = -0.12; len = 0.12; }
+  ux /= len; uy /= len;
+  var gx1 = cx - 120 * ux, gy1 = cy - 120 * uy, gx2 = cx + 120 * ux, gy2 = cy + 120 * uy;
+  var s = '';
+  s += '<defs>'
+    + '<linearGradient id="lfbg" x1="' + (1 - ux).toFixed(2) + '" y1="' + ((1 - uy) / 2).toFixed(2) + '" x2="' + (1 + ux).toFixed(2) + '" y2="' + ((1 + uy) / 2).toFixed(2) + '">'
+    + '<stop offset="0" stop-color="' + mixc([70, 84, 110], bgK * 0.55) + '"/><stop offset="1" stop-color="' + mixc([70, 84, 110], bgK * 1.5 + 0.05) + '"/></linearGradient>'
+    + '<linearGradient id="lgrad" gradientUnits="userSpaceOnUse" x1="' + gx1.toFixed(1) + '" y1="' + gy1.toFixed(1) + '" x2="' + gx2.toFixed(1) + '" y2="' + gy2.toFixed(1) + '">'
+    + '<stop offset="0" stop-color="' + mixc(skin, shadowF) + '"/>'
+    + '<stop offset="0.5" stop-color="' + mixc(skin, shadowF + (litF - shadowF) * 0.42) + '"/>'
+    + '<stop offset="1" stop-color="' + mixc(skin, litF) + '"/>'
+    + '</linearGradient>'
+    + '<radialGradient id="lrim" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="rgba(255,236,190,.95)"/><stop offset="1" stop-color="rgba(255,236,190,0)"/></radialGradient>'
+    + '<filter id="lsoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>'
+    + '</defs>';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="url(#lfbg)"/>';
+  // 림 라이트 (그림자 쪽 가장자리)
+  if(v.rim > 0){
+    var rx = cx - 78 * Math.sign(ux || 1), ry = cy;
+    s += '<ellipse cx="' + rx.toFixed(1) + '" cy="' + ry + '" rx="30" ry="96" fill="url(#lrim)" opacity="' + (v.rim / 100 * 0.85).toFixed(2) + '" filter="url(#lsoft)"/>';
+  }
+  // 목
+  s += '<rect x="' + (cx - 30) + '" y="' + (cy + 76) + '" width="60" height="52" rx="16" fill="' + mixc(skin, shadowF + 0.15) + '"/>';
+  // 얼굴
+  s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="80" ry="100" fill="url(#lgrad)" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>';
+  // 그림자 패턴 (코·뺨)
+  var aa = Math.abs(v.angle), shCol = 'rgba(20,14,10,' + (0.45 - 0.3 * (v.fill / 100)).toFixed(2) + ')';
+  var shDx = (v.angle >= 0 ? 1 : -1);
+  if(aa >= 48 && aa < 75 && v.elev >= 12){
+    // 렘브란트 삼각 하이라이트: 그림자 쪽 뺨에 밝은 삼각형
+    s += '<polygon points="' + (cx + shDx * 34) + ',' + (cy + 18) + ' ' + (cx + shDx * 60) + ',' + (cy - 22) + ' ' + (cx + shDx * 62) + ',' + (cy + 40) + '" fill="rgba(255,214,160,' + (0.55 * (1 - v.fill / 200)).toFixed(2) + ')" filter="url(#lsoft)"/>';
+  }
+  if(aa >= 18 && aa < 75){
+    s += '<ellipse cx="' + (cx + shDx * 16) + '" cy="' + (cy + 28) + '" rx="' + (10 + aa * 0.12) + '" ry="' + (16 + aa * 0.1) + '" fill="' + shCol + '" filter="url(#lsoft)"/>';
+  } else if(aa < 18 && v.elev >= 25){
+    s += '<ellipse cx="' + cx + '" cy="' + (cy + 42) + '" rx="22" ry="10" fill="' + shCol + '" filter="url(#lsoft)"/>';
+  }
+  // 눈·눈썹·코·입
+  var eyeY = cy - 12;
+  s += '<ellipse cx="' + (cx - 30) + '" cy="' + eyeY + '" rx="13" ry="6" fill="#2a1a12"/><ellipse cx="' + (cx + 30) + '" cy="' + eyeY + '" rx="13" ry="6" fill="#2a1a12"/>';
+  var cdx = -ux * 4, cdy = -uy * 4;
+  s += '<circle cx="' + (cx - 30 + cdx).toFixed(1) + '" cy="' + (eyeY + cdy).toFixed(1) + '" r="2.2" fill="#fff3d6"/><circle cx="' + (cx + 30 + cdx).toFixed(1) + '" cy="' + (eyeY + cdy).toFixed(1) + '" r="2.2" fill="#fff3d6"/>';
+  s += '<path d="M' + (cx - 48) + ' ' + (eyeY - 16) + ' Q' + (cx - 30) + ' ' + (eyeY - 22) + ' ' + (cx - 14) + ' ' + (eyeY - 15) + '" fill="none" stroke="rgba(60,38,24,.55)" stroke-width="3" stroke-linecap="round"/>';
+  s += '<path d="M' + (cx + 14) + ' ' + (eyeY - 15) + ' Q' + (cx + 30) + ' ' + (eyeY - 22) + ' ' + (cx + 48) + ' ' + (eyeY - 16) + '" fill="none" stroke="rgba(60,38,24,.55)" stroke-width="3" stroke-linecap="round"/>';
+  s += '<path d="M' + (cx - 6) + ' ' + (cy - 8) + ' L' + (cx + shDx * 6) + ' ' + (cy + 26) + ' L' + (cx - 10 * shDx) + ' ' + (cy + 28) + '" fill="none" stroke="rgba(90,52,32,.45)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<path d="M' + (cx - 22) + ' ' + (cy + 62) + ' Q' + cx + ' ' + (cy + 70) + ' ' + (cx + 22) + ' ' + (cy + 62) + '" fill="none" stroke="rgba(120,60,50,.75)" stroke-width="3.5" stroke-linecap="round"/>';
+  // 캡션
+  s += '<text x="14" y="22" font-size="11" fill="#f2d48a" font-family="ui-monospace,Menlo,monospace">' + esc(pat.name) + ' · 키 ' + (v.angle > 0 ? '+' : '') + v.angle + '° (높이 ' + v.elev + '°)' + '</text>';
+  svg.innerHTML = s;
+}
+function renderLightTop(v){
+  var svg = $('lightTop'); if(!svg) return;
+  var W = 480, H = 170, cx = 240, cy = 92;
+  var ar = v.angle * Math.PI / 180;
+  var s = '';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="#0f1420"/>';
+  // 카메라 (아래) · 피사체(위) 기준: 위 = 인물이 보는 방향(정면)
+  s += '<rect x="' + (cx - 14) + '" y="' + (H - 22) + '" width="28" height="14" rx="4" fill="#6aa2f2"/><text x="' + (cx + 22) + '" y="' + (H - 11) + '" font-size="10" fill="#8fb4ee" font-family="ui-monospace,Menlo,monospace">카메라</text>';
+  // 피사체 원 + 코(정면 = 위)
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="17" fill="#57c2b6"/><polygon points="' + (cx - 5) + ',' + (cy - 14) + ' ' + (cx + 5) + ',' + (cy - 14) + ' ' + cx + ',' + (cy - 26) + '" fill="#8fd8cf"/>';
+  // 키 라이트: 각도 a (정면 기준), 높이에 따라 거리 축소
+  var rk = 105 - v.elev * 0.9;
+  var kx = cx + rk * Math.sin(ar), ky = cy - rk * Math.cos(ar);
+  s += '<line x1="' + kx.toFixed(1) + '" y1="' + ky.toFixed(1) + '" x2="' + cx + '" y2="' + cy + '" stroke="rgba(242,184,75,.55)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s += '<circle cx="' + kx.toFixed(1) + '" cy="' + ky.toFixed(1) + '" r="11" fill="#f2b84b"/><text x="' + (kx + 14).toFixed(1) + '" y="' + (ky + 4).toFixed(1) + '" font-size="11" fill="#f2d48a" font-family="ui-monospace,Menlo,monospace">키</text>';
+  // 필 라이트: 반대쪽(수평 반사) — 세기에 따라 투명도
+  var fax = -ar;
+  var fx = cx + 100 * Math.sin(fax) * 0.8, fy = cy + 54;
+  var fo = 0.12 + 0.88 * (v.fill / 100);
+  s += '<line x1="' + fx.toFixed(1) + '" y1="' + fy.toFixed(1) + '" x2="' + cx + '" y2="' + cy + '" stroke="rgba(106,162,242,' + (fo * 0.6).toFixed(2) + ')" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s += '<circle cx="' + fx.toFixed(1) + '" cy="' + fy.toFixed(1) + '" r="10" fill="#6aa2f2" opacity="' + fo.toFixed(2) + '"/><text x="' + (fx + 13).toFixed(1) + '" y="' + (fy + 4).toFixed(1) + '" font-size="11" fill="#9cc0f5" font-family="ui-monospace,Menlo,monospace">필 ' + v.fill + '%</text>';
+  // 림 라이트: 인물 뒤(도해에서는 위쪽 = 뒤)
+  if(v.rim > 0){
+    s += '<line x1="' + cx + '" y1="' + (cy - 30) + '" x2="' + cx + '" y2="' + (cy - 62) + '" stroke="rgba(255,236,190,.7)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    s += '<circle cx="' + cx + '" cy="' + (cy - 72) + '" r="10" fill="#ffecbe" opacity="' + (0.15 + v.rim / 100 * 0.85).toFixed(2) + '"/><text x="' + (cx + 14) + '" y="' + (cy - 68) + '" font-size="11" fill="#ffe9c0" font-family="ui-monospace,Menlo,monospace">림 ' + v.rim + '%</text>';
+  }
+  s += '<text x="14" y="20" font-size="10.5" fill="#8793a8" font-family="ui-monospace,Menlo,monospace">위 = 인물 뒤(정면 반대) · 아래 = 카메라</text>';
+  svg.innerHTML = s;
+}
+function lightUpdate(){
+  if(!$('lightAngle')) return;
+  var v = { angle: +$('lightAngle').value, elev: +$('lightElev').value, fill: +$('lightFill').value, rim: +$('lightRim').value, bg: +$('lightBg').value };
+  $('lightAngleVal').textContent = (v.angle > 0 ? '+' : '') + v.angle + '°';
+  $('lightElevVal').textContent = v.elev + '°';
+  $('lightFillVal').textContent = v.fill + '%';
+  $('lightRimVal').textContent = v.rim + '%';
+  $('lightBgVal').textContent = v.bg + '%';
+  var pat = classifyLight(v.angle, v.elev);
+  var ratioText, stopText;
+  if(v.fill <= 0){ ratioText = '1 : ∞ (필 없음)'; stopText = '6스톱 이상'; }
+  else { var r = (100 / v.fill); ratioText = '1 : ' + r.toFixed(1); stopText = Math.max(0, Math.log2(r)).toFixed(1) + '스톱'; }
+  var fillTip = v.fill >= 85 ? '필이 키와 거의 같아 플랫에 가까워요 — 입체감이 줄고 피부가 균일해 보여요.'
+    : (v.fill <= 10 ? '필이 거의 없어 그림자가 깊어요 — 강한 대비·드라마.'
+    : (v.fill < 30 ? '낮은 필(1:4~1:8) — 영화적 인물 조명의 흔한 명암비예요.' : '중간 필(1:2~1:3) — 부드럽고 자연스러운 인물 조명이에요.'));
+  var html = ''
+    + '<div class="outcard wide"><span>조명 패턴</span><b>' + esc(pat.name) + '</b><span>' + esc(pat.tip) + '</span></div>'
+    + '<div class="outcard"><span>키 : 필 비</span><b>' + ratioText + '</b><span>' + stopText + '</span></div>'
+    + '<div class="outcard"><span>키 방향</span><b>' + pat.side + ' · 높이 ' + v.elev + '°</b></div>'
+    + '<div class="outcard wide"><span>해석</span><b>' + esc(fillTip) + '</b></div>';
+  $('lightOut').innerHTML = html;
+  renderLightFace(v, pat);
+  renderLightTop(v);
+  simStore.light = v; saveSimLater();
+}
+function initLight(){
+  var keys = ['lightAngle', 'lightElev', 'lightFill', 'lightRim', 'lightBg'];
+  var sv = simStore.light || {};
+  if(sv.angle != null) $('lightAngle').value = sv.angle;
+  if(sv.elev != null) $('lightElev').value = sv.elev;
+  if(sv.fill != null) $('lightFill').value = sv.fill;
+  if(sv.rim != null) $('lightRim').value = sv.rim;
+  if(sv.bg != null) $('lightBg').value = sv.bg;
+  keys.forEach(function(k){ $(k).addEventListener('input', lightUpdate); });
+  var ps = $('lightPresets').querySelectorAll('button');
+  for(var i = 0; i < ps.length; i++){
+    (function(b){ b.addEventListener('click', function(){
+      var a = b.getAttribute('data-set').split(',');
+      $('lightAngle').value = a[0]; $('lightElev').value = a[1]; $('lightFill').value = a[2]; $('lightRim').value = a[3]; $('lightBg').value = a[4];
+      lightUpdate();
+    }); })(ps[i]);
+  }
+  $('lightExplain').innerHTML = explainHTML(CUR.simLight || {}, '원리 한눈에 · PART 07 키·필·분리광과 인물 조명 구조');
+  bindLinkChips($('lightExplain'));
+  lightUpdate();
+}
+
+/* ---------- 시뮬 3 · 180도 축 ---------- */
+var axisPrevAngle = (simStore.axis && simStore.axis.prevAngle != null) ? simStore.axis.prevAngle : 250;
+function renderAxisTop(th, R, crossing){
+  var svg = $('axisTop'); if(!svg) return;
+  var W = 480, H = 300, cx = 240, cy = 162;
+  var ax = 112; // A·B 좌우 오프셋(px)
+  var rad = th * Math.PI / 180;
+  var sc = 40; // 1m = 40px
+  var camX = cx + R * Math.cos(rad) * sc, camY = cy - R * Math.sin(rad) * sc;
+  // 화면 밖으로 안 나가게 살짝 압축
+  var maxR = 118, distPx = Math.hypot(camX - cx, camY - cy);
+  if(distPx > maxR){ camX = cx + (camX - cx) * maxR / distPx; camY = cy + (camY - cy) * maxR / distPx; }
+  var s = '';
+  s += '<defs><marker id="axArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2b84b"/></marker></defs>';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="#0f1420"/>';
+  // 반평면
+  s += '<rect x="0" y="0" width="' + W + '" height="' + cy + '" fill="rgba(87,194,182,.08)"/>';
+  s += '<rect x="0" y="' + cy + '" width="' + W + '" height="' + (H - cy) + '" fill="rgba(242,184,75,.09)"/>';
+  s += '<text x="12" y="20" font-size="11" fill="#8fd8cf" font-family="ui-monospace,Menlo,monospace">위쪽 반평면 · A가 화면 오른쪽 · B가 왼쪽</text>';
+  s += '<text x="12" y="' + (H - 12) + '" font-size="11" fill="#f2d48a" font-family="ui-monospace,Menlo,monospace">아래쪽 반평면(기본) · A가 왼쪽 · B가 오른쪽</text>';
+  // 축
+  s += '<line x1="40" y1="' + cy + '" x2="' + (W - 40) + '" y2="' + cy + '" stroke="#f2b84b" stroke-width="2" stroke-dasharray="8 5"/>';
+  s += '<text x="' + (W - 12) + '" y="' + (cy + 20) + '" font-size="10.5" fill="#f2d48a" text-anchor="end" font-family="ui-monospace,Menlo,monospace">액션 축 (A ↔ B)</text>';
+  // A · B
+  s += '<circle cx="' + (cx - ax) + '" cy="' + cy + '" r="20" fill="#57c2b6"/><text x="' + (cx - ax) + '" y="' + (cy + 5) + '" font-size="15" font-weight="800" fill="#08221f" text-anchor="middle">A</text>';
+  s += '<circle cx="' + (cx + ax) + '" cy="' + cy + '" r="20" fill="#e4572e"/><text x="' + (cx + ax) + '" y="' + (cy + 5) + '" font-size="15" font-weight="800" fill="#2b0d05" text-anchor="middle">B</text>';
+  s += '<text x="' + (cx - ax) + '" y="' + (cy + 36) + '" font-size="10.5" fill="#8fd8cf" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">직원 A</text>';
+  s += '<text x="' + (cx + ax) + '" y="' + (cy + 36) + '" font-size="10.5" fill="#ff9a78" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">직원 B</text>';
+  // 시선 방향
+  s += '<line x1="' + (cx - ax + 22) + '" y1="' + cy + '" x2="' + (cx + ax - 24) + '" y2="' + cy + '" stroke="rgba(87,194,182,.5)" stroke-width="1.4" marker-end="url(#axArrow)"/>';
+  s += '<line x1="' + (cx + ax - 22) + '" y1="' + (cy + 4) + '" x2="' + (cx - ax + 24) + '" y2="' + (cy + 4) + '" stroke="rgba(228,87,46,.5)" stroke-width="1.4" marker-end="url(#axArrow)"/>';
+  // 카메라 → 중심 시선
+  s += '<line x1="' + camX.toFixed(1) + '" y1="' + camY.toFixed(1) + '" x2="' + cx + '" y2="' + cy + '" stroke="' + (crossing ? '#ff7c55' : '#f2b84b') + '" stroke-width="1.4" stroke-dasharray="3 4" opacity=".8"/>';
+  // 카메라 아이콘
+  var rot = Math.atan2(cy - camY, cx - camX) * 180 / Math.PI;
+  var col = crossing ? '#ff7c55' : '#f2b84b';
+  s += '<g transform="translate(' + camX.toFixed(1) + ',' + camY.toFixed(1) + ') rotate(' + rot.toFixed(1) + ')">'
+    + '<rect x="-17" y="-11" width="26" height="22" rx="5" fill="' + col + '"/>'
+    + '<polygon points="9,-7 21,0 9,7" fill="' + col + '"/>'
+    + '<circle cx="-4" cy="0" r="6" fill="#0f1420" opacity=".75"/>'
+    + '</g>';
+  s += '<text x="' + camX.toFixed(1) + '" y="' + (camY - 20).toFixed(1) + '" font-size="10.5" fill="' + (crossing ? '#ff9a78' : '#f2d48a') + '" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">카메라 ' + th + '°</text>';
+  svg.innerHTML = s;
+}
+function renderAxisScreen(th, crossing){
+  var svg = $('axisScreen'); if(!svg) return;
+  var W = 480, H = 230;
+  var rad = th * Math.PI / 180;
+  // 수학 좌표: 카메라 C = R(cosθ, sinθ), A=(-1,0), B=(1,0), 화면 x = (P-C)·r, r=(-sinθ, cosθ) → A: sinθ, B: -sinθ
+  var sA = Math.sin(rad), sB = -Math.sin(rad);
+  var K = 95;
+  var pxA = 240 + sA * K, pxB = 240 + sB * K;
+  var s = '';
+  s += '<defs><linearGradient id="axbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182133"/><stop offset="1" stop-color="#242d3f"/></linearGradient></defs>';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="12" fill="#0b0f17"/>';
+  s += '<rect x="20" y="12" width="440" height="182" rx="8" fill="url(#axbg)" stroke="rgba(242,184,75,.6)" stroke-width="1.5"/>';
+  function person(x, col, letter, label){
+    var o = '';
+    o += '<circle cx="' + x.toFixed(1) + '" cy="96" r="17" fill="' + col + '"/>';
+    o += '<path d="M' + (x - 26).toFixed(1) + ' 178 Q' + (x - 26).toFixed(1) + ' 118 ' + x.toFixed(1) + ' 118 Q' + (x + 26).toFixed(1) + ' 118 ' + (x + 26).toFixed(1) + ' 178 Z" fill="' + col + '" opacity=".9"/>';
+    o += '<text x="' + x.toFixed(1) + '" y="101" font-size="14" font-weight="800" fill="#08131a" text-anchor="middle">' + letter + '</text>';
+    o += '<text x="' + x.toFixed(1) + '" y="209" font-size="11" fill="#c5ccd9" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">' + label + '</text>';
+    return o;
+  }
+  var overlap = Math.abs(pxA - pxB) < 8;
+  // 뒤에 있는 사람을 먼저 그린다 (카메라에서 먼 쪽)
+  var distA = Math.hypot(-1 - Math.cos(rad) * 3, 0 - Math.sin(rad) * 3);
+  var distB = Math.hypot(1 - Math.cos(rad) * 3, 0 - Math.sin(rad) * 3);
+  var drawA = person(pxA, '#57c2b6', 'A', '직원 A');
+  var drawB = person(pxB, '#e4572e', 'B', '직원 B');
+  if(distA >= distB){ s += drawA + drawB; } else { s += drawB + drawA; }
+  if(overlap){
+    s += '<text x="240" y="46" font-size="12" fill="#ffd680" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">중립샷 — A·B가 한 점에 겹침</text>';
+  }
+  s += '<text x="24" y="' + (H - 10) + '" font-size="10.5" fill="#8793a8" font-family="ui-monospace,Menlo,monospace">카메라 ' + th + '°에서 본 화면 (A·B 좌우 순서)</text>';
+  svg.innerHTML = s;
+}
+function axisUpdate(){
+  if(!$('axisAngle')) return;
+  var th = +$('axisAngle').value, R = +$('axisRadius').value;
+  $('axisAngleVal').textContent = th + '°';
+  $('axisRadiusVal').textContent = R.toFixed(1) + ' m';
+  var sinT = Math.sin(th * Math.PI / 180);
+  var crossing = sinT > 0.17;
+  var neutral = Math.abs(sinT) <= 0.17;
+  var sideText = neutral ? '축 위 (중립샷)' : (crossing ? '위쪽 반평면 (반대편)' : '아래쪽 반평면 (기본)');
+  // 화면 좌우
+  var sA = Math.sin(th * Math.PI / 180), sB = -sA;
+  var orderText;
+  if(Math.abs(sA - sB) < 0.06) orderText = 'A·B가 화면 중앙에 겹침 (중립)';
+  else if(sA < sB) orderText = '왼쪽 A → 오른쪽 B (기본 관계 유지)';
+  else orderText = '왼쪽 B → 오른쪽 A (좌우 반전!)';
+  // 30도 규칙
+  var d = Math.abs(th - axisPrevAngle); d = Math.min(d, 360 - d);
+  var deltaText, deltaCls;
+  if(neutral){ deltaText = '중립샷 — 반평면 전환의 다리'; deltaCls = ''; }
+  else if(crossing){ deltaText = '축 넘김 (반대편) — 재설정 필요'; deltaCls = 'warn'; }
+  else if(d < 30){ deltaText = 'Δ ' + Math.round(d) + '° < 30° — 점프컷처럼 보일 수 있음'; deltaCls = 'warn'; }
+  else { deltaText = 'Δ ' + Math.round(d) + '° ≥ 30° — OK'; deltaCls = 'good'; }
+  var html = ''
+    + '<div class="outcard' + (crossing ? ' warn' : (neutral ? '' : ' good')) + '"><span>카메라 반평면</span><b>' + sideText + '</b></div>'
+    + '<div class="outcard' + (crossing ? ' warn' : '') + '"><span>화면 좌우</span><b>' + orderText + '</b></div>'
+    + '<div class="outcard wide ' + deltaCls + '"><span>기준 컷(' + axisPrevAngle + '°) 대비 각도 변화 · 30° 규칙</span><b>' + deltaText + '</b></div>'
+    + '<div class="outcard wide"><span>판정</span><b>' + (crossing ? '⚠️ 180도 축을 넘었어요 — 같은 사건인데 두 인물의 좌우가 뒤집혀 보여요' : (neutral ? '축 위 중립샷 — 다음 컷에서 반대편으로 넘어갈 다리가 돼요' : '✅ 같은 반평면 안 — 인물의 좌우 관계와 동작 방향이 유지돼요')) + '</b></div>';
+  $('axisOut').innerHTML = html;
+  $('axisPrevText').textContent = '기준 컷: ' + axisPrevAngle + '° → 지금 ' + th + '°';
+  renderAxisTop(th, R, crossing);
+  renderAxisScreen(th, crossing);
+  simStore.axis = { angle: th, radius: R, prevAngle: axisPrevAngle }; saveSimLater();
+}
+function initAxis(){
+  var sv = simStore.axis || {};
+  if(sv.angle != null) $('axisAngle').value = sv.angle;
+  if(sv.radius != null) $('axisRadius').value = sv.radius;
+  $('axisAngle').addEventListener('input', axisUpdate);
+  $('axisRadius').addEventListener('input', axisUpdate);
+  $('axisSavePrev').addEventListener('click', function(){
+    axisPrevAngle = +$('axisAngle').value;
+    axisUpdate();
+  });
+  $('axisExplain').innerHTML = explainHTML(CUR.simAxis || {}, '원리 한눈에 · PART 10 축·반평면·의도적 축 전환');
+  bindLinkChips($('axisExplain'));
+  axisUpdate();
+}
+
+/* ---------- 시뮬 4 · 구도 그리드 ---------- */
+var frameState = { x: 0.62, y: 0.4, horizon: 55, mode: '16:9', grid: 'thirds', gaze: 'front' };
+var frameDrag = false;
+function frameUpdate(){
+  if(!$('frameSvg')) return;
+  frameState.horizon = +$('frameHorizon').value;
+  frameState.mode = $('frameMode').value;
+  frameState.grid = $('frameGrid').value;
+  frameState.gaze = $('frameGaze').value;
+  $('frameHorizonVal').textContent = frameState.horizon + '%';
+  var W = frameState.mode === '9:16' ? 270 : 480, H = frameState.mode === '9:16' ? 480 : 270;
+  var svg = $('frameSvg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  var gx = frameState.x * W, gy = frameState.y * H;
+  var hy = frameState.horizon / 100 * H;
+  var s = '';
+  s += '<defs>'
+    + '<linearGradient id="frsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16233b"/><stop offset="1" stop-color="#3c4a63"/></linearGradient>'
+    + '<linearGradient id="frground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3227"/><stop offset="1" stop-color="#1c1915"/></linearGradient>'
+    + '<clipPath id="frclip"><rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10"/></clipPath>'
+    + '</defs>';
+  s += '<g clip-path="url(#frclip)">';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + hy + '" fill="url(#frsky)"/>';
+  s += '<rect x="0" y="' + hy + '" width="' + W + '" height="' + (H - hy) + '" fill="url(#frground)"/>';
+  s += '<line x1="0" y1="' + hy + '" x2="' + W + '" y2="' + hy + '" stroke="rgba(242,184,75,.75)" stroke-width="1.5"/>';
+  // 그리드
+  var gl = 'stroke="rgba(242,184,75,.38)" stroke-width="1" stroke-dasharray="5 5"';
+  if(frameState.grid === 'thirds'){
+    [1/3, 2/3].forEach(function(k){ s += '<line x1="' + (W*k).toFixed(1) + '" y1="0" x2="' + (W*k).toFixed(1) + '" y2="' + H + '" ' + gl + '/><line x1="0" y1="' + (H*k).toFixed(1) + '" x2="' + W + '" y2="' + (H*k).toFixed(1) + '" ' + gl + '/>'; });
+  } else if(frameState.grid === 'center'){
+    s += '<line x1="' + (W/2) + '" y1="0" x2="' + (W/2) + '" y2="' + H + '" ' + gl + '/><line x1="0" y1="' + (H/2) + '" x2="' + W + '" y2="' + (H/2) + '" ' + gl + '/>';
+  } else if(frameState.grid === 'phi'){
+    [0.382, 0.618].forEach(function(k){ s += '<line x1="' + (W*k).toFixed(1) + '" y1="0" x2="' + (W*k).toFixed(1) + '" y2="' + H + '" ' + gl + '/><line x1="0" y1="' + (H*k).toFixed(1) + '" x2="' + W + '" y2="' + (H*k).toFixed(1) + '" ' + gl + '/>'; });
+  } else if(frameState.grid === 'diag'){
+    s += '<line x1="0" y1="0" x2="' + W + '" y2="' + H + '" ' + gl + '/><line x1="' + W + '" y1="0" x2="0" y2="' + H + '" ' + gl + '/>';
+  }
+  // 주제 실루엣
+  s += '<circle cx="' + gx.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="16" fill="#57c2b6"/>';
+  s += '<path d="M' + (gx - 26).toFixed(1) + ' ' + (gy + 58).toFixed(1) + ' Q' + (gx - 26).toFixed(1) + ' ' + (gy + 20).toFixed(1) + ' ' + gx.toFixed(1) + ' ' + (gy + 20).toFixed(1) + ' Q' + (gx + 26).toFixed(1) + ' ' + (gy + 20).toFixed(1) + ' ' + (gx + 26).toFixed(1) + ' ' + (gy + 58).toFixed(1) + ' Z" fill="#57c2b6" opacity=".85"/>';
+  // 시선 화살표
+  if(frameState.gaze !== 'front'){
+    var dx = frameState.gaze === 'left' ? -46 : 46;
+    s += '<line x1="' + (gx + dx * 0.25).toFixed(1) + '" y1="' + gy.toFixed(1) + '" x2="' + (gx + dx).toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#ffd680" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/>';
+    s += '<polygon points="' + (gx + dx + (dx > 0 ? 8 : -8)).toFixed(1) + ',' + gy.toFixed(1) + ' ' + (gx + dx + (dx > 0 ? -4 : 4)).toFixed(1) + ',' + (gy - 6).toFixed(1) + ' ' + (gx + dx + (dx > 0 ? -4 : 4)).toFixed(1) + ',' + (gy + 6).toFixed(1) + '" fill="#ffd680"/>';
+  }
+  s += '</g>';
+  s += '<rect x="0.75" y="0.75" width="' + (W - 1.5) + '" height="' + (H - 1.5) + '" rx="10" fill="none" stroke="rgba(242,184,75,.8)" stroke-width="1.5"/>';
+  svg.innerHTML = s;
+
+  // 지표
+  var x = frameState.x, y = frameState.y;
+  function zone(v){ return v < 0.34 ? '왼쪽' : (v > 0.66 ? '오른쪽' : '중앙'); }
+  function vzone(v){ return v < 0.34 ? '상단' : (v > 0.66 ? '하단' : '중단'); }
+  var thirds = [1/3, 2/3], near = 9, np = null;
+  thirds.forEach(function(tx){ thirds.forEach(function(ty){ var d = Math.hypot(x - tx, y - ty) * 100; if(d < near){ near = d; np = [tx, ty]; } }); });
+  var headroom = y * 100;
+  var lead = frameState.gaze === 'left' ? x * 100 : (frameState.gaze === 'right' ? (1 - x) * 100 : null);
+  var hz = frameState.horizon;
+  var hzTxt = hz < 33 ? '상단 (땅이 많음)' : (hz > 66 ? '하단 (하늘이 많음)' : '중간 부근');
+  var fb = [];
+  if(headroom < 10) fb.push('⚠ 상단 여백이 ' + Math.round(headroom) + '%로 작아 머리가 눌리거나 잘릴 수 있어요.');
+  else if(y > 0.58) fb.push('인물이 아래쪽에 치우쳐 위 여백이 크고, 아래로 무게가 실려요.');
+  else fb.push('상단 여백 ' + Math.round(headroom) + '% — 머리가 화면 경계에 닿지 않아 편안해요.');
+  if(lead != null){
+    if(lead < 20) fb.push('⚠ 보는 쪽 여백이 ' + Math.round(lead) + '%로 좁아 시선이 화면 밖으로 바로 잘려요.');
+    else if(lead > 45) fb.push('보는 쪽 여백이 ' + Math.round(lead) + '%로 넓어 시선이 화면 밖으로 이어져요 (리드룸).');
+    else fb.push('보는 쪽 여백 ' + Math.round(lead) + '% — 무난해요.');
+  }
+  if(near <= 6) fb.push('삼분할 교차점에 근접 (거리 ' + near.toFixed(1) + '%) — 안정적으로 읽혀요.');
+  else if(Math.abs(x - 0.5) < 0.06 && Math.abs(y - 0.5) < 0.06) fb.push('정중앙 배치 — 질서·공식성·고립·압박의 느낌을 줄 수 있어요.');
+  else if(near < 14) fb.push('삼분할 교차점과 ' + near.toFixed(1) + '% 거리 — 조금만 옮기면 교차점에 닿아요.');
+  else fb.push('삼분할 교차점에서 ' + near.toFixed(1) + '% 떨어져 있어요 — 의도한 배치인지 한 번 더 생각해 보세요.');
+  if(hz < 33) fb.push('수평선이 상단(위 1/3 위쪽) — 땅이 많아 무게·압박이 강해져요.');
+  else if(hz > 66) fb.push('수평선이 하단(아래 1/3 아래쪽) — 하늘이 많아 개방감·작은 존재가 강해져요.');
+
+  var html = ''
+    + '<div class="outcard"><span>주제 위치</span><b>' + zone(x) + ' · ' + vzone(y) + '</b><span>가로 ' + Math.round(x * 100) + '% · 세로 ' + Math.round(y * 100) + '%</span></div>'
+    + '<div class="outcard"><span>상단 여백 (머리 위)</span><b>' + Math.round(headroom) + '%</b></div>'
+    + '<div class="outcard"><span>리드룸 (시선 여백)</span><b>' + (lead == null ? '— (정면)' : Math.round(lead) + '%') + '</b></div>'
+    + '<div class="outcard"><span>수평선</span><b>' + Math.round(hz) + '% · ' + hzTxt + '</b></div>'
+    + '<div class="outcard wide"><span>삼분할 교차점과 거리</span><b>' + near.toFixed(1) + '%</b>' + (np ? '<span>가장 가까운 교차점 (' + Math.round(np[0] * 100) + '%, ' + Math.round(np[1] * 100) + '%)</span>' : '') + '</div>'
+    + '<div class="outcard wide"><span>구도 피드백</span><b style="font-weight:650;font-size:12.5px;line-height:1.6">' + fb.map(esc).join('<br>') + '</b></div>';
+  $('frameOut').innerHTML = html;
+  simStore.frame = { x: frameState.x, y: frameState.y, horizon: frameState.horizon, mode: frameState.mode, grid: frameState.grid, gaze: frameState.gaze };
+  saveSimLater();
+}
+function initFrame(){
+  var sv = simStore.frame || {};
+  if(sv.x != null){ frameState.x = sv.x; frameState.y = sv.y; }
+  if(sv.horizon != null) frameState.horizon = sv.horizon;
+  if(sv.mode) frameState.mode = sv.mode;
+  if(sv.grid) frameState.grid = sv.grid;
+  if(sv.gaze) frameState.gaze = sv.gaze;
+  $('frameHorizon').value = frameState.horizon;
+  $('frameMode').value = frameState.mode;
+  $('frameGrid').value = frameState.grid;
+  $('frameGaze').value = frameState.gaze;
+  ['frameHorizon', 'frameMode', 'frameGrid', 'frameGaze'].forEach(function(id){ $(id).addEventListener('input', frameUpdate); $(id).addEventListener('change', frameUpdate); });
+  $('frameReset').addEventListener('click', function(){ frameState.x = 0.5; frameState.y = 0.42; frameUpdate(); });
+  var svg = $('frameSvg');
+  function ptFromEvent(ev){
+    var r = svg.getBoundingClientRect();
+    var cx = (ev.touches && ev.touches[0]) ? ev.touches[0].clientX : ev.clientX;
+    var cy = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : ev.clientY;
+    return { x: (cx - r.left) / r.width, y: (cy - r.top) / r.height };
+  }
+  function down(ev){ frameDrag = true; var p = ptFromEvent(ev); frameState.x = Math.min(0.96, Math.max(0.04, p.x)); frameState.y = Math.min(0.94, Math.max(0.06, p.y)); frameUpdate(); if(ev.cancelable) ev.preventDefault(); }
+  function move(ev){ if(!frameDrag) return; var p = ptFromEvent(ev); frameState.x = Math.min(0.96, Math.max(0.04, p.x)); frameState.y = Math.min(0.94, Math.max(0.06, p.y)); frameUpdate(); if(ev.cancelable) ev.preventDefault(); }
+  function up(){ frameDrag = false; }
+  svg.addEventListener('pointerdown', down);
+  svg.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  $('frameExplain').innerHTML = explainHTML(CUR.simFrame || {}, '원리 한눈에 · PART 02 화면 경계와 시각적 위계');
+  bindLinkChips($('frameExplain'));
+  frameUpdate();
+}
+
+var simSaveTimer = null;
+function saveSimLater(){ if(simSaveTimer) return; simSaveTimer = setTimeout(function(){ simSaveTimer = null; saveSim(); }, 250); }
+
+/* ════════════════ AI 프롬프트 빌더 ════════════════ */
+var builderReady = false;
+var attachedPrompt = null;   // {pid, key, title, heading, text}
+var builderTimer = null;
+
+function initBuilderOnce(){
+  if(builderReady) return; builderReady = true;
+  var B = CUR.builder || {};
+  function fillSel(id, list){
+    var el = $(id); if(!el) return;
+    el.innerHTML = (list || []).map(function(o){ return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+  }
+  fillSel('bAspect', B.aspect); fillSel('bDur', B.dur); fillSel('bShot', B.shot); fillSel('bAngle', B.angle);
+  fillSel('bMove', B.move); fillSel('bLens', B.lens); fillSel('bLight', B.light); fillSel('bMood', B.mood);
+  $('bAspect').value = '9:16'; $('bDur').value = '6';
+  $('bLocks').innerHTML = (B.locks || []).map(function(o, i){ return '<label class="chk on"><input type="checkbox" data-lock="' + i + '" checked> ' + esc(o[0]) + '</label>'; }).join('');
+  $('bNegs').innerHTML = (B.negs || []).map(function(o, i){ return '<label class="chk on"><input type="checkbox" data-neg="' + i + '" checked> ' + esc(o[0]) + '</label>'; }).join('');
+
+  $('bPart').innerHTML = PART_ORDER.map(function(pid){ var p = partOf(pid); return '<option value="' + pid + '">PART ' + esc(p.no) + ' · ' + esc(p.title) + '</option>'; }).join('');
+  fillBuilderLessons('p01');
+
+  var sv = ls(K_BUILDER, null);
+  if(sv){
+    ['bAspect', 'bDur', 'bShot', 'bAngle', 'bMove', 'bLens', 'bLight', 'bMood'].forEach(function(id){ if(sv[id] != null) $(id).value = sv[id]; });
+    if(sv.scene != null) $('bScene').value = sv.scene;
+    if(sv.action != null) $('bAction').value = sv.action;
+    if(sv.locks) applyChecks('lock', sv.locks);
+    if(sv.negs) applyChecks('neg', sv.negs);
+    if(sv.attached){ attachedPrompt = sv.attached; showAttached(); }
+  }
+  ['bAspect', 'bDur', 'bShot', 'bAngle', 'bMove', 'bLens', 'bLight', 'bMood', 'bScene', 'bAction'].forEach(function(id){ $(id).addEventListener('input', buildPrompt); $(id).addEventListener('change', buildPrompt); });
+  var chk = document.querySelectorAll('#bLocks input, #bNegs input');
+  for(var i = 0; i < chk.length; i++) chk[i].addEventListener('change', function(){ syncChkStyles(); buildPrompt(); });
+  $('bAttach').addEventListener('change', buildPrompt);
+  $('bPart').addEventListener('change', function(){ fillBuilderLessons($('bPart').value); $('bLessonMeta').textContent = ''; });
+  $('bLoadLesson').addEventListener('click', loadLessonPromptIntoBuilder);
+  $('bCopyTop').addEventListener('click', function(){ copyText($('bOutput').textContent, $('bCopyTop')); });
+  $('bLessonCopy').addEventListener('click', function(){ if(attachedPrompt) copyText(attachedPrompt.text, $('bLessonCopy')); });
+  $('bSave').addEventListener('click', savePromptToMine);
+  $('bReset').addEventListener('click', function(){
+    $('bScene').value = ''; $('bAction').value = ''; $('bAspect').value = '9:16'; $('bDur').value = '6';
+    $('bShot').selectedIndex = 0; $('bAngle').selectedIndex = 0; $('bMove').selectedIndex = 0; $('bLens').selectedIndex = 0; $('bLight').selectedIndex = 0; $('bMood').selectedIndex = 0;
+    applyChecks('lock', null); applyChecks('neg', null);
+    attachedPrompt = null; $('bAttach').checked = false; showAttached();
+    buildPrompt();
+  });
+  syncChkStyles();
+}
+function fillBuilderLessons(pid){
+  var p = partOf(pid); if(!p) return;
+  $('bLesson').innerHTML = p.lessons.map(function(l){ return '<option value="' + esc(lkeyOf(l)) + '">' + esc(lcodeOf(l) + ' · ' + l.title) + '</option>'; }).join('');
+}
+function applyChecks(kind, arr){
+  var boxes = document.querySelectorAll('#bLocks input[data-lock], #bNegs input[data-neg]');
+  var attr = kind === 'lock' ? 'data-lock' : 'data-neg';
+  for(var i = 0; i < boxes.length; i++){
+    var idx = +boxes[i].getAttribute(attr);
+    boxes[i].checked = arr ? !!arr[idx] : true;
+  }
+  syncChkStyles();
+}
+function syncChkStyles(){
+  var labels = document.querySelectorAll('#bLocks .chk, #bNegs .chk');
+  for(var i = 0; i < labels.length; i++){
+    var inp = labels[i].querySelector('input');
+    labels[i].classList.toggle('on', !!(inp && inp.checked));
+  }
+}
+function getBuilderState(){
+  var B = CUR.builder || {};
+  function val(id){ var el = $(id); return el ? el.value : ''; }
+  var locks = [], negs = [];
+  var lb = document.querySelectorAll('#bLocks input[data-lock]');
+  for(var i = 0; i < lb.length; i++) if(lb[i].checked) locks.push((B.locks || [])[+lb[i].getAttribute('data-lock')] ? B.locks[+lb[i].getAttribute('data-lock')][1] : '');
+  var nb = document.querySelectorAll('#bNegs input[data-neg]');
+  for(var j = 0; j < nb.length; j++) if(nb[j].checked) negs.push((B.negs || [])[+nb[j].getAttribute('data-neg')] ? B.negs[+nb[j].getAttribute('data-neg')][1] : '');
+  return {
+    aspect: val('bAspect'), dur: val('bDur'), shot: val('bShot'), angle: val('bAngle'), move: val('bMove'), lens: val('bLens'), light: val('bLight'), mood: val('bMood'),
+    scene: val('bScene').trim(), action: val('bAction').trim(), locks: locks, negs: negs,
+    lockState: lb.length ? Array.prototype.map.call(lb, function(x){ return x.checked ? 1 : 0; }) : null,
+    negState: nb.length ? Array.prototype.map.call(nb, function(x){ return x.checked ? 1 : 0; }) : null
+  };
+}
+function buildPrompt(){
+  if(!builderReady) return;
+  var st = getBuilderState();
+  var B = CUR.builder || {};
+  function enOf(list, val){ for(var i = 0; i < (list || []).length; i++) if(list[i][0] === val) return list[i][1]; return val; }
+  var aspectEn = enOf(B.aspect, st.aspect);
+  var orient = st.aspect === '9:16' ? 'vertical' : (st.aspect === '16:9' ? 'horizontal' : (st.aspect === '2.39:1' ? 'cinemascope' : (st.aspect === '1:1' ? 'square' : 'vertical')));
+  var lines = [];
+  lines.push('[🎬 CINEMA ATELIER · AI SHOT PROMPT]');
+  lines.push('FORMAT: ' + aspectEn + ' ' + orient + ', ' + st.dur + ' seconds, one continuous shot unless specified.');
+  lines.push('SHOT: ' + enOf(B.shot, st.shot) + ', ' + enOf(B.angle, st.angle) + ', ' + enOf(B.lens, st.lens) + '.');
+  lines.push('CAMERA MOVE: ' + enOf(B.move, st.move) + '.');
+  lines.push('SCENE: ' + (st.scene || '(장면을 입력하세요)'));
+  lines.push('ACTION: ' + (st.action || '(행동·연출 지시를 입력하세요)'));
+  lines.push('LIGHT: ' + enOf(B.light, st.light) + '.');
+  lines.push('COLOR / MOOD: ' + enOf(B.mood, st.mood) + '.');
+  lines.push('LOCK: ' + (st.locks.length ? st.locks.join(', ') : 'same face and wardrobe') + '; fixed room geometry and object anchors.');
+  lines.push('CAMERA PHYSICS: physically coherent camera position and path; no teleportation; no unintended cuts.');
+  lines.push('NEGATIVE: ' + (st.negs.length ? st.negs.join(', ') : 'identity drift, spatial morphing') + '.');
+  lines.push('DELIVER: readable opening state, continuous action, and a verifiable final frame.');
+  var text = lines.join('\n');
+  if($('bAttach').checked && attachedPrompt){
+    var p = partOf(attachedPrompt.pid);
+    text += '\n\n[교재 레슨 프롬프트 · PART ' + (p ? p.no : '') + ' · ' + attachedPrompt.title + ']\n' + attachedPrompt.text;
+  }
+  $('bOutput').textContent = text;
+  $('bKor').textContent = '🇰🇷 ' + st.aspect + ' · ' + st.dur + '초 · ' + st.shot + ' · ' + st.angle + ' · ' + st.move + ' · ' + st.lens + ' · ' + st.light + (st.scene ? ' — ' + st.scene.slice(0, 60) : '');
+  // 저장
+  if(builderTimer) clearTimeout(builderTimer);
+  builderTimer = setTimeout(function(){
+    builderTimer = null;
+    lset(K_BUILDER, {
+      bAspect: st.aspect, bDur: st.dur, bShot: st.shot, bAngle: st.angle, bMove: st.move, bLens: st.lens, bLight: st.light, bMood: st.mood,
+      scene: st.scene, action: st.action, locks: st.lockState, negs: st.negState, attached: attachedPrompt
+    });
+  }, 300);
+}
+function showAttached(){
+  if(attachedPrompt){
+    $('bLessonPrompt').hidden = false;
+    $('bLessonPrompt').textContent = (attachedPrompt.heading ? '[' + attachedPrompt.heading + ']\n' : '') + attachedPrompt.text;
+    $('bLessonCopyRow').hidden = false;
+    var p = partOf(attachedPrompt.pid);
+    $('bLessonMeta').textContent = 'PART ' + (p ? p.no : '') + ' · ' + attachedPrompt.title;
+  } else {
+    $('bLessonPrompt').hidden = true; $('bLessonCopyRow').hidden = true; $('bLessonMeta').textContent = '';
+  }
+}
+function attachPrompt(obj){
+  attachedPrompt = obj;
+  initBuilderOnce();
+  $('bAttach').checked = true;
+  $('bPart').value = obj.pid; fillBuilderLessons(obj.pid); $('bLesson').value = obj.key;
+  showAttached();
+  buildPrompt();
+}
+function findPromptSection(pid, key){
+  var d = window.CINEMA_DEEP && window.CINEMA_DEEP[pid] && window.CINEMA_DEEP[pid][key];
+  if(!d || !d.s || !d.s.length) return null;
+  var re = /프롬프트|PROMPT|복붙|재사용|AI 영상 구현|AI 영상 생성/i;
+  for(var i = 0; i < d.s.length; i++){ var s = d.s[i]; if(re.test(s.h || '') || re.test((s.t || '').slice(0, 90))) return s; }
+  for(var j = 0; j < d.s.length; j++){ var t = d.s[j].t || ''; if(/LOCK:|SCENE:|CAMERA:/.test(t)) return d.s[j]; }
+  return null;
+}
+function loadLessonPromptIntoBuilder(){
+  var pid = $('bPart').value, key = $('bLesson').value;
+  var f = findLesson(pid, key); if(!f) return;
+  $('bLessonMeta').textContent = '불러오는 중...';
+  loadDeep(pid, function(){
+    var s = findPromptSection(pid, key);
+    if(!s){ $('bLessonMeta').textContent = '이 레슨에는 AI 프롬프트 섹션이 없어요. 다른 레슨을 골라 보세요.'; return; }
+    attachedPrompt = { pid: pid, key: key, title: f.l.title, heading: s.h, text: s.t };
+    $('bAttach').checked = true;
+    showAttached();
+    buildPrompt();
+  }, function(){ $('bLessonMeta').textContent = '본문 데이터를 불러오지 못했어요.'; });
+}
+function copyText(t, btn){
+  var done = function(){ if(!btn) return; var old = btn.textContent; btn.textContent = '✓ 복사됨'; setTimeout(function(){ btn.textContent = old; }, 1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+  } else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t){
+  try{
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  }catch(e){}
+}
+function savePromptToMine(){
+  var text = $('bOutput').textContent;
+  var title = ($('bScene').value.trim() || $('bKor').textContent).slice(0, 60);
+  savedPrompts.unshift({ id: Date.now(), title: title, text: text, at: new Date().toISOString() });
+  if(savedPrompts.length > 30) savedPrompts = savedPrompts.slice(0, 30);
+  lset(K_PROMPTS, savedPrompts);
+  renderSavedPrompts();
+  $('bSaveMsg').textContent = '저장했어요 (최대 30개)';
+  setTimeout(function(){ $('bSaveMsg').textContent = ''; }, 2000);
+}
+function renderSavedPrompts(){
+  var box = $('bSaved'); if(!box) return;
+  $('bSavedCount').textContent = savedPrompts.length ? (savedPrompts.length + '개') : '';
+  if(!savedPrompts.length){ box.innerHTML = '<div class="hint">아직 저장한 프롬프트가 없어요. 마음에 드는 프롬프트가 나오면 [💾 내 프롬프트에 저장]을 눌러 보세요.</div>'; return; }
+  box.innerHTML = savedPrompts.map(function(p, i){
+    return '<div class="saved-item"><span class="sv-t">' + esc(p.title) + '</span>'
+      + '<button type="button" data-act="copy" data-i="' + i + '">복사</button>'
+      + '<button type="button" data-act="del" data-i="' + i + '">삭제</button></div>';
+  }).join('');
+  var bs = box.querySelectorAll('button');
+  for(var k = 0; k < bs.length; k++){
+    (function(b){ b.addEventListener('click', function(){
+      var i = +b.getAttribute('data-i');
+      if(b.getAttribute('data-act') === 'copy'){ copyText(savedPrompts[i].text, b); }
+      else { savedPrompts.splice(i, 1); lset(K_PROMPTS, savedPrompts); renderSavedPrompts(); }
+    }); })(bs[k]);
+  }
+}
+
+/* ════════════════ 로드맵 · 치트시트 ════════════════ */
+var roadmapReady = false;
+function renderRoadmap(){
+  if(!$('pathGrid')) return;
+  $('pathGrid').innerHTML = (CUR.learningPath || []).map(function(g){
+    return '<div class="path-card"><b>' + esc(g.title) + '</b><div class="hint">' + esc(g.desc) + '</div><div class="pc-links" style="margin-top:7px">'
+      + g.parts.map(function(pid){ var p = partOf(pid); return '<button class="pc-link" type="button" data-part="' + pid + '">' + p.icon + ' P' + esc(p.no) + ' ' + esc(p.title) + '</button>'; }).join('')
+      + '</div></div>';
+  }).join('');
+  var pl = $('pathGrid').querySelectorAll('.pc-link');
+  for(var i = 0; i < pl.length; i++){
+    (function(b){ b.addEventListener('click', function(){ showTab('library'); openPart(b.getAttribute('data-part')); }); })(pl[i]);
+  }
+  $('cheatGrid').innerHTML = (CUR.cheatsheets || []).map(function(cs){
+    var rows = (cs.rows || []).map(function(r){
+      return '<div class="cs-row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</span></div>';
+    }).join('');
+    return '<div class="cheat"><h3>' + cs.icon + ' ' + esc(cs.title) + '</h3><div class="cs-src">' + esc(cs.src) + '</div>'
+      + (cs.desc ? '<div class="cs-desc">' + esc(cs.desc) + '</div>' : '') + rows + '</div>';
+  }).join('');
+}
+
+/* ════════════════ 내 진도 · 메모 ════════════════ */
+function renderMy(){
+  var r = readTotal(), n = noteCount(), pct = TOTAL ? Math.round(r / TOTAL * 100) : 0;
+  $('myStats').innerHTML = ''
+    + '<div class="stat"><span>읽은 레슨</span><b>' + r + '</b><small>/ ' + TOTAL + ' (' + pct + '%)</small></div>'
+    + '<div class="stat"><span>내 메모</span><b>' + n + '</b><small>레슨별 저장</small></div>'
+    + '<div class="stat"><span>저장한 프롬프트</span><b>' + savedPrompts.length + '</b><small>최대 30개</small></div>'
+    + '<div class="stat"><span>시뮬레이터</span><b>4</b><small>렌즈 · 조명 · 180도 축 · 구도</small></div>';
+  var html = '';
+  PART_ORDER.forEach(function(pid){
+    var p = partOf(pid), n2 = p.lessons.length, rd = countRead(pid), pc = n2 ? Math.round(rd / n2 * 100) : 0;
+    html += '<div class="my-part-row"><span class="mp-i">' + p.icon + '</span>'
+      + '<button class="mp-t" type="button" data-part="' + pid + '">PART ' + esc(p.no) + ' · ' + esc(p.title) + '</button>'
+      + '<span class="bar"><i style="width:' + pc + '%"></i></span><span class="mp-n">' + rd + '/' + n2 + '</span></div>';
+  });
+  $('myParts').innerHTML = html;
+  var pt = $('myParts').querySelectorAll('.mp-t');
+  for(var i = 0; i < pt.length; i++){
+    (function(b){ b.addEventListener('click', function(){ showTab('library'); openPart(b.getAttribute('data-part')); }); })(pt[i]);
+  }
+  var items = [];
+  Object.keys(notes).forEach(function(k){
+    var nv = notes[k]; if(!nv || !nv.t) return;
+    var pid = k.split(':')[0], key = k.slice(pid.length + 1);
+    var p = partOf(pid); if(!p) return;
+    var f = findLesson(pid, key);
+    items.push({ pid: pid, key: key, at: nv.at || '', text: nv.t, title: p.icon + ' PART ' + p.no + ' · ' + (f ? lcodeOf(f.l) + ' ' + f.l.title : key) });
+  });
+  items.sort(function(a, b){ return a.at < b.at ? 1 : -1; });
+  $('myNotesCount').textContent = items.length ? (items.length + '개') : '';
+  if(!items.length){
+    $('myNotes').innerHTML = '<div class="hint">아직 메모가 없어요. 레슨을 열어 맨 아래 [이 레슨 메모]에 적어 보세요.</div>';
+  } else {
+    $('myNotes').innerHTML = items.map(function(it){
+      return '<button class="note-item" type="button" data-pid="' + it.pid + '" data-key="' + esc(it.key) + '"><b>' + esc(it.title) + '</b><span>' + esc(it.text.slice(0, 220)) + (it.text.length > 220 ? '…' : '') + '</span><small>' + esc((it.at || '').slice(0, 16).replace('T', ' ')) + '</small></button>';
+    }).join('');
+    var ns = $('myNotes').querySelectorAll('.note-item');
+    for(var j = 0; j < ns.length; j++){
+      (function(b){ b.addEventListener('click', function(){ openLesson(b.getAttribute('data-pid'), b.getAttribute('data-key')); }); })(ns[j]);
+    }
+  }
+}
+
+/* ════════════════ JSON 백업 (동기화 모달의 버튼이 호출) ════════════════ */
+window.cinExportJson = function(){
+  var out = { app: 'cinema-atelier', exportedAt: new Date().toISOString(), keys: {} };
+  for(var i = 0; i < localStorage.length; i++){
+    var k = localStorage.key(i);
+    if(k && k.indexOf('cin.') === 0) out.keys[k] = localStorage.getItem(k);
+  }
+  var blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cinema-atelier-backup-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+};
+window.cinImportJson = function(){
+  var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json,.json';
+  inp.addEventListener('change', function(){
+    var f = inp.files && inp.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try{
+        var d = JSON.parse(String(rd.result)); var keys = d.keys || d; var n = 0;
+        Object.keys(keys).forEach(function(k){
+          if(k.indexOf('cin.') === 0 && typeof keys[k] === 'string'){ localStorage.setItem(k, keys[k]); n++; }
+        });
+        if(n) alert('시네마 아틀리에 데이터 ' + n + '개 항목을 불러왔어요. 새로고침합니다.');
+        else alert('불러올 cin.* 항목이 없어요.');
+        location.reload();
+      }catch(e){ alert('JSON 파일을 읽지 못했어요: ' + e.message); }
+    };
+    rd.readAsText(f);
+  });
+  inp.click();
+};
+
+/* ════════════════ 이벤트 연결 & 부팅 ════════════════ */
+function boot(){
+  // 탭
+  var tabs = document.querySelectorAll('.tab[data-tab]');
+  for(var i = 0; i < tabs.length; i++){
+    (function(t){ t.addEventListener('click', function(){ showTab(t.getAttribute('data-tab')); }); })(tabs[i]);
+  }
+  // 도서관
+  $('libSearch').addEventListener('input', runLibrarySearch);
+  $('libSearchClear').addEventListener('click', function(){ $('libSearch').value = ''; runLibrarySearch(); $('libSearch').focus(); });
+  var chips = $('libFilters').querySelectorAll('.chip');
+  for(var j = 0; j < chips.length; j++){
+    (function(c){ c.addEventListener('click', function(){
+      for(var k = 0; k < chips.length; k++) chips[k].classList.toggle('on', chips[k] === c);
+      libState.filter = c.getAttribute('data-filter');
+      if(libState.filter === 'read'){ renderReadList(); }
+      else { $('searchResults').hidden = true; $('partGrid').hidden = false; renderPartGrid(); }
+      runLibrarySearch2();
+    }); })(chips[j]);
+  }
+  $('pvBack').addEventListener('click', function(){
+    libState.part = null; $('partView').hidden = true; $('libHome').hidden = false; renderPartGrid();
+  });
+  $('pvChapters').addEventListener('click', function(ev){
+    var el = ev.target;
+    while(el && el !== this && !(el.classList && el.classList.contains('lesson-btn'))) el = el.parentNode;
+    if(el && el !== this && el.classList.contains('lesson-btn')){
+      openLesson(el.getAttribute('data-pid'), el.getAttribute('data-key'));
+    }
+  });
+  // 모달
+  $('lmClose').addEventListener('click', closeLesson);
+  $('lessonModal').addEventListener('click', function(ev){ if(ev.target === this) closeLesson(); });
+  document.addEventListener('keydown', function(ev){
+    if($('lessonModal').hidden) return;
+    if(ev.key === 'Escape') closeLesson();
+    else if(ev.key === 'ArrowLeft' && !$('lmPrev').disabled){ curLesson.idx--; renderLessonModal(); }
+    else if(ev.key === 'ArrowRight' && !$('lmNext').disabled){ curLesson.idx++; renderLessonModal(); }
+  });
+  $('lmRead').addEventListener('click', toggleReadCurrent);
+  $('lmPrev').addEventListener('click', function(){ if(curLesson && curLesson.idx > 0){ curLesson.idx--; renderLessonModal(); } });
+  $('lmNext').addEventListener('click', function(){ if(curLesson && curLesson.idx < partOf(curLesson.pid).lessons.length - 1){ curLesson.idx++; renderLessonModal(); } });
+  $('lmNote').addEventListener('input', function(){
+    if(!curLesson) return;
+    var pid = curLesson.pid, l = partOf(pid).lessons[curLesson.idx], k = keyOf(pid, l);
+    var v = $('lmNote').value;
+    if(noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){
+      noteTimer = null;
+      if(v.trim()){ notes[k] = { t: v, at: new Date().toISOString() }; $('lmNoteSaved').textContent = '저장됨 · ' + notes[k].at.slice(0, 16).replace('T', ' '); }
+      else { delete notes[k]; $('lmNoteSaved').textContent = ''; }
+      lset(K_NOTES, notes); updateTop();
+    }, 350);
+  });
+  // 다른 탭에서 hwaniowner 이벤트가 오면 통계 갱신
+  window.addEventListener('hwaniowner', function(){ updateTop(); });
+
+  renderPartGrid();
+  updateTop();
+  initSimTabs();
+  // 시뮬레이터는 탭을 처음 열 때 초기화되지만, DOM 초기 상태도 채워 둔다
+  simsInitOnce();
+}
+function runLibrarySearch2(){
+  if($('libSearch').value.trim()) runLibrarySearch();
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+})();
+
+</script>
+<!-- ATELIER_SYNC_WIDGET -->
+<style>
+#atelierSyncBtn{position:fixed;right:16px;bottom:16px;z-index:9990;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(19,24,33,.92);color:#eef2f7;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px);font-family:inherit}
+#atelierSyncBtn:hover{transform:translateY(-1px);border-color:#ff9d2e}
+#atelierSyncModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.58);padding:16px}
+#atelierSyncModal.open{display:flex}
+.as-card{width:100%;max-width:380px;background:#151a23;color:#eef2f7;border:1px solid #2b3547;border-radius:16px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.5);font-family:inherit}
+.as-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.as-title{font-size:15px;font-weight:800}
+.as-close{background:none;border:none;color:#93a1b5;font-size:18px;cursor:pointer;padding:4px 8px}
+.as-desc{font-size:12.5px;color:#9aa7ba;line-height:1.5;margin:0 0 12px}
+.as-row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.as-input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid #2c3648;background:#0d1117;color:#eef2f7;font-size:13px;outline:none}
+.as-input:focus{border-color:#ff9d2e}
+.as-btn{width:100%;padding:10px 12px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px}
+.as-btn.up{background:#ff9d2e;color:#111}
+.as-btn.down{background:#232c3b;color:#eef2f7;border:1px solid #334157}
+.as-status{margin-top:10px;font-size:12px;color:#9aa7ba;min-height:18px;line-height:1.45}
+</style>
+<button id="atelierSyncBtn" type="button" title="구글 시트 1클릭 동기화">🔄 동기화</button>
+<div id="atelierSyncModal" role="dialog" aria-modal="true" aria-label="아틀리에 동기화">
+  <div class="as-card">
+    <div class="as-head">
+      <div class="as-title">🔄 아틀리에 공용 동기화</div>
+      <button class="as-close" id="asClose" type="button">✕</button>
+    </div>
+<!-- ATELIER_GUEST_SYNC -->
+<style>
+.as-gs{margin:0 0 4px}
+.as-gs-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+.as-gs-h b{font-size:13.5px;font-weight:800;color:#eef2f7}
+.as-gs-help{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid #3b4a63;background:#1c2534;color:#cfe0ff;font-size:12px;font-weight:800;cursor:help;padding:0;line-height:1;display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
+.as-gs-help:hover,.as-gs-help.on,.as-gs-help[aria-expanded="true"]{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.as-gs-tip{font-size:11.5px;line-height:1.6;color:#cfe0ff;background:#1a2740;border:1px solid #39518a;border-radius:10px;padding:9px 11px;margin:0 0 9px}
+.as-gs-tip[hidden]{display:none}
+.as-gs-desc{font-size:12px;color:#9aa7ba;line-height:1.5;margin:0 0 9px}
+.as-gs-row{display:flex;gap:6px;align-items:center}
+.as-gs-code{flex:1;min-width:0;width:auto;padding:9px 11px;border-radius:10px;border:1px solid #2c3648;background:#0d1117;color:#eef2f7;font-size:13px;outline:none;letter-spacing:.6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;box-sizing:border-box}
+.as-gs-code:focus{border-color:#2f6fed}
+.as-gs-code::placeholder{color:#5b6880}
+.as-gs-copy{flex:0 0 auto;width:auto;margin:0;padding:9px 10px;border-radius:10px;border:1px solid #39518a;background:#1c2534;color:#cfe0ff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+.as-gs .as-btn{margin-top:6px}
+.as-gs-status{margin-top:8px;font-size:12px;color:#9aa7ba;min-height:18px;line-height:1.45}
+.as-gs-note{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:#77839a;letter-spacing:-.1px}
+.as-op-h{margin:14px 0 6px;padding-top:12px;border-top:1px solid #2b3547;font-size:13px;font-weight:800;color:#eef2f7}
+html.hwani-owner #atelierSyncModal .as-owner-only{display:block !important}
+</style>
+<section class="as-gs" aria-label="방문자 클라우드 동기화">
+  <div class="as-gs-h">
+    <b>☁️ 내 시네마 아틀리에 진도·메모 클라우드 동기화</b>
+    <button type="button" class="as-gs-help" id="asGuestHelpBtn" aria-label="내 동기화 코드 설명 보기" aria-expanded="false" aria-controls="asGuestHelp">?</button>
+  </div>
+  <div class="as-gs-tip" id="asGuestHelp" role="tooltip" hidden>PC·모바일 어디서든 내 시네마 아틀리에 읽음 표시·메모·저장한 프롬프트·시뮬레이터 설정을 이어 쓸 수 있어요. '🆕 내 코드 발급 · 저장'을 누르면 비밀번호 수집 대신 나만의 랜덤 코드가 발급돼요. 코드를 복사해 두었다가 다른 기기에서 입력하면 그대로 불러올 수 있어요!</div>
+  <p class="as-gs-desc">비밀번호 없이 랜덤 코드로 시네마 아틀리에의 읽음 표시·메모·저장 프롬프트 설정을 구글 클라우드에 저장하고, 다른 기기에서 그대로 불러와요.</p>
+  <div class="as-gs-row">
+    <input id="asGuestCode" class="as-gs-code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="HW-XXXX-XXXX-XXXX" aria-label="내 동기화 코드" />
+    <button id="asGuestCopy" class="as-gs-copy" type="button">📋 복사</button>
+  </div>
+  <button id="asGuestSave" class="as-btn up" type="button">🆕 내 코드 발급 · 저장</button>
+  <button id="asGuestLoad" class="as-btn down" type="button">📥 내 코드로 불러오기</button>
+  <div id="asGuestStatus" class="as-gs-status" role="status" aria-live="polite"></div>
+  <p class="as-gs-note">※ 이름·이메일 등 개인정보는 수집하지 않으며, 랜덤 코드로는 시네마 아틀리에의 학습 기록(진도·메모·프롬프트)만 저장됩니다.</p>
+</section>
+<!-- /ATELIER_GUEST_SYNC -->
+<!-- ATELIER_OWNER_ONLY_START -->
+<div class="as-owner-only" data-owner-only hidden>
+<div class="as-op-h">🔐 운영자 동기화</div>
+    <p class="as-desc">현재 사이트(<b>cinema-atelier</b>)의 시네마 아틀리에 진도·메모·저장한 프롬프트를 구글 시트에 저장하거나, 다른 기기에서 저장한 내용을 불러옵니다.</p>
+    <p class="as-desc" id="asOwnerNote" style="color:#cfe0ff;background:#1a2740;border:1px solid #39518a;border-radius:10px;padding:8px 10px;margin:0 0 12px">🔐 운영자 시트 동기화 시 이 브라우저의 시네마 아틀리에 기록(cin.*)을 그대로 저장합니다.</p>
+    <div class="as-row">
+      <input id="asPin" class="as-input" type="password" inputmode="numeric" placeholder="동기화 PIN 입력 (한 번만 입력)" />
+    </div>
+    <button id="asUpload" class="as-btn up" type="button">⬆️ 내 기기 → 클라우드 저장</button>
+    <button id="asDownload" class="as-btn down" type="button">⬇️ 클라우드 → 내 기기 불러오기</button>
+    <div id="asStatus" class="as-status"></div>
+<!-- ATELIER_MASTER_SYNC -->
+<style>
+.as-ms{border-top:1px solid #2b3547;margin-top:16px;padding-top:14px}
+.as-ms-h{font-size:13px;font-weight:800;color:#eef2f7;margin:0 0 6px}
+.as-ms-info{font-size:11.5px;color:#7f8da3;line-height:1.45;margin:0 0 9px;min-height:16px}
+.as-btn.master{background:#2f6fed;color:#fff}
+.as-btn.masterdown{background:#1c2534;color:#cfe0ff;border:1px solid #39518a}
+#atelierSyncModal .as-card{max-height:calc(100vh - 32px);overflow:auto}
+</style>
+<div class="as-ms">
+  <div class="as-ms-h">📦 패밀리 전체 마스터 동기화</div>
+  <p class="as-desc">free-hub·빌드잇·컷·AI·뷰티·폰트·일러스트·후기·카페·유튜브·아카이브·기프티콘·시네마 아틀리에의 기록과 설정을 <b>한 번에</b> 저장하거나 불러와요. 같은 도메인이라 저장 공간을 함께 써요. PIN·잠금 기록 같은 보안 키는 빼고 저장합니다.</p>
+  <div class="as-ms-info" id="asMasterInfo"></div>
+  <button id="asMasterUp" class="as-btn master" type="button">📦 패밀리 전체 저장 (마스터)</button>
+  <button id="asMasterDown" class="as-btn masterdown" type="button">📦 패밀리 전체 불러오기</button>
+  <div id="asMasterStatus" class="as-status"></div>
+</div>
+<!-- /ATELIER_MASTER_SYNC -->
+</div>
+<!-- /ATELIER_OWNER_ONLY_END -->
+<style>
+.as-json{border-top:1px solid #2b3547;margin-top:16px;padding-top:14px}
+.as-json-h{font-size:13px;font-weight:800;color:#eef2f7;margin:0 0 6px}
+.as-json-h span{font-size:11px;font-weight:600;color:#7f8da3}
+.as-json-row{display:flex;gap:8px}
+.as-json-row .as-btn{flex:1 1 0;width:auto;min-width:0;margin-top:0;padding:10px 8px;background:#232c3b;color:#eef2f7;border:1px solid #334157;white-space:nowrap}
+.as-json-row .as-btn:hover{border-color:#ff9d2e}
+</style>
+<div class="as-json">
+  <div class="as-json-h">📄 JSON 파일 백업 · 불러오기 <span>(로컬 보관)</span></div>
+  <p class="as-desc" style="margin-bottom:9px">인터넷 없이 이 기기에 JSON 파일로 저장해 두거나, 내보낸 파일을 다시 불러와 되돌려요.</p>
+  <div class="as-json-row">
+    <button class="as-btn" id="asJsonExport" type="button" title="적용 메모·체크를 JSON 파일로 백업">⤓ 파일로 백업</button>
+    <button class="as-btn" id="asJsonImport" type="button" title="JSON 백업 파일 불러오기">⤒ 파일 불러오기</button>
+  </div>
+</div>
+  </div>
+</div>
+<script>
+(function(){
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec";
+  var SITE_KEY = "cinema-atelier";
+  var PREFIXES = ["cin."];
+  var PIN_KEY = "atelier.syncPin";
+  var btn = document.getElementById("atelierSyncBtn");
+  var modal = document.getElementById("atelierSyncModal");
+  var closeBtn = document.getElementById("asClose");
+  var pinEl = document.getElementById("asPin");
+  var upBtn = document.getElementById("asUpload");
+  var downBtn = document.getElementById("asDownload");
+  var statusEl = document.getElementById("asStatus");
+
+  function setStatus(msg, isErr){
+    statusEl.textContent = msg;
+    statusEl.style.color = isErr ? "#ff7b7b" : "#8ee6a8";
+  }
+  function getPin(){
+    var v = (pinEl.value || "").trim();
+    if(v){ try{ localStorage.setItem(PIN_KEY, v); }catch(e){} }
+    return v;
+  }
+  function collectData(){
+    var out = {};
+    for(var i=0; i<localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(!k) continue;
+      for(var j=0; j<PREFIXES.length; j++){
+        if(k.indexOf(PREFIXES[j]) === 0){
+          out[k] = localStorage.getItem(k);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+  btn.addEventListener("click", function(){
+    try{ pinEl.value = localStorage.getItem(PIN_KEY) || ""; }catch(e){}
+    statusEl.textContent = "";
+    modal.classList.add("open");
+  });
+  closeBtn.addEventListener("click", function(){ modal.classList.remove("open"); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open"); });
+
+  upBtn.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ setStatus("PIN을 입력해 주세요.", true); return; }
+    var data = collectData();
+    setStatus("클라우드에 저장하는 중...", false);
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "set", pin: pin, site: SITE_KEY, payload: { keys: data } })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res.ok) throw new Error(res.error || "저장 실패");
+      setStatus("저장 완료! (" + (res.updatedAt || "방금") + ", 항목 " + Object.keys(data).length + "개)", false);
+    })
+    .catch(function(err){ setStatus("오류: " + err.message, true); });
+  });
+
+  downBtn.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ setStatus("PIN을 입력해 주세요.", true); return; }
+    setStatus("클라우드에서 불러오는 중...", false);
+    fetch(EXEC_URL + "?action=get&site=" + encodeURIComponent(SITE_KEY) + "&pin=" + encodeURIComponent(pin))
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res.ok) throw new Error(res.error || "불러오기 실패");
+      if(!res.payload || !res.payload.keys){
+        setStatus("아직 클라우드에 저장된 기록이 없어요.", true);
+        return;
+      }
+      var keys = res.payload.keys;
+      Object.keys(keys).forEach(function(k){
+        localStorage.setItem(k, keys[k]);
+      });
+      setStatus("불러오기 완료! (" + (res.updatedAt || "") + ") 새로고침합니다...", false);
+      setTimeout(function(){ location.reload(); }, 600);
+    })
+    .catch(function(err){ setStatus("오류: " + err.message, true); });
+  });
+  /* ── GUEST_SYNC_START · 방문자용 클라우드 랜덤 코드 동기화 ──
+     운영자 PIN(🔐)과 완전히 분리된 방문자용 동기화예요.
+     - 비밀번호 대신 랜덤 코드(HW-XXXX-XXXX-XXXX)만으로 구글 시트에 저장/불러오기
+     - 보안 키(atelier.syncPin · hwani_owner_mode · ia.k.* · *_locked_until 등)는 저장·복원 모두 제외
+     - 성공해도 hwani_owner_mode(운영자 모드)는 절대 켜지 않아요 */
+  (function(){
+    var CODE_KEY = "hwani_guest_sync_code";
+    var ISSUE_AT_KEY = "hwani_guest_issue_at";
+    var SAVE_AT_KEY = "hwani_guest_save_at";
+    var CODE_RE = /^HW-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+    var GUEST_MAX_CHARS = 45000;
+    var SAVE_GAP_MS = 4000;        /* 연속 저장 사이 최소 간격 */
+    var ISSUE_GAP_MS = 10000;      /* 새 코드 발급 사이 최소 간격 */
+    var G_PREFIXES = ["fih.", "builditHub.", "cutatelier.", "cutAtelier.", "aiAtelier.", "ba.", "fa.", "ia.", "ra.", "ca.", "yt.", "aa.", "ga.", "cin."];
+    var G_LABELS = [["fih.", "free-hub"], ["builditHub.", "buildit-hub"], ["cutatelier.", "cut-atelier"], ["cutAtelier.", "cut-atelier"],
+      ["aiAtelier.", "ai-atelier"], ["ba.", "beauty-atelier"], ["fa.", "font-atelier"], ["ia.", "illustration-atelier"], ["ra.", "review-atelier"], ["ca.", "cafe-atelier"], ["yt.", "youtube-atelier"], ["aa.", "archive-atelier"], ["ga.", "gifticon-atelier"], ["cin.", "cinema-atelier"]];
+    var G_SKIP_EXACT = ["atelier.syncPin", "atelier_sync_fail_count", "atelier_sync_locked_until", "hwani_owner_mode", "ga.vault.v1", "ga.email.v1"]; /* 진짜 보관함·알림 설정은 방문자 코드 동기화에 절대 넣지 않아요 */
+    var G_SKIP_PREFIX = ["hwani_", "ia.k.", "atelier_sync_"];
+    var G_SKIP_TAIL = [".pin", ".outbox", ".cache", ".queue", "locked_until"];
+
+    var codeEl = document.getElementById("asGuestCode");
+    var copyBtn = document.getElementById("asGuestCopy");
+    var saveBtn = document.getElementById("asGuestSave");
+    var loadBtn = document.getElementById("asGuestLoad");
+    var statusEl = document.getElementById("asGuestStatus");
+    var helpBtn = document.getElementById("asGuestHelpBtn");
+    var helpPanel = document.getElementById("asGuestHelp");
+    if(!codeEl || !saveBtn || !loadBtn) return;
+
+    var busy = false;
+
+    function lsGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+    function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+    function gSet(msg, kind){
+      if(!statusEl) return;
+      statusEl.textContent = msg || "";
+      statusEl.style.color = (kind === "err") ? "#ff7b7b" : (kind === "ok" ? "#8ee6a8" : "#9aa7ba");
+    }
+    function errText(err){ return (err && err.message) ? err.message : String(err || "알 수 없는 오류"); }
+
+    /* ── 코드 정리/검증 ── */
+    function normCode(v){
+      var raw = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if(raw.length === 14 && raw.indexOf("HW") === 0) raw = raw.slice(2);
+      raw = raw.slice(0, 12);
+      if(!raw) return "";
+      var parts = [raw.slice(0, 4), raw.slice(4, 8), raw.slice(8, 12)];
+      var out = [];
+      for(var i = 0; i < parts.length; i++){ if(parts[i]) out.push(parts[i]); }
+      return "HW-" + out.join("-");
+    }
+    function refreshSaveLabel(){
+      var c = normCode(codeEl.value);
+      saveBtn.textContent = CODE_RE.test(c) ? "💾 내 코드로 저장" : "🆕 내 코드 발급 · 저장";
+    }
+
+    /* ── 방문자 개인화 키만 모으고, 운영자·보안 키는 절대 빼요 ── */
+    function gSkip(k){
+      if(!k) return true;
+      var i;
+      for(i = 0; i < G_SKIP_EXACT.length; i++){ if(k === G_SKIP_EXACT[i]) return true; }
+      for(i = 0; i < G_SKIP_PREFIX.length; i++){ if(k.indexOf(G_SKIP_PREFIX[i]) === 0) return true; }
+      for(i = 0; i < G_SKIP_TAIL.length; i++){
+        var t = G_SKIP_TAIL[i];
+        if(k.length > t.length && k.slice(-t.length) === t) return true;
+      }
+      return false;
+    }
+    function gAllowed(k){
+      for(var i = 0; i < G_PREFIXES.length; i++){ if(k.indexOf(G_PREFIXES[i]) === 0) return true; }
+      return false;
+    }
+    function gCollect(){
+      var out = {};
+      try{
+        for(var i = 0; i < localStorage.length; i++){
+          var k = localStorage.key(i);
+          if(!k || gSkip(k) || !gAllowed(k)) continue;
+          out[k] = localStorage.getItem(k);
+        }
+      }catch(e){}
+      return out;
+    }
+    function gSiteOf(k){
+      for(var i = 0; i < G_LABELS.length; i++){ if(k.indexOf(G_LABELS[i][0]) === 0) return G_LABELS[i][1]; }
+      return "기타";
+    }
+    function gSummary(keys){
+      var names = Object.keys(keys), by = {}, parts = [], seen = {};
+      for(var i = 0; i < names.length; i++){
+        var n = gSiteOf(names[i]);
+        by[n] = (by[n] || 0) + 1;
+      }
+      for(var j = 0; j < G_LABELS.length; j++){
+        var s = G_LABELS[j][1];
+        if(seen[s] || !by[s]) continue;
+        seen[s] = 1;
+        parts.push(s + " " + by[s]);
+      }
+      if(by["기타"]) parts.push("기타 " + by["기타"]);
+      return { count: names.length, text: parts.join(" · ") };
+    }
+    function gBigKeys(keys){
+      return Object.keys(keys)
+        .map(function(k){ return [k, String(keys[k] || "").length]; })
+        .sort(function(a, b){ return b[1] - a[1]; })
+        .slice(0, 3)
+        .map(function(x){ return x[0] + " (" + Math.max(1, Math.round(x[1] / 1024)) + "KB)"; })
+        .join(", ");
+    }
+
+    /* ── 복사 (클립보드 API → 안 되면 옛 방식) ── */
+    function legacyCopy(t){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try{ ta.setSelectionRange(0, t.length); }catch(e){}
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return !!ok;
+      }catch(e){ return false; }
+    }
+    function copyText(t){
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          return navigator.clipboard.writeText(t).then(function(){ return true; }, function(){ return legacyCopy(t); });
+        }
+      }catch(e){}
+      return Promise.resolve(legacyCopy(t));
+    }
+
+    if(copyBtn) copyBtn.addEventListener("click", function(){
+      var v = normCode(codeEl.value) || lsGet(CODE_KEY);
+      if(!CODE_RE.test(v)){ gSet("복사할 코드가 없어요. 먼저 '🆕 내 코드 발급 · 저장'을 눌러 주세요.", "err"); codeEl.focus(); return; }
+      codeEl.value = v;
+      lsSet(CODE_KEY, v);
+      refreshSaveLabel();
+      copyText(v).then(function(ok){
+        if(ok){
+          gSet("코드를 복사했어요! 메모장·카톡 '나에게 보내기' 등에 붙여 두세요.", "ok");
+          var old = copyBtn.textContent;
+          copyBtn.textContent = "✅ 복사됨";
+          setTimeout(function(){ copyBtn.textContent = old; }, 1500);
+        }else{
+          gSet("복사가 막혀 있어요. 코드를 길게 눌러 직접 복사해 주세요.", "err");
+          try{ codeEl.focus(); codeEl.select(); }catch(e){}
+        }
+      });
+    });
+
+    /* ── 저장: 코드가 비어 있으면 새 코드 발급, 있으면 그 코드로 저장 ── */
+    saveBtn.addEventListener("click", function(){
+      if(busy) return;
+      var raw = (codeEl.value || "").trim();
+      var code = raw ? normCode(raw) : "";
+      if(raw && !CODE_RE.test(code)){
+        gSet("코드 형식이 올바르지 않아요. HW-XXXX-XXXX-XXXX 형태로 입력해 주세요.", "err");
+        codeEl.focus();
+        return;
+      }
+      var now = Date.now();
+      if(!code){
+        var lastIssue = parseInt(lsGet(ISSUE_AT_KEY) || "0", 10);
+        if(lastIssue && !isNaN(lastIssue) && now - lastIssue < ISSUE_GAP_MS){
+          gSet("새 코드는 " + Math.ceil((ISSUE_GAP_MS - (now - lastIssue)) / 1000) + "초 뒤에 다시 발급할 수 있어요. 이미 받은 코드가 있으면 입력칸에 넣어 저장해 주세요.", "err");
+          return;
+        }
+      }
+      var lastSave = parseInt(lsGet(SAVE_AT_KEY) || "0", 10);
+      if(lastSave && !isNaN(lastSave) && now - lastSave < SAVE_GAP_MS){
+        gSet("너무 자주 저장하고 있어요. " + Math.ceil((SAVE_GAP_MS - (now - lastSave)) / 1000) + "초 뒤에 다시 시도해 주세요.", "err");
+        return;
+      }
+      var keys = gCollect(), s = gSummary(keys);
+      if(!s.count){
+        gSet("저장할 설정이 없어요. 이 브라우저에서 아틀리에·허브를 먼저 써 보세요.", "err");
+        return;
+      }
+      var payload = { keys: keys, meta: { savedAt: new Date().toISOString(), from: SITE_KEY, count: s.count, kind: "guest" } };
+      var size = 0;
+      try{ size = JSON.stringify(payload).length; }catch(e){ size = 0; }
+      if(size > GUEST_MAX_CHARS){
+        gSet("저장하기엔 너무 커요 (" + Math.round(size / 1024) + "KB · 한 번에 4만 5천 자까지). 큰 항목: " + gBigKeys(keys) + " — 큰 항목을 백업으로 빼고 다시 눌러 주세요.", "err");
+        return;
+      }
+      busy = true; saveBtn.disabled = true;
+      gSet(code ? "내 코드로 저장하는 중..." : "새 코드를 발급받아 저장하는 중...", "info");
+      fetch(EXEC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "guest_save", code: code, payload: payload })
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        busy = false; saveBtn.disabled = false;
+        if(!res || !res.ok) throw new Error((res && res.error) || "저장 실패");
+        var saved = normCode(res.code || code);
+        if(saved){ codeEl.value = saved; lsSet(CODE_KEY, saved); }
+        lsSet(SAVE_AT_KEY, String(Date.now()));
+        if(res.created) lsSet(ISSUE_AT_KEY, String(Date.now()));
+        refreshSaveLabel();
+        if(res.created) gSet("새 코드가 발급됐어요: " + saved + " — 복사해서 잘 챙겨 두세요! (" + s.count + "개 키 저장)", "ok");
+        else gSet("저장 완료! (" + (res.updated_at || "방금") + " · " + s.count + "개 키)", "ok");
+      })
+      .catch(function(err){
+        busy = false; saveBtn.disabled = false;
+        gSet("오류: " + errText(err), "err");
+      });
+    });
+
+    /* ── 불러오기: 코드로 조회해 방문자 개인화 키만 되돌려 씀 ── */
+    loadBtn.addEventListener("click", function(){
+      if(busy) return;
+      var raw = (codeEl.value || "").trim();
+      if(!raw){ gSet("불러오려면 내 동기화 코드를 입력해 주세요.", "err"); codeEl.focus(); return; }
+      var code = normCode(raw);
+      if(!CODE_RE.test(code)){
+        gSet("코드 형식이 올바르지 않아요. HW-XXXX-XXXX-XXXX 형태로 입력해 주세요.", "err");
+        codeEl.focus();
+        return;
+      }
+      if(!window.confirm("이 코드의 클라우드 기록으로 이 브라우저의 아틀리에·허브 설정을 덮어쓸까요? 저장하지 않은 메모는 사라질 수 있어요.")) return;
+      busy = true; loadBtn.disabled = true;
+      gSet("내 코드로 불러오는 중...", "info");
+      fetch(EXEC_URL + "?action=guest_load&code=" + encodeURIComponent(code))
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        busy = false; loadBtn.disabled = false;
+        if(!res || !res.ok) throw new Error((res && res.error) || "불러오기 실패");
+        var keys = res.payload && res.payload.keys;
+        if(!keys || typeof keys !== "object"){
+          gSet("이 코드에는 저장된 기록이 없어요. 먼저 다른 기기에서 '💾 내 코드로 저장'을 눌러 주세요.", "err");
+          return;
+        }
+        var n = 0, skipped = 0;
+        Object.keys(keys).forEach(function(k){
+          if(gSkip(k) || !gAllowed(k)){ skipped++; return; }     /* 보안 키는 되돌려 쓰지 않아요 */
+          if(keys[k] === null || keys[k] === undefined) return;
+          try{ localStorage.setItem(k, String(keys[k])); n++; }catch(e){}
+        });
+        codeEl.value = code;
+        lsSet(CODE_KEY, code);
+        refreshSaveLabel();
+        var when = res.updated_at || "";
+        var extra = skipped ? (" · 보안 키 " + skipped + "개는 건너뜀") : "";
+        gSet("불러오기 완료! (" + when + " · " + n + "개 키" + extra + ") 새로고침합니다...", "ok");
+        setTimeout(function(){ location.reload(); }, 800);
+      })
+      .catch(function(err){
+        busy = false; loadBtn.disabled = false;
+        gSet("오류: " + errText(err), "err");
+      });
+    });
+
+    /* ── 코드 입력칸: 대문자·자동 구분, 모달을 열면 저장해 둔 코드 자동 채움 ── */
+    codeEl.addEventListener("input", function(){
+      var raw = codeEl.value || "";
+      var up = raw.toUpperCase();
+      if(up !== raw){
+        var pos = codeEl.selectionStart;
+        codeEl.value = up;
+        try{ codeEl.setSelectionRange(pos, pos); }catch(e){}
+      }
+      refreshSaveLabel();
+    });
+    codeEl.addEventListener("blur", function(){
+      var v = normCode(codeEl.value);
+      codeEl.value = v;
+      refreshSaveLabel();
+    });
+    codeEl.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); saveBtn.click(); }
+    });
+    function prefill(){
+      var saved = lsGet(CODE_KEY);
+      if(saved && !codeEl.value){ codeEl.value = saved; }
+      refreshSaveLabel();
+    }
+    if(btn) btn.addEventListener("click", function(){ setTimeout(prefill, 0); });
+    prefill();
+
+    /* ── ? 설명: 마우스 호버(데스크톱) · 터치/클릭(모바일) ── */
+    var helpPinned = false, helpHover = false;
+    function paintHelp(){
+      var on = helpHover || helpPinned;
+      if(helpPanel) helpPanel.hidden = !on;
+      if(helpBtn){
+        helpBtn.setAttribute("aria-expanded", on ? "true" : "false");
+        helpBtn.classList[on ? "add" : "remove"]("on");
+      }
+    }
+    if(helpBtn && helpPanel){
+      helpBtn.addEventListener("pointerenter", function(e){
+        if(e && e.pointerType === "mouse"){ helpHover = true; paintHelp(); }
+      });
+      helpBtn.addEventListener("pointerleave", function(e){
+        if(e && e.pointerType === "mouse"){ helpHover = false; paintHelp(); }
+      });
+      helpBtn.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation();
+        helpPinned = !helpPinned;
+        paintHelp();
+      });
+      document.addEventListener("click", function(e){
+        if(!helpPinned) return;
+        var t = e.target;
+        if(t === helpBtn || (helpBtn.contains && helpBtn.contains(t))) return;
+        helpPinned = false;
+        paintHelp();
+      });
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape" && helpPinned){ helpPinned = false; paintHelp(); }
+      });
+    }
+  })();
+  /* ── GUEST_SYNC_END ── */
+  /* ── MASTER_SYNC_START · 패밀리 전체 마스터 동기화 ──
+     같은 도메인(whdhrdus07-beep.github.io)의 모든 아틀리에·허브가 localStorage 를 공유해요.
+     패밀리 사이트의 주요 키를 한 JSON 으로 묶어 site_key "master-family" 한 칸에 저장합니다.
+     서버(atelier-sync.gs)는 그대로라 save/load 규칙·PIN 3회 잠금(sync guard)도 그대로 따라요. */
+  var MASTER_SITE = "master-family";
+  var MASTER_PREFIXES = ["fih.", "builditHub.", "cutatelier.", "cutAtelier.", "aiAtelier.", "ba.", "fa.", "ia.", "ra.", "ca.", "yt.", "aa.", "ga.", "cin."];
+  var MASTER_LABELS = [["fih.", "free-hub"], ["builditHub.", "buildit-hub"], ["cutatelier.", "cut-atelier"], ["cutAtelier.", "cut-atelier"],
+    ["aiAtelier.", "ai-atelier"], ["ba.", "beauty-atelier"], ["fa.", "font-atelier"], ["ia.", "illustration-atelier"], ["ra.", "review-atelier"], ["ca.", "cafe-atelier"], ["yt.", "youtube-atelier"], ["aa.", "archive-atelier"], ["ga.", "gifticon-atelier"], ["cin.", "cinema-atelier"]];
+  var MASTER_SKIP_EXACT = ["atelier.syncPin", "atelier_sync_fail_count", "atelier_sync_locked_until"];
+  var MASTER_SKIP_PREFIX = ["hwani_", "ia.k."];          /* 본인 모드·피드백·금고 열쇠는 저장하지 않아요 */
+  var MASTER_SKIP_TAIL = [".pin", ".outbox", ".cache", ".queue"];
+  var MASTER_MAX_CHARS = 45000;                          /* 구글 시트 한 칸 50,000자에서 여유를 둬요 */
+  var mUp = document.getElementById("asMasterUp");
+  var mDown = document.getElementById("asMasterDown");
+  var mStatus = document.getElementById("asMasterStatus");
+  var mInfo = document.getElementById("asMasterInfo");
+
+  function mSet(msg, isErr){
+    if(!mStatus) return;
+    mStatus.textContent = msg;
+    mStatus.style.color = isErr ? "#ff7b7b" : "#8ee6a8";
+  }
+  function mSkip(k){
+    var i;
+    for(i = 0; i < MASTER_SKIP_EXACT.length; i++){ if(k === MASTER_SKIP_EXACT[i]) return true; }
+    for(i = 0; i < MASTER_SKIP_PREFIX.length; i++){ if(k.indexOf(MASTER_SKIP_PREFIX[i]) === 0) return true; }
+    for(i = 0; i < MASTER_SKIP_TAIL.length; i++){
+      var t = MASTER_SKIP_TAIL[i];
+      if(k.length > t.length && k.slice(-t.length) === t) return true;
+    }
+    return false;
+  }
+  function mCollect(){
+    var out = {};
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(!k || mSkip(k)) continue;
+        for(var j = 0; j < MASTER_PREFIXES.length; j++){
+          if(k.indexOf(MASTER_PREFIXES[j]) === 0){ out[k] = localStorage.getItem(k); break; }
+        }
+      }
+    }catch(e){}
+    return out;
+  }
+  function mSiteOf(k){
+    for(var i = 0; i < MASTER_LABELS.length; i++){ if(k.indexOf(MASTER_LABELS[i][0]) === 0) return MASTER_LABELS[i][1]; }
+    return "기타";
+  }
+  function mSummary(keys){
+    var names = Object.keys(keys), by = {}, parts = [];
+    for(var i = 0; i < names.length; i++){
+      var n = mSiteOf(names[i]);
+      by[n] = (by[n] || 0) + 1;
+    }
+    var seen = {};
+    for(var j = 0; j < MASTER_LABELS.length; j++){
+      var s = MASTER_LABELS[j][1];
+      if(seen[s] || !by[s]) continue;
+      seen[s] = 1;
+      parts.push(s + " " + by[s]);
+    }
+    if(by["기타"]) parts.push("기타 " + by["기타"]);
+    return { count: names.length, text: parts.join(" · ") };
+  }
+  function mRefreshInfo(){
+    if(!mInfo) return;
+    var s = mSummary(mCollect());
+    mInfo.textContent = s.count
+      ? ("이 브라우저에 모인 키 " + s.count + "개 · " + s.text)
+      : "아직 저장된 설정이 없어요. 이 브라우저에서 아틀리에를 써 보면 여기에 모여요.";
+  }
+  function mPayloadSize(payload){ try{ return JSON.stringify(payload).length; }catch(e){ return 0; } }
+  function mBigKeys(keys){
+    return Object.keys(keys)
+      .map(function(k){ return [k, String(keys[k] || "").length]; })
+      .sort(function(a, b){ return b[1] - a[1]; })
+      .slice(0, 3)
+      .map(function(x){ return x[0] + " (" + Math.max(1, Math.round(x[1] / 1024)) + "KB)"; })
+      .join(", ");
+  }
+
+  if(mUp) mUp.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ mSet("PIN을 입력해 주세요.", true); return; }
+    var keys = mCollect(), s = mSummary(keys);
+    if(!s.count){ mSet("저장할 설정이 없어요. 이 브라우저에서 아틀리에를 먼저 써 주세요.", true); return; }
+    var payload = { keys: keys, meta: { savedAt: new Date().toISOString(), from: SITE_KEY, count: s.count } };
+    var size = mPayloadSize(payload);
+    if(size > MASTER_MAX_CHARS){
+      mSet("한 번에 저장하기엔 너무 커요 (" + Math.round(size / 1024) + "KB · 시트 한 칸은 5만 자까지). 큰 항목: " + mBigKeys(keys) + " — 큰 항목을 백업으로 빼고 다시 눌러 주세요.", true);
+      return;
+    }
+    mSet("패밀리 전체를 저장하는 중... (" + s.count + "개 키 · " + Math.round(size / 1024) + "KB)", false);
+    fetch(EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "set", pin: pin, site: MASTER_SITE, payload: payload })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res || !res.ok) throw new Error((res && res.error) || "저장 실패");
+      mSet("마스터 저장 완료! (" + (res.updatedAt || res.updated_at || "방금") + " · " + s.count + "개 키)", false);
+      mRefreshInfo();
+    })
+    .catch(function(err){ mSet("오류: " + (err && err.message ? err.message : err), true); });
+  });
+
+  if(mDown) mDown.addEventListener("click", function(){
+    var pin = getPin();
+    if(!pin){ mSet("PIN을 입력해 주세요.", true); return; }
+    if(!window.confirm("클라우드의 마스터 기록으로 이 브라우저의 아틀리에 설정을 덮어쓸까요? 저장하지 않은 메모는 사라질 수 있어요.")) return;
+    mSet("마스터를 불러오는 중...", false);
+    fetch(EXEC_URL + "?action=get&pin=" + encodeURIComponent(pin) + "&site=" + encodeURIComponent(MASTER_SITE))
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(!res || !res.ok) throw new Error((res && res.error) || "불러오기 실패");
+      var keys = res.payload && res.payload.keys;
+      if(!keys || typeof keys !== "object"){ mSet("아직 저장된 마스터가 없어요. 먼저 '패밀리 전체 저장'을 눌러 주세요.", true); return; }
+      var n = 0, skipped = 0;
+      Object.keys(keys).forEach(function(k){
+        if(mSkip(k)){ skipped++; return; }                        /* 보안·임시 키는 되돌려 쓰지 않아요 */
+        if(keys[k] === null || keys[k] === undefined) return;
+        try{ localStorage.setItem(k, keys[k]); n++; }catch(e){}
+      });
+      var when = res.updatedAt || res.updated_at || "";
+      var extra = skipped ? (" · 보안 키 " + skipped + "개는 건너뜀") : "";
+      mSet("마스터 불러오기 완료! (" + when + " · " + n + "개 키" + extra + ") 새로고침합니다...", false);
+      setTimeout(function(){ location.reload(); }, 700);
+    })
+    .catch(function(err){ mSet("오류: " + (err && err.message ? err.message : err), true); });
+  });
+
+  if(btn) btn.addEventListener("click", function(){ setTimeout(mRefreshInfo, 0); });
+  /* ── 📄 JSON 파일 백업·불러오기 (시네마 아틀리에 데이터) ── */
+  var asJsonExp = document.getElementById("asJsonExport");
+  var asJsonImp = document.getElementById("asJsonImport");
+  if(asJsonExp) asJsonExp.addEventListener("click", function(){ modal.classList.remove("open"); if(window.cinExportJson) window.cinExportJson(); });
+  if(asJsonImp) asJsonImp.addEventListener("click", function(){ modal.classList.remove("open"); if(window.cinImportJson) window.cinImportJson(); });
+  /* ── MASTER_SYNC_END ── */
+})();
+</script>
+<!-- /ATELIER_SYNC_WIDGET -->
+<!-- HWANI_SYNC_GUARD -->
+<script>
+/* ===== 동기화 PIN 3회 오류 잠금 (atelier sync guard) =====
+   - 인증 실패(pin_mismatch)만 실패로 셉니다. 네트워크 오류·기타 오류는 세지 않습니다.
+   - 3회 연속 실패 → 30분 잠금 (localStorage 저장, 새로고침해도 유지)
+   - PIN이 맞아 ok:true 를 받으면 실패·잠금 기록을 지우고 본인 모드(hwani_owner_mode=1)를 켭니다.
+*/
+(function(){
+  "use strict";
+  var FAIL_KEY = "atelier_sync_fail_count";
+  var LOCK_KEY = "atelier_sync_locked_until";
+  var OWNER_KEY = "hwani_owner_mode";
+  var MAX_FAIL = 3;
+  var LOCK_MIN = 30;
+  var LOCK_MS = LOCK_MIN * 60 * 1000;
+  var SYNCEXEC = /script\.google\.com\/macros\/s\//;
+
+  function g(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function s(k,v){ try{ window.localStorage.setItem(k,String(v)); }catch(e){} }
+  function d(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+  function fails(){ var n = parseInt(g(FAIL_KEY) || "0", 10); return isNaN(n) ? 0 : n; }
+  function lockUntil(){ var n = parseInt(g(LOCK_KEY) || "0", 10); return isNaN(n) ? 0 : n; }
+  function leftMs(){ var u = lockUntil(); return u > Date.now() ? (u - Date.now()) : 0; }
+  function locked(){ return leftMs() > 0; }
+  function leftText(){
+    var ms = leftMs(), min = Math.ceil(ms / 60000);
+    if(min >= 60) return Math.ceil(min / 60) + "시간";
+    return Math.max(1, min) + "분";
+  }
+  function lockText(){ return "3회 연속 오류로 시도가 제한되었습니다. " + leftText() + " 뒤에 다시 시도해 주세요."; }
+  function failText(n){
+    if(n >= MAX_FAIL) return lockText();
+    return "비밀번호가 틀렸습니다 (" + n + "/" + MAX_FAIL + "). " + (MAX_FAIL - n) + "번 더 틀리면 " + LOCK_MIN + "분간 시도가 제한됩니다.";
+  }
+  /* 인증 실패만 셉니다. 서버가 영문 코드(pin_mismatch)를 주기도, 한글 문구(PIN이 일치하지 않습니다)를 주기도 합니다. */
+  function isAuthError(m){
+    var t = String(m || "");
+    if(/pin_mismatch|pinMismatch|pin_not_found|invalid.?pin|wrong.?pin|unauthor|forbidden|invalid.?password/i.test(t)) return true;
+    if(/일치하지 않|맞지 않|틀렸|잘못된/i.test(t) && /pin|비밀번호|암호|코드/i.test(t)) return true;
+    return false;
+  }
+  function isFeedbackRequest(init){
+    try{
+      var b = init && init.body;
+      if(typeof b === "string") return /"action"\s*:\s*"feedback"/i.test(b);
+    }catch(e){}
+    return false;
+  }
+  function isGuestRequest(init){
+    try{
+      var b = init && init.body;
+      if(typeof b === "string") return /"action"\s*:\s*"guest_(save|load)"/i.test(b);
+    }catch(e){}
+    return false;
+  }
+  /* 피드백·방문자 코드 동기화·배포 확인(ping)은 운영자 PIN 동기화가 아니므로 이 가드가 건드리지 않습니다.
+     (방문자 코드 동기화가 성공해도 운영자 모드를 켜지 않고, 3회 오류 잠금에도 막히지 않아요) */
+  function isNotSync(url, init){
+    return isFeedbackRequest(init) || isGuestRequest(init) || /[?&]action=(ping|guest_load|guest_save)(&|$)/i.test(String(url || ""));
+  }
+
+  /* ── 화면 반영 ── */
+  var CTRL_IDS = ["asPin", "asUpload", "asDownload", "sheetSave", "btnSheetRefresh", "asMasterUp", "asMasterDown"];
+  function el(id){ return document.getElementById(id); }
+  function applyUI(){
+    var on = locked();
+    for(var i=0;i<CTRL_IDS.length;i++){
+      var e = el(CTRL_IDS[i]);
+      if(!e) continue;
+      if(on){
+        e.disabled = true;
+        e.style.opacity = ".5";
+        e.style.cursor = "not-allowed";
+        if(e.tagName === "BUTTON") e.setAttribute("aria-disabled", "true");
+        try{ e.dataset.syncLocked = "1"; }catch(err){}   /* 가드가 잠근 요소라고 표시해 둬요 */
+      }else if(e.getAttribute("aria-disabled") === "true" || (e.dataset && e.dataset.syncLocked)){
+        /* 잠금이 풀리면 PIN 입력칸처럼 BUTTON 이 아닌 요소도 함께 되살려요 */
+        e.disabled = false;
+        e.style.opacity = "";
+        e.style.cursor = "";
+        e.removeAttribute("aria-disabled");
+        try{ delete e.dataset.syncLocked; }catch(err){}
+      }
+    }
+    var st = el("asStatus");
+    if(st && on && !/시도가 제한/.test(st.textContent || "")){
+      st.textContent = lockText();
+      st.style.color = "#ff7b7b";
+    }
+    return on;
+  }
+  function noteSuccess(){
+    d(FAIL_KEY); d(LOCK_KEY);
+    s(OWNER_KEY, "1");
+    try{ window.dispatchEvent(new Event("hwaniowner")); }catch(e){}
+    applyUI();
+  }
+  function noteFail(){
+    var n = fails() + 1;
+    s(FAIL_KEY, n);
+    if(n >= MAX_FAIL){
+      s(LOCK_KEY, Date.now() + LOCK_MS);
+      applyUI();
+      return lockText();
+    }
+    applyUI();
+    return failText(n);
+  }
+
+  /* ── 동기화 요청(fetch) 가로채기: 인증 실패만 세고, 막혔을 때는 요청 자체를 보내지 않음 ── */
+  var origFetch = window.fetch;
+  if(typeof origFetch === "function"){
+    window.fetch = function(input, init){
+      var url = "";
+      try{ url = (typeof input === "string") ? input : ((input && input.url) || ""); }catch(e){}
+      if(!SYNCEXEC.test(url) || (init && init.method && String(init.method).toUpperCase() === "OPTIONS") || isNotSync(url, init)){
+        return origFetch.apply(this, arguments);
+      }
+      if(locked()){
+        var body = JSON.stringify({ ok: false, error: lockText() });
+        try{
+          return Promise.resolve(new Response(body, { status: 200, headers: { "Content-Type": "application/json" } }));
+        }catch(e){
+          return Promise.reject(new Error(lockText()));
+        }
+      }
+      return origFetch.apply(this, arguments).then(function(res){
+        if(!res || res.status !== 200) return res;
+        var reading;
+        try{ reading = res.clone().text(); }catch(e){ return res; }
+        return reading.then(function(txt){
+          var data;
+          try{ data = JSON.parse(txt); }catch(e){ return res; }
+          if(!data || typeof data !== "object") return res;
+          if(data.ok === true){ noteSuccess(); return res; }
+          if(data.ok === false && isAuthError(data.error)){
+            var msg = noteFail();
+            try{
+              data.error = msg;
+              return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
+            }catch(e){ return res; }
+          }
+          return res;
+        }).catch(function(){ return res; });
+      });
+    };
+  }
+
+  /* ── 모달을 열 때 남은 시도 안내 / 잠금 안내 ── */
+  function onOpen(){
+    var st = el("asStatus");
+    if(!st) return;
+    if(locked()){
+      st.textContent = lockText();
+      st.style.color = "#ff7b7b";
+    }else if(fails() > 0){
+      st.textContent = "비밀번호를 " + fails() + "번 틀렸습니다 (" + fails() + "/" + MAX_FAIL + ").";
+      st.style.color = "#ff7b7b";
+    }
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest("#atelierSyncBtn")){ setTimeout(function(){ applyUI(); onOpen(); }, 30); }
+    if(t.closest("#asUpload,#asDownload,#sheetSave,#btnSheetRefresh,#asMasterUp,#asMasterDown") && locked()){
+      setTimeout(function(){ applyUI(); }, 0);
+    }
+  }, true);
+
+  function boot(){
+    applyUI();
+    window.addEventListener("focus", function(){ if(!locked()) applyUI(); });
+    setInterval(function(){ if(!locked() && document.querySelector('[aria-disabled="true"],[data-sync-locked]')) applyUI(); }, 15000);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  /* 점검·복구용 (본인만 쓰는 값) */
+  window.HwaniSyncGuard = {
+    fails: fails,
+    locked: locked,
+    lockText: lockText,
+    reset: function(){ d(FAIL_KEY); d(LOCK_KEY); applyUI(); }
+  };
+})();
+</script>
+<!-- /HWANI_SYNC_GUARD -->
+<!-- HWANI_OWNER_BADGE -->
+<button id="hwaniOwnerBadge" type="button" hidden data-tip="클릭하면 운영자 모드를 켭니다 · 운영자 전용 탭 표시" aria-label="운영자 모드 꺼짐 · 클릭하면 운영자 모드를 켭니다 · 운영자 전용 탭 표시" aria-pressed="false">🔒 운영자 모드</button>
+<!-- /HWANI_OWNER_BADGE -->
+<!-- HWANI_OWNER_GUARD -->
+<script>
+/* ===== 화니 본인 전용 · 운영자 모드 가드 =====
+   - 운영자 모드: localStorage hwani_owner_mode = "1"(켜짐) / "0"(꺼짐) / 없음(자동 판단)
+   - 켜는 길: ?owner=1 · #owner · 🔄 동기화 PIN 인증 성공 · Ctrl/Cmd+Shift+P ·
+              패밀리 바 라벨 5번 클릭 · (일러스트) body.unlocked
+   - 이 브라우저에서 한 번이라도 운영자 인증을 거치면 localStorage hwani_owner_unlocked = "1" 을 남겨
+     🔓/🔒 운영자 모드 배지를 계속 보여줍니다. 한 번도 인증하지 않은 방문자에게는 배지가 보이지 않아요.
+   - 패밀리 바는 누구에게나 그대로 보이고, 운영자 전용 탭([data-owner-only]: 유튜브·아카이브·일러스트 아틀리에·포트폴리오)만
+     운영자 모드일 때 표시돼요. 배지 터치: 불 켜짐(🔓) ↔ 불 꺼짐(🔒) 토글.
+   - toggle() 은 hwaniowner CustomEvent(detail.owner)를 발행해 잠금 페이지들이 새로고침 없이 열리고 닫혀요. */
+(function(){
+  "use strict";
+  var STATE_KEY = "hwani_owner_mode";                 /* "1" 켬 · "0" 끔 · 없음 자동 판단 */
+  var CAPABLE_KEY = "hwani_owner_unlocked";           /* "1" 이 브라우저에서 운영자 인증을 한 번이라도 거침 */
+
+  function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lset(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+  function fire(owner){
+    try{ window.dispatchEvent(new CustomEvent("hwaniowner", { detail: { owner: owner } })); }
+    catch(e){ try{ window.dispatchEvent(new Event("hwaniowner")); }catch(e2){} }
+  }
+
+  function lockOpen(){ return !!(document.body && document.body.classList.contains("unlocked")); }
+  function isOwner(){
+    var s = ls(STATE_KEY);
+    if(s === "1") return true;
+    if(s === "0") return false;
+    return lockOpen();
+  }
+  function isCapable(){
+    if(ls(CAPABLE_KEY) === "1") return true;
+    return isOwner();                                 /* 켜져 있으면 곧 인증한 것 — 옛 hwani_owner_mode="1" 자동 이관 */
+  }
+
+  var _lastOwner = null, _ownerRendering = false;
+  function render(){
+    if(_ownerRendering) return isOwner();
+    _ownerRendering = true;
+    var on = isOwner();
+    var prev = _lastOwner;
+    _lastOwner = on;
+    if(on) lset(CAPABLE_KEY, "1");                    /* 한 번이라도 켜졌으면 이 브라우저는 운영자 인증을 거친 브라우저 */
+    var capable = isCapable();
+    var root = document.documentElement;
+    if(on) root.classList.add("hwani-owner"); else root.classList.remove("hwani-owner");
+    if(capable) root.classList.add("hwani-owner-capable"); else root.classList.remove("hwani-owner-capable");
+    var els = document.querySelectorAll("[data-owner-only]");
+    for(var i=0;i<els.length;i++){
+      if(on){ els[i].removeAttribute("hidden"); els[i].hidden = false; }
+      else { els[i].setAttribute("hidden",""); els[i].hidden = true; }
+    }
+    var b = document.getElementById("hwaniOwnerBadge");
+    if(b){
+      b.hidden = !capable;
+      b.textContent = on ? "🔓 운영자 모드" : "🔒 운영자 모드";
+      var tip = on ? "클릭하면 운영자 모드를 끕니다 · 운영자 전용 탭 숨김" : "클릭하면 운영자 모드를 켭니다 · 운영자 전용 탭 표시";
+      b.setAttribute("data-tip", tip);
+      b.setAttribute("aria-label", (on ? "운영자 모드 켜짐" : "운영자 모드 꺼짐") + " · " + tip);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    _ownerRendering = false;
+    if(prev !== null && prev !== on) fire(on);
+    return on;
+  }
+  function toast(text){
+    var el = document.getElementById("hwaniOwnerToast");
+    if(!el){
+      el = document.createElement("div");
+      el.id = "hwaniOwnerToast";
+      el.setAttribute("role","status");
+      el.setAttribute("aria-live","polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.className = "on";
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.className = ""; }, 2200);
+  }
+  function toggle(){
+    var next = !isOwner();
+    lset(STATE_KEY, next ? "1" : "0");
+    if(next) lset(CAPABLE_KEY, "1");
+    render();
+    toast(next ? "🔓 운영자 모드 켜짐 · 운영자 전용 탭 표시" : "🔒 운영자 모드 꺼짐 · 운영자 전용 탭 숨김");
+    fire(next);
+    return next;
+  }
+  function bindBadge(){
+    var b = document.getElementById("hwaniOwnerBadge");
+    if(!b) return;
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); toggle(); });
+  }
+
+  /* 1) URL로 열기: ?owner=1 · ?owner=0 · #owner  (적용 뒤 주소창은 깨끗하게) */
+  try{
+    var q = window.location.search || "", h = window.location.hash || "", m = null;
+    if(/[?&]owner=(1|true|on)(&|$|#)/i.test(q)) m = "1";
+    else if(/[?&]owner=(0|false|off)(&|$|#)/i.test(q)) m = "0";
+    else if(/^#owner(\b|$)/i.test(h)) m = "1";
+    if(m){
+      lset(STATE_KEY, m);
+      if(m === "1") lset(CAPABLE_KEY, "1");           /* ?owner=1 · #owner 로 들어온 것도 운영자 인증 */
+      if(window.history && window.history.replaceState){
+        var nq = q.replace(/([?&])owner=(1|true|on|0|false|off)(?=&|$)/i, "$1");
+        if(nq === "?" || nq === "&") nq = "";
+        else { nq = nq.replace(/^&/, "?").replace(/[?&]$/, "").replace(/\?&/, "?"); }
+        var nh = /^#owner(\b|$)/i.test(h) ? "" : h;
+        window.history.replaceState(null, "", window.location.pathname + nq + nh);
+      }
+    }
+  }catch(e){}
+
+  /* 2) 패밀리 바 라벨 등 링크가 아닌 곳 5번 연속 클릭 */
+  var taps = 0, tapT = null;
+  function bump(){
+    taps++;
+    clearTimeout(tapT);
+    tapT = setTimeout(function(){ taps = 0; }, 2600);
+    if(taps >= 5){ taps = 0; toggle(); }
+  }
+  function bindNavs(){
+    var navs = document.querySelectorAll('[aria-label="패밀리 사이트"]');
+    for(var i=0;i<navs.length;i++){
+      (function(nav){
+        nav.addEventListener("click", function(e){
+          var t = e.target;
+          if(t && t.closest && t.closest("a")) return;
+          bump();
+        });
+      })(navs[i]);
+    }
+  }
+  /* 3) 단축키 Ctrl/Cmd + Shift + P */
+  document.addEventListener("keydown", function(e){
+    var k = (e.key || "").toLowerCase();
+    if(k === "p" && e.shiftKey && (e.ctrlKey || e.metaKey)){ e.preventDefault(); toggle(); }
+  }, false);
+
+  /* 4) 잠금 해제 · 동기화 성공 · 창 복귀 때 다시 판단 */
+  function boot(){
+    bindBadge();
+    render();
+    bindNavs();
+    if(window.MutationObserver && document.body){
+      try{ new MutationObserver(function(){ render(); }).observe(document.body, { attributes:true, attributeFilter:["class"] }); }catch(e){}
+    }
+    window.addEventListener("hwaniowner", render);
+    document.addEventListener("click", function(e){
+      var t = e.target;
+      if(t && t.closest && t.closest("#atelierSyncModal,#sheetForm,#btnSheetRefresh,#asSave,#lockForm")) setTimeout(render, 700);
+    }, true);
+    window.addEventListener("focus", function(){ setTimeout(render, 150); });
+    window.addEventListener("storage", function(e){ if(e.key === STATE_KEY || e.key === CAPABLE_KEY) render(); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /HWANI_OWNER_GUARD -->
+<!-- HWANI_FEEDBACK -->
+<script>
+/* ===== 💬 피드백 창 (의견 · 버그 · 업데이트 제안) =====
+   - 8개 아틀리에·허브 공용. 🔄 동기화 버튼 위에 버튼을 만듭니다.
+   - 전송: atelier-sync 웹 앱에 {action:"feedback"} 로 POST (PIN 불필요)
+   - 보안: 보이지 않는 문자 제거 · 태그/스크립트/링크 패턴 차단 · 500자/닉네임 30자 · 30초 쿨다운
+   - 실패(아직 배포 전·네트워크 오류)면 내용을 이 브라우저에 임시 보관합니다.
+*/
+(function(){
+  "use strict";
+  var EXEC_URL = "https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec";
+  var TYPES = ["의견", "버그", "업데이트 제안"];
+  var MAX_LEN = 500;          /* 내용 500자 */
+  var NICK_MAX = 30;          /* 닉네임 30자 */
+  var COOL_MS = 30 * 1000;    /* 30초 연속 제출 쿨다운 */
+  var NICK_KEY = "hwani_feedback_nick";
+  var DRAFT_KEY = "hwani_feedback_outbox";
+  var COOL_KEY = "hwani_feedback_last_at";
+
+  /* 보이지 않는 문자(제로폭·방향 제어·BOM)와 ASCII 제어 문자 */
+  var INVISIBLE_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g;
+  var CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+  function siteKey(){
+    try{
+      var parts = (location.pathname || "/").split("/").filter(Boolean);
+      return parts.length ? parts[0] : "home";
+    }catch(e){ return "home"; }
+  }
+  function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lset(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+
+  function cleanText(v){
+    return String(v === null || v === undefined ? "" : v).replace(INVISIBLE_RE, "").replace(CONTROL_RE, "");
+  }
+  /* 태그·스크립트·링크로 쓰일 수 있는 패턴 */
+  function looksDangerous(s){
+    if(!s) return false;
+    if(/[<>]/.test(s)) return true;
+    if(/javascript\s*:/i.test(s)) return true;
+    if(/data\s*:/i.test(s)) return true;
+    if(/\bon[a-z]+\s*=/i.test(s)) return true;
+    if(/<\s*(script|iframe|img|svg|object|embed|style|link)/i.test(s)) return true;
+    return false;
+  }
+  function coolLeft(){
+    var t = parseInt(ls(COOL_KEY) || "0", 10);
+    if(!t || isNaN(t)) return 0;
+    var left = COOL_MS - (Date.now() - t);
+    return left > 0 ? left : 0;
+  }
+
+  /* 아직 피드백 접수 버전이 배포되지 않았을 때 나오는 응답인지 */
+  function looksNotDeployed(msg){
+    var m = String(msg || "");
+    if(!m) return true;
+    return /일치하지 않|알 수 없는|unknown|not found|not_found|no action|feedback/i.test(m);
+  }
+
+  function readDrafts(){
+    try{ var v = JSON.parse(ls(DRAFT_KEY) || "[]"); return Array.isArray(v) ? v : []; }catch(e){ return []; }
+  }
+  function saveDraft(d){
+    var list = readDrafts().filter(function(x){ return !(x && x.site === d.site); });
+    list.push(d);
+    while(list.length > 10) list.shift();
+    lset(DRAFT_KEY, JSON.stringify(list));
+  }
+  function dropDraft(){
+    var list = readDrafts().filter(function(x){ return !(x && x.site === siteKey()); });
+    lset(DRAFT_KEY, JSON.stringify(list));
+  }
+
+  function css(){
+    return ""
+    + "#hwaniFeedbackBtn{position:fixed;right:16px;bottom:64px;z-index:9990;display:inline-flex;align-items:center;gap:6px;"
+    + "padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(19,24,33,.92);color:#eef2f7;"
+    + "font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px);"
+    + "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif}"
+    + "#hwaniFeedbackBtn:hover{transform:translateY(-1px);border-color:#5ad1a0}"
+    + "#hwaniFeedbackModal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;"
+    + "background:rgba(0,0,0,.58);padding:16px;box-sizing:border-box}"
+    + "#hwaniFeedbackModal.open{display:flex}"
+    + ".hwfb-card{width:100%;max-width:400px;max-height:calc(100vh - 40px);overflow:auto;background:#151a23;color:#eef2f7;"
+    + "border:1px solid #2b3547;border-radius:16px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.5);"
+    + "font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif;box-sizing:border-box}"
+    + ".hwfb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}"
+    + ".hwfb-title{font-size:15px;font-weight:800}"
+    + ".hwfb-close{background:none;border:none;color:#93a1b5;font-size:18px;cursor:pointer;padding:4px 8px;line-height:1}"
+    + ".hwfb-desc{font-size:12.5px;color:#9aa7ba;line-height:1.5;margin:0 0 12px}"
+    + ".hwfb-label{display:block;font-size:11.5px;color:#9aa7ba;margin:0 0 5px;font-weight:700;letter-spacing:.02em}"
+    + ".hwfb-types{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}"
+    + ".hwfb-type{flex:1 1 auto;padding:8px 10px;border-radius:10px;border:1px solid #2c3648;background:#0d1117;color:#c8d2e0;"
+    + "font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}"
+    + ".hwfb-type[aria-pressed=\"true\"]{background:#5ad1a0;border-color:#5ad1a0;color:#0d1117}"
+    + ".hwfb-input,.hwfb-text{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid #2c3648;"
+    + "background:#0d1117;color:#eef2f7;font-size:13px;outline:none;font-family:inherit}"
+    + ".hwfb-input:focus,.hwfb-text:focus{border-color:#5ad1a0}"
+    + ".hwfb-input{margin-bottom:12px}"
+    + ".hwfb-text{min-height:110px;resize:vertical;line-height:1.55}"
+    + ".hwfb-count{text-align:right;font-size:11px;color:#6f7d92;margin:4px 0 0}"
+    + ".hwfb-send{width:100%;margin-top:12px;padding:11px 12px;border-radius:10px;border:none;background:#5ad1a0;color:#0d1117;"
+    + "font-size:13.5px;font-weight:800;cursor:pointer}"
+    + ".hwfb-send:disabled{opacity:.55;cursor:progress}"
+    + ".hwfb-status{min-height:18px;margin-top:10px;font-size:12px;line-height:1.45;color:#9aa7ba}"
+    + ".hwfb-status.ok{color:#8ee6a8}"
+    + ".hwfb-status.bad{color:#ff8b8b}"
+    + "@media (max-width:420px){#hwaniFeedbackBtn{right:12px;bottom:60px;padding:8px 12px;font-size:12px}}";
+  }
+
+  function build(){
+    if(document.getElementById("hwaniFeedbackBtn")) return;
+
+    var st = document.createElement("style");
+    st.id = "hwaniFeedbackStyle";
+    st.textContent = css();
+    document.head.appendChild(st);
+
+    var btn = document.createElement("button");
+    btn.id = "hwaniFeedbackBtn";
+    btn.type = "button";
+    btn.title = "의견·버그·업데이트 제안 보내기";
+    btn.textContent = "💬 피드백";
+
+    var modal = document.createElement("div");
+    modal.id = "hwaniFeedbackModal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "의견 보내기");
+    modal.innerHTML = ''
+      + '<div class="hwfb-card">'
+      + '  <div class="hwfb-head"><div class="hwfb-title">💬 의견 보내기</div>'
+      + '    <button class="hwfb-close" type="button" aria-label="닫기">✕</button></div>'
+      + '  <p class="hwfb-desc">이 사이트에서 불편했던 점, 바라는 점, 새로 넣으면 좋을 기능을 적어 주세요.</p>'
+      + '  <span class="hwfb-label">종류</span>'
+      + '  <div class="hwfb-types" role="group" aria-label="의견 종류"></div>'
+      + '  <span class="hwfb-label">닉네임 (비우면 익명 · ' + NICK_MAX + '자까지)</span>'
+      + '  <input class="hwfb-input" type="text" maxlength="' + NICK_MAX + '" placeholder="닉네임" autocomplete="nickname" />'
+      + '  <span class="hwfb-label">내용 (' + MAX_LEN + '자까지)</span>'
+      + '  <textarea class="hwfb-text" maxlength="' + MAX_LEN + '" placeholder="예: 빌드잇 허브에서 월드 카드가 가끔 두 번 뜨는 것 같아요."></textarea>'
+      + '  <div class="hwfb-count">0 / ' + MAX_LEN + '</div>'
+      + '  <button class="hwfb-send" type="button">보내기</button>'
+      + '  <div class="hwfb-status" role="status" aria-live="polite"></div>'
+      + '</div>';
+
+    document.body.appendChild(btn);
+    document.body.appendChild(modal);
+
+    var typesBox = modal.querySelector(".hwfb-types");
+    var nickEl = modal.querySelector(".hwfb-input");
+    var textEl = modal.querySelector(".hwfb-text");
+    var countEl = modal.querySelector(".hwfb-count");
+    var sendBtn = modal.querySelector(".hwfb-send");
+    var statusEl = modal.querySelector(".hwfb-status");
+    var closeBtn = modal.querySelector(".hwfb-close");
+    var current = TYPES[0];
+    var coolTimer = null;
+    var sending = false;
+
+    TYPES.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hwfb-type";
+      b.textContent = t;
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", function(){
+        current = t;
+        Array.prototype.forEach.call(typesBox.querySelectorAll(".hwfb-type"), function(o){
+          o.setAttribute("aria-pressed", o === b ? "true" : "false");
+        });
+      });
+      typesBox.appendChild(b);
+    });
+
+    function setStatus(msg, kind){
+      statusEl.textContent = msg || "";
+      statusEl.className = "hwfb-status" + (kind ? " " + kind : "");
+    }
+    function updateCount(){ countEl.textContent = String((textEl.value || "").length) + " / " + MAX_LEN; }
+    function setType(t){
+      if(TYPES.indexOf(t) < 0) return;
+      current = t;
+      Array.prototype.forEach.call(typesBox.querySelectorAll(".hwfb-type"), function(o){
+        o.setAttribute("aria-pressed", o.textContent === t ? "true" : "false");
+      });
+    }
+
+    function paintCooldown(){
+      var left = coolLeft();
+      if(left > 0){
+        if(!sending){
+          sendBtn.disabled = true;
+          setStatus("도배 방지를 위해 " + Math.ceil(left / 1000) + "초 뒤에 다시 보낼 수 있어요.", "");
+        }
+        if(!coolTimer){
+          coolTimer = setInterval(function(){
+            var l = coolLeft();
+            if(l <= 0){
+              clearInterval(coolTimer); coolTimer = null;
+              if(!sending){ sendBtn.disabled = false; setStatus("", ""); }
+              return;
+            }
+            if(!sending) setStatus("도배 방지를 위해 " + Math.ceil(l / 1000) + "초 뒤에 다시 보낼 수 있어요.", "");
+          }, 1000);
+        }
+      }else if(coolTimer){
+        clearInterval(coolTimer); coolTimer = null;
+        if(!sending) sendBtn.disabled = false;
+      }
+    }
+
+    function open(){
+      nickEl.value = ls(NICK_KEY) || "";
+      var draft = readDrafts().filter(function(x){ return x && x.site === siteKey(); })[0];
+      if(draft && !textEl.value){
+        textEl.value = cleanText(draft.text || "");
+        setType(draft.type || TYPES[0]);
+        if(draft.nick && !nickEl.value) nickEl.value = cleanText(draft.nick).slice(0, NICK_MAX);
+        setStatus("임시로 담아 둔 내용을 불러왔어요. 다시 보내 볼 수 있어요.", "");
+      }
+      updateCount();
+      modal.classList.add("open");
+      paintCooldown();
+      setTimeout(function(){ try{ textEl.focus(); }catch(e){} }, 40);
+    }
+    function close(){ modal.classList.remove("open"); }
+
+    btn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function(e){ if(e.target === modal) close(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && modal.classList.contains("open")) close(); });
+    textEl.addEventListener("input", updateCount);
+
+    sendBtn.addEventListener("click", function(){
+      if(sending) return;
+      if(coolLeft() > 0){ paintCooldown(); return; }
+
+      /* 1) 보이지 않는 문자·제어 문자 제거 (저장 전 완전 제거) */
+      var rawText = textEl.value || "";
+      var rawNick = nickEl.value || "";
+      var text = cleanText(rawText).trim();
+      var nick = cleanText(rawNick).trim().slice(0, NICK_MAX);
+      var removed = (text !== rawText.trim()) || (nick !== rawNick.trim().slice(0, NICK_MAX));
+      if(text !== rawText){ textEl.value = text; updateCount(); }
+      if(nick !== rawNick){ nickEl.value = nick; }
+
+      if(!text){ setStatus("내용을 적어 주세요.", "bad"); textEl.focus(); return; }
+      if(text.length > MAX_LEN){ setStatus("내용은 " + MAX_LEN + "자까지 보낼 수 있어요.", "bad"); return; }
+
+      /* 2) 태그·스크립트·링크 패턴 차단 */
+      if(looksDangerous(text) || looksDangerous(nick)){
+        setStatus("태그·스크립트·링크로 보이는 글자는 보낼 수 없어요. 일반 텍스트로 다시 적어 주세요.", "bad");
+        return;
+      }
+
+      if(removed) setStatus("보이지 않는 문자를 지우고 보냅니다.", "");
+
+      lset(NICK_KEY, nick);
+      sending = true;
+      sendBtn.disabled = true;
+      setStatus("보내는 중...", "");
+
+      var payload = { action: "feedback", site: siteKey(), type: current, nick: nick || "익명", text: text, page: location.href };
+      fetch(EXEC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.text(); }).then(function(t){
+        var d = null;
+        try{ d = JSON.parse(t); }catch(e){ d = null; }
+        sending = false;
+        if(d && d.ok === true){
+          lset(COOL_KEY, String(Date.now()));
+          dropDraft();
+          textEl.value = "";
+          updateCount();
+          setStatus("의견이 전달되었습니다!", "ok");
+          setTimeout(function(){ if(statusEl.textContent === "의견이 전달되었습니다!") close(); }, 1800);
+          paintCooldown();
+          return;
+        }
+        var msg = (d && d.error) ? String(d.error) : "";
+        saveDraft({ site: siteKey(), type: current, nick: nick, text: text, at: new Date().toISOString() });
+        sendBtn.disabled = false;
+        if(looksNotDeployed(msg)){
+          setStatus("아직 피드백 접수 준비 중이에요. 내용은 이 브라우저에 담아 뒀으니 잠시 뒤 다시 보내 주세요.", "bad");
+        }else{
+          setStatus("아직 접수되지 않았어요(" + msg + "). 내용은 이 브라우저에 담아 뒀으니 잠시 뒤 다시 보내 주세요.", "bad");
+        }
+      }).catch(function(){
+        sending = false;
+        saveDraft({ site: siteKey(), type: current, nick: nick, text: text, at: new Date().toISOString() });
+        setStatus("지금은 보내지 못했어요. 내용은 이 브라우저에 담아 뒀으니 잠시 뒤 다시 보내 주세요.", "bad");
+        sendBtn.disabled = false;
+      });
+    });
+  }
+
+  function boot(){
+    if(!document.body) return;
+    build();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /HWANI_FEEDBACK -->
+</body>
+</html>
